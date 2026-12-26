@@ -15,7 +15,8 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={onClose}
+      // The close event arrives late. In Strict Mode the effect closes the panel and reopens it at once, so the event must then be ignored.
+      onClose={() => { if (!ref.current?.open) onClose(); }}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
       className="mx-auto mt-auto mb-0 max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-3xl bg-plocha text-atrament"
     >
