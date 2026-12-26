@@ -4,7 +4,8 @@ import { cookingOf, cookings } from "@/domain/cooking";
 import { formatWeekday } from "@/domain/dates";
 import { formatAmount } from "@/domain/labels";
 import { dislikesIn, hardViolations, mealFacts } from "@/domain/meals";
-import type { MealSource, Slot } from "@/domain/types";
+import { photoByMeal } from "@/domain/photos";
+import type { MealSource, Photo, Slot } from "@/domain/types";
 import type { Household } from "./household";
 import type { Plan, StoredEntry } from "./planning";
 
@@ -15,6 +16,7 @@ export interface MealView {
   /** Zaokrúhlené na desiatky, je to len orientácia. */
   kcal: number;
   source: MealSource;
+  photo: Pick<Photo, "author" | "license" | "licenseUrl" | "url"> | null;
   approximate: boolean;
   activeMin: number;
   passiveMin: number;
@@ -54,6 +56,7 @@ export function entryView(entry: StoredEntry, plan: Plan, household: Household, 
     return { ...base, emptyReason: gone, meal: null };
   }
   const facts = mealFacts(meal, content);
+  const photo = photoByMeal.get(meal.id);
   const cooking = cookingOf(cookings(plan.entries, content), entry.date, entry.slot);
   const first = cooking?.entries[0];
   const cooksNow = !first || (first.date === entry.date && first.slot === entry.slot);
@@ -61,7 +64,8 @@ export function entryView(entry: StoredEntry, plan: Plan, household: Household, 
   return {
     ...base,
     meal: {
-      id: meal.id, name: meal.name, proteinG: Math.round(facts.proteinG), kcal: Math.round(facts.kcal / 10) * 10, source: meal.source, approximate: facts.approximate,
+      id: meal.id, name: meal.name, proteinG: Math.round(facts.proteinG), kcal: Math.round(facts.kcal / 10) * 10, source: meal.source,
+      photo: photo ? { author: photo.author, license: photo.license, licenseUrl: photo.licenseUrl, url: photo.url } : null, approximate: facts.approximate,
       activeMin: meal.activeMin, passiveMin: meal.passiveMin, steps: meal.steps, portions,
       ingredients: meal.ingredients.map((i) => {
         const ingredient = content.ingredientById.get(i.id)!;

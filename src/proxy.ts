@@ -31,5 +31,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Bez statických súborov, ikon, service workera a API (to má vlastné overenie).
-  matcher: ["/((?!api/|_next/static|_next/image|ikony/|sw\\.js|manifest\\.webmanifest|favicon\\.ico|icon|apple-icon).*)"],
+  matcher: ["/((?!api/|_next/static|_next/image|ikony/|jedla/|sw\\.js|manifest\\.webmanifest|favicon\\.ico|icon|apple-icon).*)"],
 };

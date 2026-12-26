@@ -1,8 +1,9 @@
 import { content } from "../src/domain/content";
-import { validateContent } from "../src/domain/content-schema";
+import { validateContent, validatePhotos } from "../src/domain/content-schema";
 import { mealFacts } from "../src/domain/meals";
+import { photoByMeal, photos } from "../src/domain/photos";
 
-const errors = validateContent(content.meals, content.ingredients);
+const errors = [...validateContent(content.meals, content.ingredients), ...validatePhotos(photos, new Set(content.mealById.keys()))];
 if (errors.length > 0) {
   console.error(`Obsah má ${errors.length} chýb:\n- ${errors.join("\n- ")}`);
   process.exit(1);
@@ -28,3 +29,5 @@ for (const meal of content.meals) {
 }
 console.log("\nNeoverené bielkoviny (hodnota z etikiet, nie z USDA):");
 for (const i of content.ingredients.filter((x) => !x.verified)) console.log(`- ${i.name}: ${i.protein100g} g/100 g. ${i.source.name}`);
+const withoutPhoto = content.meals.filter((m) => !photoByMeal.has(m.id));
+console.log(`\nJedlá bez fotky: ${withoutPhoto.map((m) => m.name).join(", ") || "žiadne"}`);

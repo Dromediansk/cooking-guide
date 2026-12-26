@@ -45,6 +45,32 @@ const mealSchema = z.strictObject({
   ]),
 });
 
+const https = z.url({ protocol: /^https$/, error: "Musí to byť platná adresa s https" });
+const photoSchema = z.strictObject({
+  mealId: id,
+  title: z.string().min(1),
+  author: z.string().min(1),
+  license: z.string().regex(/^(CC0|CC BY(-SA)? \d\.\d.*|Public domain)$/, "Povolené sú len licencie CC0, CC BY, CC BY-SA a voľné dielo"),
+  licenseUrl: https,
+  url: https,
+  file: https,
+  crop: z.enum(["centre", "top", "bottom", "left", "right"]),
+});
+
+/** Fotka musí patriť k existujúcemu jedlu a mať licenciu, ktorá dovoľuje zverejnenie. */
+export function validatePhotos(rawPhotos: unknown[], mealIds: ReadonlySet<string>): string[] {
+  const seen = new Set<string>();
+  return rawPhotos.flatMap((raw, index) => {
+    const result = photoSchema.safeParse(raw);
+    const name = `photos.json / ${(raw as { mealId?: string } | null)?.mealId ?? `položka ${index + 1}`}`;
+    if (!result.success) return result.error.issues.map((issue) => `${name}: ${issue.path.join(".")} – ${issue.message}`);
+    const { mealId } = result.data;
+    const errors = [...(mealIds.has(mealId) ? [] : [`${name}: také jedlo neexistuje`]), ...(seen.has(mealId) ? [`${name}: jedlo má dve fotky`] : [])];
+    seen.add(mealId);
+    return errors;
+  });
+}
+
 /** Vráti zoznam chýb zrozumiteľných aj pre toho, kto upravuje len obsah. */
 export function validateContent(rawMeals: unknown, rawIngredients: unknown): string[] {
   const errors: string[] = [];

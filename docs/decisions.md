@@ -34,6 +34,8 @@ Pri nejasnosti vyhralo riešenie, pri ktorom používateľ rozhoduje menej.
 - **Porcia** je 0,5 až 2 porcie zo zdroja, aby deň vyšiel na cieľ bielkovín. Násobok je v `source.portions`.
 - **Kalórie** sú len jedno orientačné číslo v detaile jedla, vypočítané zo surovín. Nesčítavajú sa a nemajú cieľ, appka nie je počítadlo kalórií.
 - **Uvarená ryža vydrží najviac 2 dni** vrátane dňa varenia a postup pripomína rýchle schladenie. Stráži to test.
+- **Fotky sú ilustračné, s voľnou licenciou** (Wikimedia Commons, Openverse). Ukazujú podobné jedlo, nie presne náš recept, a appka to pri nich píše aj s autorom a licenciou. Fotky z webov s receptami sú chránené autorským právom a repozitár je verejný, preto ich nepreberáme. Zoznam autorov a licencií je v `content/photos.json`.
+- **Fotky sú uložené u nás**, orezané na 960 × 600. Appka tak nezávisí od cudzieho servera a návštevu jedálnička nevidí nikto iný.
 
 ## Ceny
 - **Neporovnávame obchody.** Ukáže sa cena z prvého obchodu domácnosti, ktorý ju má (predvolene Lidl, potom Fresh). Ručná cena má prednosť.

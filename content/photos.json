@@ -1,0 +1,502 @@
+[
+  {
+    "mealId": "skyr-vlocky-ovocie",
+    "title": "Breakfast Fruit Oatmeal",
+    "author": "ella.o",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/155807330@N05/45842057685",
+    "file": "https://live.staticflickr.com/7906/45842057685_577624ea66_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "vajcia-cottage-chlieb",
+    "title": "Smashed avocado & poached eggs - M&S Café 2023-12-28",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Smashed_avocado_%26_poached_eggs_-_M%26S_Caf%C3%A9_2023-12-28.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Smashed_avocado_%26_poached_eggs_-_M%26S_Caf%C3%A9_2023-12-28.jpg/1280px-Smashed_avocado_%26_poached_eggs_-_M%26S_Caf%C3%A9_2023-12-28.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "omeleta-zelenina-parmezan",
+    "title": "Omelet med squash, forårsløg, gulerødder og gedeost",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Omelet_med_squash,_for%C3%A5rsl%C3%B8g,_guler%C3%B8dder_og_gedeost.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Flickr_-_cyclonebill_-_Omelet_med_squash%2C_for%C3%A5rsl%C3%B8g%2C_guler%C3%B8dder_og_gedeost.jpg/1280px-Flickr_-_cyclonebill_-_Omelet_med_squash%2C_for%C3%A5rsl%C3%B8g%2C_guler%C3%B8dder_og_gedeost.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "omeleta-spenat-cottage",
+    "title": "Spinach Omelette at Fred's Coffee Shop, Sausalito",
+    "author": "sporst",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/37799356@N05/6954187233",
+    "file": "https://live.staticflickr.com/7052/6954187233_cbc6d3dc6a_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "saksuka-cottage",
+    "title": "Shakshuka",
+    "author": "adactio",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/74105777@N00/8586463813",
+    "file": "https://live.staticflickr.com/8531/8586463813_0ee72559bd_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "toast-cottage-eidam",
+    "title": "Cheese-on-toast",
+    "author": "ProfDEH",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cheese-on-toast.JPG",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Cheese-on-toast.JPG/1280px-Cheese-on-toast.JPG",
+    "crop": "centre"
+  },
+  {
+    "mealId": "toast-vajce-sunka",
+    "title": "Croque-madame 01",
+    "author": "Arnaud 25",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Croque-madame_01.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Croque-madame_01.jpg/1280px-Croque-madame_01.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "chlieb-udeny-losos",
+    "title": "Kanapka z lososiem Ostrow Wlkp Rynek",
+    "author": "MOs810",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kanapka_z_lososiem_Ostrow_Wlkp_Rynek.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Kanapka_z_lososiem_Ostrow_Wlkp_Rynek.jpg/1280px-Kanapka_z_lososiem_Ostrow_Wlkp_Rynek.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "chlieb-tofu-natierka",
+    "title": "Ailin6VeganSandwich",
+    "author": "AilinParsa",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Ailin6VeganSandwich.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Ailin6VeganSandwich.jpg/1280px-Ailin6VeganSandwich.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "miesane-tofu",
+    "title": "A good brunch consists of tofu scrambles and stuff.",
+    "author": "watashiwani",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/11316976@N00/4186548010",
+    "file": "https://live.staticflickr.com/2497/4186548010_47929a3306_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "burrito-vajcia-fazula",
+    "title": "Hippie Kitchen Jefferson LA Oct 2018 Breakfast Burrito",
+    "author": "Infrogmation of New Orleans",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hippie_Kitchen_Jefferson_LA_Oct_2018_Breakfast_Burrito.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Hippie_Kitchen_Jefferson_LA_Oct_2018_Breakfast_Burrito.jpg/1280px-Hippie_Kitchen_Jefferson_LA_Oct_2018_Breakfast_Burrito.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tvaroh-banan-granola",
+    "title": "granola",
+    "author": "stu_spivack",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "url": "https://www.flickr.com/photos/35034346243@N01/289619175",
+    "file": "https://live.staticflickr.com/107/289619175_ea124f866f_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "jogurt-granola-ovocie",
+    "title": "Muesli with Berries",
+    "author": "David Stewart",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Muesli_with_Berries.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Muesli_with_Berries.jpg/1280px-Muesli_with_Berries.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "natierka-cicer-fazula",
+    "title": "Houmous on Paleo bread",
+    "author": "MichaelOpdenacker",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Houmous_on_Paleo_bread.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Houmous_on_Paleo_bread.jpg/1280px-Houmous_on_Paleo_bread.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tofu-edamame-ryza",
+    "title": "Rice Bowl with Soy",
+    "author": "UnitedSoybeanBoard",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/95352257@N06/10059733105",
+    "file": "https://live.staticflickr.com/2888/10059733105_3c5f2c85cc_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "losos-zelenina-ryza",
+    "title": "Stegt laks med gulerødder, basmatiris og jordnøddesauce",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Stegt_laks_med_guler%C3%B8dder,_basmatiris_og_jordn%C3%B8ddesauce.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Flickr_-_cyclonebill_-_Stegt_laks_med_guler%C3%B8dder%2C_basmatiris_og_jordn%C3%B8ddesauce.jpg/1280px-Flickr_-_cyclonebill_-_Stegt_laks_med_guler%C3%B8dder%2C_basmatiris_og_jordn%C3%B8ddesauce.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "losos-bataty-brokolica",
+    "title": "2022-01-29 20 53 20 Blackened Cajun Salmon (6 oz. blackened and grilled salmon fillet with garlic mashed potatoes and steamed broccoli) at the Applebee's in Fair Lakes, Fairfax County, Virginia",
+    "author": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2022-01-29_20_53_20_Blackened_Cajun_Salmon_(6_oz._blackened_and_grilled_salmon_fillet_with_garlic_mashed_potatoes_and_steamed_broccoli)_at_the_Applebee%27s_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/2022-01-29_20_53_20_Blackened_Cajun_Salmon_%286_oz._blackened_and_grilled_salmon_fillet_with_garlic_mashed_potatoes_and_steamed_broccoli%29_at_the_Applebee%27s_in_Fair_Lakes%2C_Fairfax_County%2C_Virginia.jpg/1280px-2022-01-29_20_53_20_Blackened_Cajun_Salmon_%286_oz._blackened_and_grilled_salmon_fillet_with_garlic_mashed_potatoes_and_steamed_broccoli%29_at_the_Applebee%27s_in_Fair_Lakes%2C_Fairfax_County%2C_Virginia.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "losos-horcica-zemiaky",
+    "title": "Laks og kartofler",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Laks_og_kartofler.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Flickr_-_cyclonebill_-_Laks_og_kartofler.jpg/1280px-Flickr_-_cyclonebill_-_Laks_og_kartofler.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cestoviny-losos-spenat",
+    "title": "Pasta med laks",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Pasta_med_laks.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Flickr_-_cyclonebill_-_Pasta_med_laks.jpg/960px-Flickr_-_cyclonebill_-_Pasta_med_laks.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "treska-maslo-zemiaky",
+    "title": "Ling Cod with Baked Potato",
+    "author": "Prayitno",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ling_Cod_with_Baked_Potato_(15988408872).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ling_Cod_with_Baked_Potato_%2815988408872%29.jpg/1280px-Ling_Cod_with_Baked_Potato_%2815988408872%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tofu-mozzarella-ryza",
+    "title": "grilled mango and tofu rice bowl",
+    "author": "Stacy Spensley",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/21001756@N06/3704820110",
+    "file": "https://live.staticflickr.com/2544/3704820110_15c4e84e6a_b.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "udene-tofu-hummus-chlieb",
+    "title": "Brød, hummus og salat",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Br%C3%B8d,_hummus_og_salat.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Flickr_-_cyclonebill_-_Br%C3%B8d%2C_hummus_og_salat.jpg/960px-Flickr_-_cyclonebill_-_Br%C3%B8d%2C_hummus_og_salat.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tuniakova-natierka",
+    "title": "Tunsalat med majs, kapers og rød peber",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tunsalat_med_majs,_kapers_og_r%C3%B8d_peber.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Flickr_-_cyclonebill_-_Tunsalat_med_majs%2C_kapers_og_r%C3%B8d_peber.jpg/960px-Flickr_-_cyclonebill_-_Tunsalat_med_majs%2C_kapers_og_r%C3%B8d_peber.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "makrela-skyr-chlieb",
+    "title": "Ristet rugbrød med røget makrel og røræg",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ristet_rugbr%C3%B8d_med_r%C3%B8get_makrel_og_r%C3%B8r%C3%A6g.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Flickr_-_cyclonebill_-_Ristet_rugbr%C3%B8d_med_r%C3%B8get_makrel_og_r%C3%B8r%C3%A6g.jpg/1280px-Flickr_-_cyclonebill_-_Ristet_rugbr%C3%B8d_med_r%C3%B8get_makrel_og_r%C3%B8r%C3%A6g.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "sosovicove-cestoviny-tuniak",
+    "title": "Pasta with Tuna",
+    "author": "Katrin Gilger",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pasta_with_Tuna_(4690353672).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Pasta_with_Tuna_%284690353672%29.jpg/1280px-Pasta_with_Tuna_%284690353672%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cestovinovy-salat-tuniak",
+    "title": "Nudelsalat mit Penne",
+    "author": "Benreis",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nudelsalat_mit_Penne.JPG",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Nudelsalat_mit_Penne.JPG/1280px-Nudelsalat_mit_Penne.JPG",
+    "crop": "centre"
+  },
+  {
+    "mealId": "fazulovy-salat-tuniak",
+    "title": "Colourful bean salad",
+    "author": "Paul Goyette",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Colourful_bean_salad.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Colourful_bean_salad.jpg/1280px-Colourful_bean_salad.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cicerovy-salat-makrela",
+    "title": "Ensalada de Garbanzo - Barcelona",
+    "author": "Tamorlan",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ensalada_de_Garbanzo_-_Barcelona.JPG",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Ensalada_de_Garbanzo_-_Barcelona.JPG/1280px-Ensalada_de_Garbanzo_-_Barcelona.JPG",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cestoviny-sardinky",
+    "title": "Spaghetti with a tomatoes-sardine sauce and broccoli トマトとイワシのスパゲティ、ブロッコリー添え",
+    "author": "naotakem",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_a_tomatoes-sardine_sauce_and_broccoli_%E3%83%88%E3%83%9E%E3%83%88%E3%81%A8%E3%82%A4%E3%83%AF%E3%82%B7%E3%81%AE%E3%82%B9%E3%83%91%E3%82%B2%E3%83%86%E3%82%A3%E3%80%81%E3%83%96%E3%83%AD%E3%83%83%E3%82%B3%E3%83%AA%E3%83%BC%E6%B7%BB%E3%81%88.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Spaghetti_with_a_tomatoes-sardine_sauce_and_broccoli_%E3%83%88%E3%83%9E%E3%83%88%E3%81%A8%E3%82%A4%E3%83%AF%E3%82%B7%E3%81%AE%E3%82%B9%E3%83%91%E3%82%B2%E3%83%86%E3%82%A3%E3%80%81%E3%83%96%E3%83%AD%E3%83%83%E3%82%B3%E3%83%AA%E3%83%BC%E6%B7%BB%E3%81%88.jpg/960px-Spaghetti_with_a_tomatoes-sardine_sauce_and_broccoli_%E3%83%88%E3%83%9E%E3%83%88%E3%81%A8%E3%82%A4%E3%83%AF%E3%82%B7%E3%81%AE%E3%82%B9%E3%83%91%E3%82%B2%E3%83%86%E3%82%A3%E3%80%81%E3%83%96%E3%83%AD%E3%83%83%E3%82%B3%E3%83%AA%E3%83%BC%E6%B7%BB%E3%81%88.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "krevety-ryzove-rezance",
+    "title": "Singapore Noodles",
+    "author": "Handrieu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Singapore_Noodles.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Singapore_Noodles.jpg/1280px-Singapore_Noodles.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tortilly-krevety-fazula",
+    "title": "Los Gallitos - October 2022 - Sarah Stierch 11",
+    "author": "Missvain",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Los_Gallitos_-_October_2022_-_Sarah_Stierch_11.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Los_Gallitos_-_October_2022_-_Sarah_Stierch_11.jpg/1280px-Los_Gallitos_-_October_2022_-_Sarah_Stierch_11.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tortilly-sardinky-cottage",
+    "title": "Wrap up and done",
+    "author": "Miia Ranta from Finland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Wrap_up_and_done_(3250921760).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Wrap_up_and_done_%283250921760%29.jpg/1280px-Wrap_up_and_done_%283250921760%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "quesadilla-tuniak",
+    "title": "At Long Island 2023 267",
+    "author": "Mike Peel (www.mikepeel.net)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:At_Long_Island_2023_267.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/At_Long_Island_2023_267.jpg/1280px-At_Long_Island_2023_267.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "sosovicove-cestoviny-ricotta",
+    "title": "Pasta with red onions, cherry tomatoes and salted ricotta",
+    "author": "Luca Nebuloni from Milan, Italy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pasta_with_red_onions,_cherry_tomatoes_and_salted_ricotta_(10855743475).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Pasta_with_red_onions%2C_cherry_tomatoes_and_salted_ricotta_%2810855743475%29.jpg/1280px-Pasta_with_red_onions%2C_cherry_tomatoes_and_salted_ricotta_%2810855743475%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cicerove-kari-tofu",
+    "title": "Spinach-Chickpea Curry",
+    "author": "Kari Sullivan from Austin, TX",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spinach-Chickpea_Curry_(3117324894).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Spinach-Chickpea_Curry_%283117324894%29.jpg/1280px-Spinach-Chickpea_Curry_%283117324894%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "sosovicove-kari",
+    "title": "Dahl with \"rice and peas\"",
+    "author": "Gordon Joly from London, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dahl_with_%22rice_and_peas%22_(127168857).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Dahl_with_%22rice_and_peas%22_%28127168857%29.jpg/1280px-Dahl_with_%22rice_and_peas%22_%28127168857%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cicerove-placky-tvaroh",
+    "title": "Vegan patties with potatoes and salad",
+    "author": "rusvaplauke",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Vegan_patties_with_potatoes_and_salad.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Vegan_patties_with_potatoes_and_salad.jpg/960px-Vegan_patties_with_potatoes_and_salad.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tortilly-tofu",
+    "title": "Tofu wrap",
+    "author": "Christo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tofu_wrap.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Tofu_wrap.jpg/1280px-Tofu_wrap.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cestoviny-cicer-parmezan",
+    "title": "Pasta e ceci",
+    "author": "PilotChicago",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pasta_e_ceci.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Pasta_e_ceci.jpg/1280px-Pasta_e_ceci.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "spagety-udene-tofu",
+    "title": "Spaghetti with a minimalist heirloom tomato and basil sauce",
+    "author": "naotakem",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_a_minimalist_heirloom_tomato_and_basil_sauce.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Spaghetti_with_a_minimalist_heirloom_tomato_and_basil_sauce.jpg/1280px-Spaghetti_with_a_minimalist_heirloom_tomato_and_basil_sauce.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "leco-vajcia",
+    "title": "Lecsó",
+    "author": "Burrows",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lecs%C3%B3.JPG",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Lecs%C3%B3.JPG/1280px-Lecs%C3%B3.JPG",
+    "crop": "centre"
+  },
+  {
+    "mealId": "polievka-cervena-sosovica",
+    "title": "Daal Soup",
+    "author": "Brücke-Osteuropa",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Daal_Soup.JPG",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Daal_Soup.JPG/1280px-Daal_Soup.JPG",
+    "crop": "centre"
+  },
+  {
+    "mealId": "chili-hovadzie",
+    "title": "Cowboy Style Chili with Beans 2of7",
+    "author": "Breville USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cowboy_Style_Chili_with_Beans_2of7_(8735164747).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Cowboy_Style_Chili_with_Beans_2of7_%288735164747%29.jpg/960px-Cowboy_Style_Chili_with_Beans_2of7_%288735164747%29.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "kura-fajitas-ryza",
+    "title": "Ris med kylling, peberfrugt, chili og kokosmælk",
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ris_med_kylling,_peberfrugt,_chili_og_kokosm%C3%A6lk.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Flickr_-_cyclonebill_-_Ris_med_kylling%2C_peberfrugt%2C_chili_og_kokosm%C3%A6lk.jpg/1280px-Flickr_-_cyclonebill_-_Ris_med_kylling%2C_peberfrugt%2C_chili_og_kokosm%C3%A6lk.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "kura-zemiaky",
+    "title": "Chicken with Potato and Broccoli - 49859059368",
+    "author": "FitTasteTic",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicken_with_Potato_and_Broccoli_-_49859059368.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Chicken_with_Potato_and_Broccoli_-_49859059368.jpg/1280px-Chicken_with_Potato_and_Broccoli_-_49859059368.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "tortilly-kura",
+    "title": "Fajitas Wraps",
+    "author": "Miansari66",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Fajitas_Wraps.JPG/1280px-Fajitas_Wraps.JPG",
+    "crop": "centre"
+  },
+  {
+    "mealId": "proteinovy-puding",
+    "title": "Vanilla Vla dessert",
+    "author": "Vera de Kok",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Vanilla_Vla_dessert.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Vanilla_Vla_dessert.jpg/1280px-Vanilla_Vla_dessert.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "cottage-paradajky",
+    "title": "Cottagecheese200px",
+    "author": "FASTILY",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cottagecheese200px.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Cottagecheese200px.jpg/1280px-Cottagecheese200px.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "pecena-fazula",
+    "title": "Habas fritas-10",
+    "author": "Tamorlan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Habas_fritas-10.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Habas_fritas-10.jpg/1280px-Habas_fritas-10.jpg",
+    "crop": "centre"
+  },
+  {
+    "mealId": "avokado-tvaroh",
+    "title": "El tango guacamole",
+    "author": "stu_spivack",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:El_tango_guacamole.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/El_tango_guacamole.jpg/1280px-El_tango_guacamole.jpg",
+    "crop": "centre"
+  }
+]

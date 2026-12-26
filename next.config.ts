@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: { localPatterns: [{ pathname: "/jedla/**", search: "" }] },
   headers: async () => [
     {
       source: "/:path*",

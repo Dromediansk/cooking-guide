@@ -23,6 +23,7 @@
     "db:env": "node scripts/local-env.mjs",
     "db:demo": "tsx --env-file=.env.local scripts/seed-demo.ts",
     "content:check": "tsx scripts/content-check.ts",
+    "content:photos": "node scripts/photos.mjs",
     "prices:refresh": "tsx --env-file=.env.local scripts/prices-refresh.ts",
     "prices:review": "tsx --env-file=.env.local scripts/prices-review.ts"
   },

@@ -5,6 +5,7 @@ import { eatOut, lock, swap } from "@/app/actions/plan";
 import type { ActionState } from "@/app/actions/result";
 import { Icon } from "@/components/icons";
 import { MealFactsLine, Preparation, Rating, Warnings } from "@/components/meal-details";
+import { MealPhoto, MealThumb } from "@/components/meal-photo";
 import { Sheet } from "@/components/sheet";
 import { SLOT_LABEL } from "@/domain/labels";
 import type { EntryView } from "@/server/views";
@@ -21,11 +22,14 @@ export function EntryRow({ entry }: { entry: EntryView }) {
   return (
     <li className={pending ? "opacity-60" : ""} aria-busy={pending} data-slot={entry.slot} data-date={entry.date}>
       <div className="flex items-center pr-1">
-        <button type="button" onClick={() => setOpen(true)} className="flex min-h-16 flex-1 flex-col justify-center py-2 pr-2 pl-4 text-left">
-          <span className="text-sm text-tlmeny">{slot}{meal?.leftoverFrom && ", už navarené"}</span>
-          {meal ? <span className="text-lg leading-tight font-bold" data-testid="jedlo">{meal.name}</span>
-            : <span className="leading-tight text-tlmeny">{entry.free ? "Jeme vonku" : entry.emptyReason}</span>}
-          {meal && meal.danger.length > 0 && <span className="font-bold text-cvikla">{meal.danger[0]}</span>}
+        <button type="button" onClick={() => setOpen(true)} className="flex min-h-18 flex-1 items-center gap-3 py-2 pr-2 pl-4 text-left">
+          {meal && <MealThumb meal={meal} />}
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="text-sm text-tlmeny">{slot}{meal?.leftoverFrom && ", už navarené"}</span>
+            {meal ? <span className="text-lg leading-tight font-bold" data-testid="jedlo">{meal.name}</span>
+              : <span className="leading-tight text-tlmeny">{entry.free ? "Jeme vonku" : entry.emptyReason}</span>}
+            {meal && meal.danger.length > 0 && <span className="font-bold text-cvikla">{meal.danger[0]}</span>}
+          </span>
         </button>
         {entry.editable && meal && (
           <button type="button" className={`ikonove ${entry.locked ? "bg-cvikla-jemna text-cvikla" : ""}`} aria-pressed={entry.locked} disabled={pending}
@@ -45,6 +49,7 @@ export function EntryRow({ entry }: { entry: EntryView }) {
           {meal && (
             <>
               <Warnings meal={meal} />
+              <MealPhoto meal={meal} />
               <div>
                 <MealFactsLine meal={meal} />
                 <p className="text-tlmeny">Jedia: {entry.eaters.join(", ")}</p>

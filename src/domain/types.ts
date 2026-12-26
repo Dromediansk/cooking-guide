@@ -73,6 +73,21 @@ export type MealSource =
     }
   | { kind: "zadanie" };
 
+/** Ilustračná fotka s voľnou licenciou. Súbor je `public/jedla/<mealId>.webp`. */
+export interface Photo {
+  mealId: string;
+  title: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  /** Stránka, kde je fotka zverejnená aj s licenciou. */
+  url: string;
+  /** Súbor, z ktorého `npm run content:photos` vyrobí orezanú verziu. */
+  file: string;
+  /** Ktorá časť fotky ostane po orezaní. */
+  crop: "centre" | "top" | "bottom" | "left" | "right";
+}
+
 export interface Member {
   id: string;
   name: string;

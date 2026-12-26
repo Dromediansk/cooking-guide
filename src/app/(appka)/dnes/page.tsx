@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { MealFactsLine, Preparation, Rating, Warnings } from "@/components/meal-details";
+import { MealPhoto, MealThumb } from "@/components/meal-photo";
 import { ProteinBar } from "@/components/protein-bar";
 import { content } from "@/domain/content";
 import { byDateAndSlot } from "@/domain/cooking";
@@ -65,6 +66,7 @@ export default async function TodayPage() {
           return (
             <details key={e.slot} open={e === upcoming} className="group rounded-2xl border-[1.5px] border-linka bg-plocha open:border-cvikla">
               <summary className="flex list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden"><MealThumb meal={meal} /></span>
                 <span className="flex flex-1 flex-col">
                   <span className="text-sm text-tlmeny">{SLOT_LABEL[e.slot]}, {e.eaters.join(" a ")}</span>
                   <span className="font-nadpis text-xl leading-tight font-bold">{meal.name}</span>
@@ -74,6 +76,7 @@ export default async function TodayPage() {
               </summary>
               <div className="flex flex-col gap-4 px-4 pb-4">
                 <Warnings meal={meal} />
+                <MealPhoto meal={meal} />
                 <MealFactsLine meal={meal} />
                 <Preparation meal={meal} />
                 <Rating mealId={meal.id} vote={meal.vote} />

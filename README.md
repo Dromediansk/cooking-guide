@@ -95,7 +95,21 @@ Ceny sťahuje Vercel Cron raz denne (`vercel.json`). Výsledok behov je v tabuľ
 
    `source` je povinný. `kcal` a `proteinG` opíš zo zdroja na jeho jednu porciu, `portions` je, koľko takých porcií je jedna naša. Postup napíš vlastnými slovami. `{ "kind": "zadanie" }` je len pre jedlá bez zdroja, ktoré ste si sami vyžiadali; appka ich tak aj označí.
 2. Ak surovina chýba, pridaj ju do `content/ingredients.json`: oddelenie, balenie, bielkoviny a kalórie na 100 g, alergény, diéta a zdroj hodnôt. Neoverená hodnota má `"verified": false`.
-3. Spusti `npm run content:check`. Skontroluje údaje a vypíše vypočítané bielkoviny a diétu a porovná bielkoviny aj kalórie so zdrojom. Tie sa do jedla nikdy nepíšu ručne.
+3. Do `content/photos.json` pridaj fotku a spusti `npm run content:photos`, ktorý ju stiahne, oreže a uloží do `public/jedla`:
+   ```json
+   {
+     "mealId": "tofu-s-ryzou",
+     "title": "Názov fotky",
+     "author": "Meno autora",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+     "url": "https://… stránka fotky s licenciou",
+     "file": "https://… súbor, stačí šírka 1280 px",
+     "crop": "centre"
+   }
+   ```
+   Povolené sú len licencie CC0, CC BY, CC BY-SA a voľné diela, nájdeš ich na [Wikimedia Commons](https://commons.wikimedia.org) alebo [Openverse](https://openverse.org). Fotky z Vilgainu, GymBeamu ani z Googlu sem nepatria. Na fotke nesmie byť surovina, ktorá v jedle nie je a vadila by pri diéte (mäso pri vegetariánskom jedle).
+4. Spusti `npm run content:check`. Skontroluje údaje a vypíše vypočítané bielkoviny a diétu a porovná bielkoviny aj kalórie so zdrojom. Tie sa do jedla nikdy nepíšu ručne.
 
 Id jedla po nasadení nemeň, odkazujú naň uložené plány.
 

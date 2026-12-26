@@ -56,6 +56,11 @@ test("od prihlásenia po nákupný zoznam", async ({ page }) => {
   for (const meal of await meals.all()) {
     if (!(await meal.evaluate((d: HTMLDetailsElement) => d.open))) await meal.locator("summary").click();
     await expect(meal.getByText(/g bielkovín/)).toBeVisible();
+    // Fotka sa naozaj načíta a má uvedenú licenciu.
+    const photo = meal.locator("figure img");
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(meal.locator("figcaption")).toContainText(/Ilustračná fotka.*(CC|Public domain)/);
     expect(await meal.locator("ol li").count()).toBeLessThanOrEqual(3);
   }
 });
