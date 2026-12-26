@@ -1,0 +1,1595 @@
+[
+ {
+  "id": "skyr-vlocky-ovocie",
+  "name": "Skyr s vločkami a ovocím",
+  "slots": [
+   "ranajky"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "skyr",
+    "amount": 300
+   },
+   {
+    "id": "vlocky",
+    "amount": 50
+   },
+   {
+    "id": "cucoriedky",
+    "amount": 100
+   },
+   {
+    "id": "banan",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Čučoriedky nechaj chvíľu povoliť alebo ich zohrej v mikrovlnke.",
+   "Zmiešaj skyr s vločkami.",
+   "Pridaj čučoriedky a nakrájaný banán."
+  ]
+ },
+ {
+  "id": "vajcia-cottage-chlieb",
+  "name": "Vajcia s cottage a chlebom",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vajcia",
+    "amount": 2
+   },
+   {
+    "id": "cottage",
+    "amount": 150
+   },
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "paradajky",
+    "amount": 80
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Na oleji urob praženicu alebo volské oká.",
+   "Na chlieb natri cottage.",
+   "Pridaj vajcia a paradajky, osoľ a okoreň."
+  ]
+ },
+ {
+  "id": "ovsena-kasa-skyr",
+  "name": "Ovsená kaša so skyrom a banánom",
+  "slots": [
+   "ranajky"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vlocky",
+    "amount": 60
+   },
+   {
+    "id": "mlieko",
+    "amount": 250
+   },
+   {
+    "id": "skyr",
+    "amount": 150
+   },
+   {
+    "id": "banan",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Vločky var v mlieku asi 5 minút.",
+   "Odstav a vmiešaj skyr.",
+   "Navrch nakrájaj banán."
+  ]
+ },
+ {
+  "id": "tofu-prazenica",
+  "name": "Tofu praženica s chlebom",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "tofu",
+    "amount": 180
+   },
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Na oleji opeč nakrájanú cibuľu a papriku.",
+   "Pridaj rozdrvené tofu a mletú papriku, opekaj 5 minút.",
+   "Osoľ a podávaj s chlebom."
+  ]
+ },
+ {
+  "id": "cottage-jablko-orechy",
+  "name": "Cottage s jablkom a orechmi",
+  "slots": [
+   "ranajky",
+   "snack"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cottage",
+    "amount": 250
+   },
+   {
+    "id": "jablko",
+    "amount": 1
+   },
+   {
+    "id": "orechy",
+    "amount": 25
+   }
+  ],
+  "steps": [
+   "Jablko nakrájaj na kocky.",
+   "Zmiešaj s cottage a posyp orechmi."
+  ]
+ },
+ {
+  "id": "vlocky-sojove-arasidove",
+  "name": "Vločky so sójovým nápojom a arašidovým maslom",
+  "slots": [
+   "ranajky"
+  ],
+  "activeMin": 5,
+  "passiveMin": 10,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "vlocky",
+    "amount": 60
+   },
+   {
+    "id": "sojovy-napoj",
+    "amount": 250
+   },
+   {
+    "id": "arasidove-maslo",
+    "amount": 30
+   },
+   {
+    "id": "banan",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Zmiešaj vločky, sójový nápoj a arašidové maslo.",
+   "Nechaj 10 minút napučať, pokojne aj cez noc v chladničke.",
+   "Pridaj banán."
+  ]
+ },
+ {
+  "id": "chlieb-udeny-losos",
+  "name": "Chlieb s údeným lososom a cottage",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "losos-udeny",
+    "amount": 70
+   },
+   {
+    "id": "cottage",
+    "amount": 120
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Na chlieb natri cottage.",
+   "Polož lososa a uhorku, pokvapkaj citrónom."
+  ]
+ },
+ {
+  "id": "omeleta-spenat-eidam",
+  "name": "Omeleta so špenátom a eidamom",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 12,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vajcia",
+    "amount": 3
+   },
+   {
+    "id": "eidam",
+    "amount": 40
+   },
+   {
+    "id": "spenat",
+    "amount": 100
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Špenát na oleji rozmraz a odpar vodu.",
+   "Zalej rozšľahanými vajcami a osoľ.",
+   "Posyp syrom, prelož a dopeč."
+  ]
+ },
+ {
+  "id": "chlieb-sunka-vajce",
+  "name": "Chlieb so šunkou a vajcom",
+  "slots": [
+   "ranajky"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "sunka",
+    "amount": 80
+   },
+   {
+    "id": "vajcia",
+    "amount": 1
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Uvar vajce natvrdo (9 minút).",
+   "Na chlieb polož šunku, vajce a uhorku."
+  ]
+ },
+ {
+  "id": "chlebicky-arasidove-banan",
+  "name": "Ryžové chlebíčky s arašidovým maslom a banánom",
+  "slots": [
+   "ranajky",
+   "snack"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "ryzove-chlebicky",
+    "amount": 40
+   },
+   {
+    "id": "arasidove-maslo",
+    "amount": 45
+   },
+   {
+    "id": "banan",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Chlebíčky natri arašidovým maslom.",
+   "Navrch nakrájaj banán."
+  ]
+ },
+ {
+  "id": "tvaroh-cucoriedky-vlocky",
+  "name": "Tvaroh s čučoriedkami a vločkami",
+  "slots": [
+   "ranajky"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tvaroh",
+    "amount": 250
+   },
+   {
+    "id": "cucoriedky",
+    "amount": 100
+   },
+   {
+    "id": "vlocky",
+    "amount": 40
+   },
+   {
+    "id": "mlieko",
+    "amount": 50
+   }
+  ],
+  "steps": [
+   "Tvaroh rozmiešaj s mliekom dohladka.",
+   "Pridaj vločky a čučoriedky."
+  ]
+ },
+ {
+  "id": "tofu-edamame-ryza",
+  "name": "Pečené tofu s edamame a ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 25,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "tofu",
+    "amount": 180
+   },
+   {
+    "id": "edamame",
+    "amount": 120
+   },
+   {
+    "id": "ryza",
+    "amount": 75
+   },
+   {
+    "id": "sojova-omacka",
+    "amount": 15
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Tofu na kocky, premiešaj s olejom a sójovou omáčkou, peč 25 minút na 200 °C.",
+   "Medzitým uvar ryžu, posledných 5 minút k nej pridaj edamame.",
+   "Zmiešaj a podávaj."
+  ]
+ },
+ {
+  "id": "losos-zelenina-ryza",
+  "name": "Losos so zeleninou a ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 20,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "losos",
+    "amount": 125
+   },
+   {
+    "id": "zelenina-mix",
+    "amount": 200
+   },
+   {
+    "id": "ryza",
+    "amount": 75
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Lososa a zeleninu daj na plech, pokvapkaj olejom, osoľ a peč 20 minút na 200 °C.",
+   "Medzitým uvar ryžu.",
+   "Lososa pokvapkaj citrónom."
+  ]
+ },
+ {
+  "id": "sosovicove-cestoviny-tuniak",
+  "name": "Šošovicové cestoviny s tuniakom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cestoviny-sosovicove",
+    "amount": 85
+   },
+   {
+    "id": "tuniak",
+    "amount": 112
+   },
+   {
+    "id": "passata",
+    "amount": 150
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny podľa obalu.",
+   "Na oleji opeč cibuľu a cesnak, prilej passatu a 5 minút povar.",
+   "Pridaj scedeného tuniaka a cestoviny."
+  ]
+ },
+ {
+  "id": "tortilly-krevety-fazula",
+  "name": "Tortilly s krevetami a fazuľou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tortilla",
+    "amount": 2
+   },
+   {
+    "id": "krevety",
+    "amount": 150
+   },
+   {
+    "id": "fazula",
+    "amount": 120
+   },
+   {
+    "id": "salsa",
+    "amount": 60
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Krevety s paprikou opeč na oleji 4 minúty.",
+   "Pridaj scedenú fazuľu a salsu, zohrej.",
+   "Naplň teplé tortilly."
+  ]
+ },
+ {
+  "id": "cicerove-kari-tofu",
+  "name": "Cícerové kari s tofu",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 10,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "cicer",
+    "amount": 120
+   },
+   {
+    "id": "tofu",
+    "amount": 140
+   },
+   {
+    "id": "kokosove-mlieko",
+    "amount": 100
+   },
+   {
+    "id": "spenat",
+    "amount": 100
+   },
+   {
+    "id": "ryza",
+    "amount": 65
+   },
+   {
+    "id": "kari",
+    "amount": 2
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Na oleji opeč cibuľu, tofu a kari.",
+   "Prilej kokosové mlieko, pridaj cícer a špenát, 10 minút povar.",
+   "Podávaj s uvarenou ryžou."
+  ]
+ },
+ {
+  "id": "sosovicovy-dhal",
+  "name": "Šošovicový dhal s ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 20,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "sosovica",
+    "amount": 100
+   },
+   {
+    "id": "ryza",
+    "amount": 55
+   },
+   {
+    "id": "passata",
+    "amount": 125
+   },
+   {
+    "id": "kokosove-mlieko",
+    "amount": 80
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "kari",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Na oleji opeč cibuľu a kari.",
+   "Pridaj šošovicu, passatu, kokosové mlieko a trochu vody, var 20 minút.",
+   "Podávaj s ryžou."
+  ]
+ },
+ {
+  "id": "treska-zemiaky-brokolica",
+  "name": "Pečená treska so zemiakmi a brokolicou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 35,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "treska",
+    "amount": 200
+   },
+   {
+    "id": "zemiaky",
+    "amount": 300
+   },
+   {
+    "id": "brokolica",
+    "amount": 200
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   },
+   {
+    "id": "olej",
+    "amount": 15
+   }
+  ],
+  "steps": [
+   "Zemiaky na mesiačiky, premiešaj s olejom a peč 15 minút na 200 °C.",
+   "Pridaj tresku a brokolicu, osoľ a peč ďalších 20 minút.",
+   "Pokvapkaj citrónom."
+  ]
+ },
+ {
+  "id": "kura-ryza-zelenina",
+  "name": "Kuracie prsia s ryžou a zeleninou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 12,
+  "passiveMin": 20,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "kuracie-prsia",
+    "amount": 160
+   },
+   {
+    "id": "ryza",
+    "amount": 75
+   },
+   {
+    "id": "zelenina-mix",
+    "amount": 200
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Kura na kúsky a so zeleninou, olejom a soľou peč 20 minút na 200 °C.",
+   "Medzitým uvar ryžu.",
+   "Zmiešaj a podávaj."
+  ]
+ },
+ {
+  "id": "chili-hovadzie",
+  "name": "Chilli s hovädzím a fazuľou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 20,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "hovadzie-mlete",
+    "amount": 120
+   },
+   {
+    "id": "fazula",
+    "amount": 120
+   },
+   {
+    "id": "kukurica",
+    "amount": 60
+   },
+   {
+    "id": "passata",
+    "amount": 150
+   },
+   {
+    "id": "ryza",
+    "amount": 50
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Na oleji opeč cibuľu a mäso.",
+   "Pridaj papriku, passatu, fazuľu a kukuricu, 20 minút povar.",
+   "Podávaj s ryžou."
+  ]
+ },
+ {
+  "id": "cestoviny-cottage-spenat",
+  "name": "Cestoviny s cottage a špenátom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cestoviny",
+    "amount": 90
+   },
+   {
+    "id": "cottage",
+    "amount": 200
+   },
+   {
+    "id": "spenat",
+    "amount": 125
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny podľa obalu.",
+   "Na oleji opeč cesnak a špenát.",
+   "Primiešaj cestoviny a cottage, osoľ."
+  ]
+ },
+ {
+  "id": "salat-tuniak-fazula-vajce",
+  "name": "Šalát s tuniakom, fazuľou a vajcom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 12,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "tuniak",
+    "amount": 112
+   },
+   {
+    "id": "fazula",
+    "amount": 120
+   },
+   {
+    "id": "vajcia",
+    "amount": 1
+   },
+   {
+    "id": "kukurica",
+    "amount": 60
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "chlieb",
+    "amount": 40
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Uvar vajce natvrdo.",
+   "Zmiešaj scedeného tuniaka, fazuľu, kukuricu a papriku s olejom.",
+   "Pridaj vajce a podávaj s chlebom."
+  ]
+ },
+ {
+  "id": "tortilly-kura",
+  "name": "Kuracie tortilly",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tortilla",
+    "amount": 2
+   },
+   {
+    "id": "kuracie-prsia",
+    "amount": 130
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "salsa",
+    "amount": 60
+   },
+   {
+    "id": "salat",
+    "amount": 50
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Kura na rezančeky opeč s paprikou na oleji 8 minút.",
+   "Naplň tortilly kuraťom, šalátom a salsou."
+  ]
+ },
+ {
+  "id": "saksuka-cicer",
+  "name": "Šakšuka s cícerom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vajcia",
+    "amount": 3
+   },
+   {
+    "id": "cicer",
+    "amount": 120
+   },
+   {
+    "id": "passata",
+    "amount": 200
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "chlieb",
+    "amount": 60
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Na oleji opeč cibuľu s paprikou a mletou paprikou.",
+   "Prilej passatu a cícer, 5 minút povar.",
+   "Urob jamky, rozbi do nich vajcia a prikryté dus 5 minút. Podávaj s chlebom."
+  ]
+ },
+ {
+  "id": "sojove-bolognese",
+  "name": "Sójové bolonské cestoviny",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 10,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "sojovy-granulat",
+    "amount": 45
+   },
+   {
+    "id": "cestoviny",
+    "amount": 80
+   },
+   {
+    "id": "passata",
+    "amount": 200
+   },
+   {
+    "id": "mrkva",
+    "amount": 60
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Granulát zalej horúcou vodou na 10 minút a sceď.",
+   "Na oleji opeč cibuľu, mrkvu a granulát, prilej passatu a 10 minút povar.",
+   "Zmiešaj s uvarenými cestovinami."
+  ]
+ },
+ {
+  "id": "krevety-edamame-ryza",
+  "name": "Krevety s edamame a ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "krevety",
+    "amount": 150
+   },
+   {
+    "id": "edamame",
+    "amount": 120
+   },
+   {
+    "id": "ryza",
+    "amount": 75
+   },
+   {
+    "id": "sojova-omacka",
+    "amount": 15
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Uvar ryžu, posledných 5 minút k nej pridaj edamame.",
+   "Na oleji opeč cesnak a krevety 4 minúty.",
+   "Pridaj sójovú omáčku a zmiešaj."
+  ]
+ },
+ {
+  "id": "fazulove-chili",
+  "name": "Fazuľové chilli so šošovicou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 12,
+  "passiveMin": 20,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "fazula",
+    "amount": 160
+   },
+   {
+    "id": "sosovica",
+    "amount": 60
+   },
+   {
+    "id": "kukurica",
+    "amount": 60
+   },
+   {
+    "id": "passata",
+    "amount": 200
+   },
+   {
+    "id": "ryza",
+    "amount": 45
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Na oleji opeč cibuľu s mletou paprikou.",
+   "Pridaj šošovicu, passatu a trochu vody, var 15 minút.",
+   "Pridaj fazuľu a kukuricu, zohrej a podávaj s ryžou."
+  ]
+ },
+ {
+  "id": "hovadzie-zemiaky-hrasok",
+  "name": "Mleté hovädzie so zemiakmi a hráškom",
+  "slots": [
+   "obed"
+  ],
+  "activeMin": 15,
+  "passiveMin": 20,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "hovadzie-mlete",
+    "amount": 150
+   },
+   {
+    "id": "zemiaky",
+    "amount": 300
+   },
+   {
+    "id": "hrasok",
+    "amount": 100
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Zemiaky na kocky uvar v osolenej vode.",
+   "Na oleji opeč cibuľu, mäso a mletú papriku.",
+   "Pridaj hrášok a zemiaky, spolu zohrej."
+  ]
+ },
+ {
+  "id": "udene-tofu-hummus-chlieb",
+  "name": "Údené tofu s hummusom a chlebom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tofu-udene",
+    "amount": 150
+   },
+   {
+    "id": "hummus",
+    "amount": 60
+   },
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Na chlieb natri hummus.",
+   "Pridaj plátky tofu a uhorku."
+  ]
+ },
+ {
+  "id": "tortilly-sardinky-cottage",
+  "name": "Tortilly so sardinkami a cottage",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tortilla",
+    "amount": 2
+   },
+   {
+    "id": "sardinky",
+    "amount": 90
+   },
+   {
+    "id": "cottage",
+    "amount": 80
+   },
+   {
+    "id": "salat",
+    "amount": 50
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Tortilly natri cottage.",
+   "Pridaj scedené sardinky, šalát a citrón, zviň."
+  ]
+ },
+ {
+  "id": "tuniakova-natierka",
+  "name": "Tuniaková nátierka s chlebom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 8,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "tuniak",
+    "amount": 112
+   },
+   {
+    "id": "cottage",
+    "amount": 100
+   },
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "cibula",
+    "amount": 0.25
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Tuniaka sceď a zmiešaj s cottage a nadrobno nakrájanou cibuľou.",
+   "Osoľ, okoreň a natri na chlieb.",
+   "Podávaj s uhorkou."
+  ]
+ },
+ {
+  "id": "omeleta-hrasok-cottage",
+  "name": "Omeleta s hráškom a cottage",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 12,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vajcia",
+    "amount": 3
+   },
+   {
+    "id": "hrasok",
+    "amount": 80
+   },
+   {
+    "id": "cottage",
+    "amount": 120
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Hrášok na oleji 3 minúty zohrej.",
+   "Zalej rozšľahanými vajcami, osoľ a nechaj stuhnúť.",
+   "Podávaj s cottage."
+  ]
+ },
+ {
+  "id": "cicerovy-salat-feta",
+  "name": "Cícerový šalát s fetou a vajcom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 12,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cicer",
+    "amount": 120
+   },
+   {
+    "id": "feta",
+    "amount": 80
+   },
+   {
+    "id": "vajcia",
+    "amount": 2
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.5
+   },
+   {
+    "id": "paradajky",
+    "amount": 125
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Uvar vajcia natvrdo.",
+   "Nakrájaj zeleninu a zmiešaj so scedeným cícerom a olejom.",
+   "Pridaj fetu a vajcia."
+  ]
+ },
+ {
+  "id": "polievka-cervena-sosovica",
+  "name": "Polievka z červenej šošovice s chlebom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 20,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "sosovica",
+    "amount": 90
+   },
+   {
+    "id": "mrkva",
+    "amount": 80
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "chlieb",
+    "amount": 60
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Na oleji opeč cibuľu, mrkvu a mletú papriku.",
+   "Pridaj šošovicu a vodu, var 20 minút.",
+   "Osoľ, rozmixuj a podávaj s chlebom."
+  ]
+ },
+ {
+  "id": "makrela-skyr-chlieb",
+  "name": "Údená makrela so skyrovým dipom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 7,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "makrela-udena",
+    "amount": 100
+   },
+   {
+    "id": "skyr",
+    "amount": 100
+   },
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Skyr zmiešaj s citrónovou šťavou, osoľ.",
+   "Makrelu zbav kostí.",
+   "Podávaj s chlebom, dipom a uhorkou."
+  ]
+ },
+ {
+  "id": "toasty-sunka-eidam",
+  "name": "Toasty so šunkou a eidamom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 100
+   },
+   {
+    "id": "sunka",
+    "amount": 70
+   },
+   {
+    "id": "eidam",
+    "amount": 50
+   },
+   {
+    "id": "paradajky",
+    "amount": 80
+   }
+  ],
+  "steps": [
+   "Chlieb oblož šunkou a syrom.",
+   "Zapeč v toastovači alebo 8 minút v rúre.",
+   "Podávaj s paradajkami."
+  ]
+ },
+ {
+  "id": "zemiaky-tvaroh",
+  "name": "Zemiaky s tvarohom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 7,
+  "passiveMin": 25,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "zemiaky",
+    "amount": 350
+   },
+   {
+    "id": "tvaroh",
+    "amount": 200
+   },
+   {
+    "id": "mlieko",
+    "amount": 30
+   },
+   {
+    "id": "cibula",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Zemiaky uvar v šupke (25 minút).",
+   "Tvaroh zmiešaj s mliekom a cibuľou, osoľ.",
+   "Podávaj spolu."
+  ]
+ },
+ {
+  "id": "proteinovy-puding",
+  "name": "Proteínový puding",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 0,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "puding",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Otvor a zjedz."
+  ]
+ },
+ {
+  "id": "skyr-ovocie",
+  "name": "Skyr s čučoriedkami",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 3,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "skyr",
+    "amount": 200
+   },
+   {
+    "id": "cucoriedky",
+    "amount": 70
+   }
+  ],
+  "steps": [
+   "Zmiešaj skyr s čučoriedkami."
+  ]
+ },
+ {
+  "id": "edamame-citron",
+  "name": "Edamame s citrónom a soľou",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "edamame",
+    "amount": 150
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Edamame var 5 minút.",
+   "Pokvapkaj citrónom a osoľ."
+  ]
+ },
+ {
+  "id": "cottage-paradajky",
+  "name": "Cottage s paradajkami",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 3,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cottage",
+    "amount": 180
+   },
+   {
+    "id": "paradajky",
+    "amount": 80
+   }
+  ],
+  "steps": [
+   "Cottage osoľ, okoreň a pridaj rozkrojené paradajky."
+  ]
+ },
+ {
+  "id": "jablko-arasidove-maslo",
+  "name": "Jablko s arašidovým maslom",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 3,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "jablko",
+    "amount": 1
+   },
+   {
+    "id": "arasidove-maslo",
+    "amount": 40
+   }
+  ],
+  "steps": [
+   "Jablko nakrájaj a namáčaj do masla."
+  ]
+ },
+ {
+  "id": "vajcia-hummus-mrkva",
+  "name": "Vajcia s hummusom a mrkvou",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vajcia",
+    "amount": 2
+   },
+   {
+    "id": "hummus",
+    "amount": 50
+   },
+   {
+    "id": "mrkva",
+    "amount": 80
+   }
+  ],
+  "steps": [
+   "Uvar vajcia natvrdo (9 minút).",
+   "Podávaj s hummusom a mrkvou."
+  ]
+ },
+ {
+  "id": "peceny-cicer",
+  "name": "Chrumkavý pečený cícer",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 5,
+  "passiveMin": 30,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cicer",
+    "amount": 120
+   },
+   {
+    "id": "olej",
+    "amount": 10
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Cícer sceď a dobre osuš.",
+   "Premiešaj s olejom, soľou a paprikou, peč 30 minút na 200 °C."
+  ]
+ }
+]

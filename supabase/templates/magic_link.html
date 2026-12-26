@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="sk">
+  <body style="margin:0;padding:24px;background:#f4f6fb;font-family:Arial,sans-serif;color:#1d1a33;font-size:16px;line-height:1.5">
+    <h1 style="font-size:22px;margin:0 0 12px">Prihlásenie do Jedálnička</h1>
+    <p>
+      <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}"
+         style="display:inline-block;padding:14px 22px;border-radius:12px;background:#8e1753;color:#ffffff;text-decoration:none;font-weight:bold">Prihlásiť sa</a>
+    </p>
+    <p>Ak máš appku pridanú na ploche telefónu, opíš do nej radšej tento kód:</p>
+    <p style="font-size:30px;font-weight:bold;letter-spacing:6px;margin:8px 0">{{ .Token }}</p>
+    <p style="color:#5b5775">Odkaz aj kód platia hodinu a dajú sa použiť raz. Ak si o prihlásenie nežiadal/a, správu ignoruj.</p>
+  </body>
+</html>
