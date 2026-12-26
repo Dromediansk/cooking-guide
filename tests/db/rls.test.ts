@@ -7,7 +7,7 @@ let tables: string[];
 
 beforeAll(async () => {
   [alice, mallory] = await Promise.all([newUser(), newUser()]);
-  [home, malloryHome] = await Promise.all([newHousehold(alice, "Alicina"), newHousehold(mallory, "Malloryna")]);
+  [home, malloryHome] = await Promise.all([newHousehold(alice, "Alice's"), newHousehold(mallory, "Mallory's")]);
   plan = await newPlan(alice);
   const c = alice.client;
   const results = await Promise.all([
@@ -18,24 +18,24 @@ beforeAll(async () => {
     c.rpc("apply_shopping_ops", { p_plan: plan, p_ops: [{ key: "tofu", field: "bought", value: 200, ts: new Date().toISOString() }] }),
   ]);
   for (const r of results) expect(r.error).toBeNull();
-  // Zoznam tabuliek z databázy, aby na novú tabuľku test nezabudol.
+  // The list of tables comes from the database, so that the test does not miss a new one.
   const { rows } = await sql.query(`select table_name from information_schema.columns
     where table_schema = 'public' and column_name = 'household_id' order by 1`);
   tables = rows.map((r) => r.table_name);
 });
 afterAll(cleanup);
 
-describe("oddelenie domácností", () => {
-  it("RLS je zapnuté na každej tabuľke", async () => {
+describe("household isolation", () => {
+  it("RLS is on for every table", async () => {
     const { rows } = await sql.query("select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity");
     expect(rows).toEqual([]);
     expect(tables).toHaveLength(10);
   });
 
-  it("člen vidí svoje riadky v každej tabuľke, cudzie v žiadnej", async () => {
+  it("a member sees their own rows in every table and nobody else's", async () => {
     for (const table of tables) {
       const { rows } = await sql.query(`select count(*)::int n from public.${table} where household_id = $1`, [home]);
-      expect(rows[0].n, `${table} má testovacie dáta`).toBeGreaterThan(0);
+      expect(rows[0].n, `${table} has test data`).toBeGreaterThan(0);
       const mine = await alice.client.from(table).select("household_id");
       expect(mine.error, table).toBeNull();
       expect(mine.data!.length, table).toBe(rows[0].n);
@@ -45,7 +45,7 @@ describe("oddelenie domácností", () => {
     expect((await mallory.client.from("households").select("id")).data).toEqual([{ id: malloryHome }]);
   });
 
-  it("cudzie riadky nezmení ani nezmaže", async () => {
+  it("cannot change or delete other households' rows", async () => {
     const snapshot = async () => JSON.stringify(await Promise.all(tables.map(async (t) =>
       (await sql.query(`select to_jsonb(t) j from public.${t} t where household_id = $1 order by 1`, [home])).rows)));
     const before = await snapshot();
@@ -54,13 +54,13 @@ describe("oddelenie domácností", () => {
       await m.from(table).delete().eq("household_id", home);
       await m.from(table).update({ household_id: malloryHome }).eq("household_id", home);
     }
-    await m.from("households").update({ name: "ukradnuté" }).eq("id", home);
-    await m.from("members").update({ name: "ukradnuté" }).eq("household_id", home);
+    await m.from("households").update({ name: "stolen" }).eq("id", home);
+    await m.from("members").update({ name: "stolen" }).eq("household_id", home);
     expect(await snapshot()).toBe(before);
-    expect((await sql.query("select name from public.households where id = $1", [home])).rows).toEqual([{ name: "Alicina" }]);
+    expect((await sql.query("select name from public.households where id = $1", [home])).rows).toEqual([{ name: "Alice's" }]);
   });
 
-  it("do cudzej domácnosti nič nevloží, ani cez funkcie", async () => {
+  it("cannot insert anything into another household, not even through functions", async () => {
     const m = mallory.client;
     const member = (await alice.client.from("members").select("id").single()).data!.id;
     const ts = new Date().toISOString();
@@ -77,16 +77,16 @@ describe("oddelenie domácností", () => {
       m.rpc("apply_shopping_ops", { p_plan: plan, p_ops: [{ key: "tofu", field: "bought", value: 0, ts }] }),
       m.rpc("remove_member", { p_member: member }),
     ]);
-    attempts.forEach((r, i) => expect(r.error, `pokus ${i}`).not.toBeNull());
+    attempts.forEach((r, i) => expect(r.error, `attempt ${i}`).not.toBeNull());
   });
 
-  it("člen si nemôže prepísať prepojenie účtu ani hlasovať za iného", async () => {
+  it("a member cannot rewrite the account link or vote for someone else", async () => {
     expect((await alice.client.from("members").update({ user_id: mallory.id }).eq("household_id", home)).error).not.toBeNull();
     expect((await alice.client.from("feedback").insert({ household_id: home, user_id: mallory.id, meal_id: "y", value: 1 })).error).not.toBeNull();
     expect((await alice.client.from("invites").select("token_hash")).error).not.toBeNull();
   });
 
-  it("neprihlásený nevidí nič a nezavolá žiadnu funkciu", async () => {
+  it("a signed-out visitor sees nothing and cannot call any function", async () => {
     const anon = anonymous();
     for (const table of [...tables, "households", "price_offers", "price_runs"]) expect((await anon.from(table).select("*")).error, table).not.toBeNull();
     const { rows } = await sql.query(`select p.proname from pg_proc p where pronamespace = 'public'::regnamespace
@@ -94,7 +94,7 @@ describe("oddelenie domácností", () => {
     expect(rows).toEqual([]);
   });
 
-  it("ceny prihlásený číta, ale nezapíše", async () => {
+  it("a signed-in user reads prices but cannot write them", async () => {
     expect((await alice.client.from("price_offers").select("*").limit(1)).error).toBeNull();
     expect((await alice.client.from("price_offers").delete().eq("source", "lidl")).error).not.toBeNull();
     expect((await alice.client.rpc("replace_price_offers", { p_source: "lidl", p_offers: [] })).error).not.toBeNull();

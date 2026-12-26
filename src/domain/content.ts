@@ -18,5 +18,5 @@ export function buildContent(meals: Meal[], ingredients: Ingredient[]): Content 
   };
 }
 
-// Tvar súborov stráži `content-schema.ts` v testoch a v `npm run content:check`.
+// The file format is guarded by `content-schema.ts` in tests and in `npm run content:check`.
 export const content = buildContent(mealsJson as Meal[], ingredientsJson as Ingredient[]);

@@ -1,5 +1,5 @@
--- Domácnosti, plány a nákup. Každá tabuľka domácnosti má household_id a RLS:
--- člen vidí a mení iba svoju domácnosť. Neprihlásený nevidí nič.
+-- Households, plans and shopping. Every household table has household_id and RLS:
+-- a member sees and changes only their own household. A signed-out visitor sees nothing.
 
 create extension if not exists btree_gist with schema extensions;
 create extension if not exists pgcrypto with schema extensions;
@@ -11,13 +11,13 @@ create table public.households (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(trim(name)) between 1 and 60),
   max_active_min int not null default 15 check (max_active_min between 5 and 60),
-  -- Poradie = prednosť pri zobrazení ceny.
+  -- The order = precedence when showing a price.
   stores text[] not null default '{lidl,fresh}' check (stores <@ '{lidl,fresh}'::text[]),
   created_at timestamptz not null default now()
 );
 
 create table public.household_users (
-  -- Účet je najviac v jednej domácnosti.
+  -- An account is in at most one household.
   user_id uuid primary key references auth.users on delete cascade,
   household_id uuid not null references public.households on delete cascade,
   created_at timestamptz not null default now()
@@ -70,7 +70,7 @@ create table public.plans (
   household_id uuid not null references public.households on delete cascade,
   start_date date not null,
   seed bigint not null,
-  -- Rastie s každou zmenou; chráni pred prepísaním zmeny z iného zariadenia.
+  -- Grows with every change; protects against overwriting a change from another device.
   version int not null default 1,
   confirmed_at timestamptz,
   created_at timestamptz not null default now(),
@@ -88,14 +88,14 @@ create table public.plan_entries (
   locked boolean not null default false,
   free boolean not null default false,
   empty_reason text,
-  -- Jedlá, ktoré tu už boli pri vymieňaní odmietnuté.
+  -- Meals already rejected here while swapping.
   seen text[] not null default '{}',
   primary key (plan_id, date, slot),
   foreign key (plan_id, household_id) references public.plans (id, household_id) on delete cascade
 );
 create index on public.plan_entries (household_id);
 
--- Iba stav položiek. Množstvá sa vždy počítajú z plánu.
+-- Only the state of items. Amounts are always calculated from the plan.
 create table public.shopping_items (
   plan_id uuid not null,
   household_id uuid not null,
@@ -126,13 +126,13 @@ create table public.manual_prices (
   ingredient_id text not null,
   store text not null check (store in ('lidl', 'fresh')),
   price_cents int not null check (price_cents between 1 and 100000),
-  -- Za koľko jednotiek suroviny cena je.
+  -- How many units of the ingredient the price is for.
   pack_amount numeric not null check (pack_amount > 0),
   observed_on date not null,
   primary key (household_id, ingredient_id)
 );
 
--- ---------------------------------------------------------------- prístup
+-- ---------------------------------------------------------------- access
 
 create function private.my_household() returns uuid
 language sql stable security definer set search_path = '' as $$
@@ -151,7 +151,7 @@ begin
     execute format('alter table public.%I enable row level security', t);
     execute format('grant all on public.%I to service_role', t);
   end loop;
-  -- Zápis len tam, kde ho appka naozaj potrebuje. Účty a pozvánky menia iba funkcie nižšie.
+  -- Writing only where the app really needs it. Accounts and invites are changed only by the functions below.
   foreach t in array array['attendance', 'free_slots', 'plans', 'plan_entries', 'shopping_items', 'manual_prices'] loop
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
     execute format('create policy household_all on public.%I for all to authenticated
@@ -170,12 +170,12 @@ grant select on public.household_users to authenticated;
 create policy household_select on public.household_users for select to authenticated
   using (household_id = (select private.my_household()));
 
--- Hash tokenu netreba ukazovať nikomu.
+-- Nobody needs to see the token hash.
 grant select (id, household_id, expires_at) on public.invites to authenticated;
 create policy household_select on public.invites for select to authenticated
   using (household_id = (select private.my_household()));
 
--- user_id sa klientom meniť nedá, prepojenie účtu robia funkcie.
+-- Clients cannot change user_id; functions link accounts.
 grant select, update (name, diet, allergies, disliked, protein_goal_g) on public.members to authenticated;
 create policy household_select on public.members for select to authenticated
   using (household_id = (select private.my_household()));
@@ -193,7 +193,7 @@ create policy own_update on public.feedback for update to authenticated
 create policy own_delete on public.feedback for delete to authenticated
   using (household_id = (select private.my_household()) and user_id = (select auth.uid()));
 
--- ---------------------------------------------------------------- domácnosť
+-- ---------------------------------------------------------------- household
 
 create function public.add_member(p_member jsonb, p_slots text[], p_link_me boolean default false) returns uuid
 language plpgsql security definer set search_path = '' as $$
@@ -226,7 +226,7 @@ begin
   return v_household;
 end $$;
 
--- Nahradí celý opakujúci sa rozvrh naraz.
+-- Replaces the whole recurring schedule at once.
 create function public.save_schedule(p_attendance jsonb, p_free jsonb) returns void
 language plpgsql security invoker set search_path = '' as $$
 declare v_household uuid := private.my_household();
@@ -249,7 +249,7 @@ begin
   if not found then raise exception 'not_found'; end if;
   if v_user = auth.uid() then raise exception 'use_leave'; end if;
   delete from public.members where id = p_member;
-  -- Kto už nie je členom, nemá mať ani prístup.
+  -- Someone who is no longer a member must not keep access.
   delete from public.household_users where user_id = v_user;
 end $$;
 
@@ -258,7 +258,7 @@ language plpgsql security definer set search_path = '' as $$
 declare v_household uuid := private.my_household();
 begin
   if v_household is null then return; end if;
-  -- Zámok, aby dvaja odchádzajúci naraz nenechali domácnosť bez účtu.
+  -- A lock, so that two people leaving at once do not leave the household without an account.
   perform 1 from public.households where id = v_household for update;
   delete from public.members where user_id = auth.uid();
   delete from public.household_users where user_id = auth.uid();
@@ -266,14 +266,14 @@ begin
     and not exists (select 1 from public.household_users u where u.household_id = h.id);
 end $$;
 
--- ---------------------------------------------------------------- pozvánky
+-- ---------------------------------------------------------------- invites
 
 create function private.hash_token(p_token text) returns text
 language sql immutable set search_path = '' as $$
   select encode(extensions.digest(p_token, 'sha256'), 'hex')
 $$;
 
--- Vráti token iba raz, uloží sa len jeho hash. Nová pozvánka zruší staré.
+-- Returns the token only once; only its hash is stored. A new invite cancels the old ones.
 create function public.create_invite() returns table (token text, expires_at timestamptz)
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -288,7 +288,7 @@ begin
   return query select v_token, v_expires;
 end $$;
 
--- Čo pozvaný potrebuje vidieť pred prijatím: názov domácnosti a členov bez účtu.
+-- What an invited person needs to see before accepting: the household name and members without an account.
 create function public.preview_invite(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
@@ -317,9 +317,9 @@ begin
   end if;
 end $$;
 
--- ---------------------------------------------------------------- plán
+-- ---------------------------------------------------------------- plan
 
--- Uloží celý plán naraz. Ak ho medzitým zmenil niekto iný, skončí chybou.
+-- Saves the whole plan at once. Fails if someone else changed it meanwhile.
 create function public.save_plan(p_plan uuid, p_start date, p_seed bigint, p_version int, p_entries jsonb) returns uuid
 language plpgsql security invoker set search_path = '' as $$
 declare
@@ -342,17 +342,17 @@ begin
   return v_plan;
 end $$;
 
--- ---------------------------------------------------------------- nákup
+-- ---------------------------------------------------------------- shopping
 
--- Zlúči zmeny zo zariadenia. Každé pole samostatne, novšia zmena vyhráva; poradie ani opakovanie nevadí.
--- Rovnaké pravidlo má `applyOp` v src/domain/shopping.ts.
--- Vráti výsledný stav zmenených položiek, aby zariadenie prevzalo časy servera, nie svoje.
+-- Merges changes from a device. Each field separately, the newer change wins; order and repetition do not matter.
+-- `applyOp` in src/domain/shopping.ts has the same rule.
+-- Returns the resulting state of the changed items, so that the device adopts the server's times, not its own.
 create function public.apply_shopping_ops(p_plan uuid, p_ops jsonb) returns setof public.shopping_items
 language plpgsql security invoker set search_path = '' as $$
 declare
   v_household uuid := private.my_household();
   op record;
-  -- Zariadenie s hodinami napred by inak vyhrávalo navždy.
+  -- Otherwise a device with a fast clock would win forever.
   v_ts timestamptz;
 begin
   if jsonb_array_length(p_ops) > 500 then raise exception 'too_many_ops'; end if;
@@ -390,5 +390,5 @@ grant execute on function
 to authenticated;
 revoke all on function private.hash_token(text) from public, anon;
 
--- Naživo stačí sledovať verziu plánu a stav nákupu. RLS platí aj tu.
+-- For live updates it is enough to watch the plan version and the shopping state. RLS applies here too.
 alter publication supabase_realtime add table public.plans, public.shopping_items;

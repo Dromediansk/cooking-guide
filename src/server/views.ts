@@ -13,7 +13,7 @@ export interface MealView {
   id: string;
   name: string;
   proteinG: number;
-  /** Zaokrúhlené na desiatky, je to len orientácia. */
+  /** Rounded to tens; it is only a rough guide. */
   kcal: number;
   source: MealSource;
   photo: Pick<Photo, "author" | "license" | "licenseUrl" | "url"> | null;
@@ -23,11 +23,11 @@ export interface MealView {
   steps: string[];
   portions: number;
   ingredients: { name: string; amount: string }[];
-  /** Jedlo je už navarené z iného dňa. */
+  /** The meal is already cooked from another day. */
   leftoverFrom: string | null;
-  /** Dni, na ktoré sa pri tomto varení varí navyše. */
+  /** The days for which this cooking makes extra. */
   alsoFor: string[];
-  /** Porušené tvrdé pravidlo (napr. nová alergia, plán sa ešte neprepočítal). */
+  /** A broken hard rule (for example a new allergy, the plan not yet recalculated). */
   danger: string[];
   dislikes: string[];
   vote: -1 | 0 | 1;

@@ -1,4 +1,4 @@
-/** Minimálny robots.txt podľa RFC 9309: skupina pre náš názov alebo „*“, zástupné znaky * a $, dlhšie pravidlo vyhráva. */
+/** A minimal robots.txt per RFC 9309: the group for our name or "*", the wildcards * and $, the longer rule wins. */
 export function isAllowed(robots: string, agent: string, pathAndQuery: string): boolean {
   const groups: { agents: string[]; rules: { allow: boolean; path: string }[] }[] = [];
   let open = false;

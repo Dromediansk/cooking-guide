@@ -4,7 +4,7 @@ import { SLOTS, type PlanEntry, type Slot } from "./types";
 
 export const PLAN_DAYS = 7;
 
-/** Opakujúce sa nastavenie „kto kedy je“. */
+/** The recurring "who eats when" setting. */
 export interface Schedule {
   attendance: { memberId: string; weekday: number; slot: Slot }[];
   freeSlots: { weekday: number; slot: Slot }[];
@@ -23,8 +23,8 @@ export function slotsForWeek(startDate: string, schedule: Schedule): SlotRequest
 }
 
 /**
- * Vstup pre prepočet existujúceho plánu.
- * `regenerate` vymení všetko nezamknuté, `repair` nechá všetko, čo ešte vyhovuje.
+ * Input for recalculating an existing plan.
+ * `regenerate` replaces everything unlocked, `repair` keeps everything that is still suitable.
  */
 export function slotsForUpdate(
   startDate: string, schedule: Schedule, existing: PlanEntry[], today: string, how: "regenerate" | "repair",
@@ -36,7 +36,7 @@ export function slotsForUpdate(
   const upcoming = slotsForWeek(startDate, schedule).filter((s) => s.date >= today).map((request): SlotRequest => {
     const now = find(request.date, request.slot);
     if (!now) return request;
-    // „Jeme vonku“ nastavené len na tento týždeň je zamknuté voľné miesto.
+    // "Eating out" set for this week only is a locked free slot.
     if (now.free && now.locked) return { ...request, free: true };
     if (now.locked) return { ...request, current: { mealId: now.mealId, mode: "locked" } };
     return how === "repair" ? { ...request, current: { mealId: now.mealId, mode: "keep" } } : request;

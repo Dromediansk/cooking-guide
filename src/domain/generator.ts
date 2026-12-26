@@ -10,13 +10,13 @@ export interface SlotRequest {
   date: string;
   slot: Slot;
   eaterIds: string[];
-  /** Jeme vonku. */
+  /** Eating out. */
   free: boolean;
   /**
-   * Čo je na mieste teraz.
-   * - `frozen`: minulosť, nikdy sa nemení ani nekontroluje
-   * - `locked`: zostáva, ak neporušuje tvrdé pravidlo
-   * - `keep`: zostáva, ak neporušuje tvrdé pravidlo, ale nie je zamknuté (oprava plánu po zmene domácnosti)
+   * What is in the slot now.
+   * - `frozen`: the past, never changed or checked
+   * - `locked`: stays unless it breaks a hard rule
+   * - `keep`: stays unless it breaks a hard rule, but is not locked (repairing a plan after a household change)
    */
   current?: { mealId: string | null; mode: "frozen" | "locked" | "keep" };
 }
@@ -25,15 +25,15 @@ export interface GeneratorInput {
   slots: SlotRequest[];
   members: Member[];
   maxActiveMin: number;
-  /** Súčet palcov domácnosti pre jedlo. */
+  /** The household's sum of thumbs for a meal. */
   feedback: Readonly<Record<string, number>>;
-  /** Suroviny, ktoré sú v akcii počas plánu. Bez modulu cien prázdne. */
+  /** Ingredients on promotion during the plan. Empty without the price module. */
   promoIngredientIds: readonly string[];
-  /** Jedlá, ktoré boli nedávno; pri rovnakej kvalite dostanú prednosť iné. */
+  /** Meals eaten recently; at equal quality, others take precedence. */
   recentMealIds: readonly string[];
 }
 
-// Váhy mäkkých pravidiel. Čím vyššia, tým dôležitejšie.
+// Weights of the soft rules. The higher, the more important.
 const COST = {
   dislike: 1000,
   thumbDown: 40,
@@ -62,7 +62,7 @@ function violationCounts(violations: Violation[], into: Map<string, number>) {
   for (const label of labels) into.set(label, (into.get(label) ?? 0) + 1);
 }
 
-/** Jedlá, ktoré smú na miesto. Ak žiadne, tak aj zrozumiteľný dôvod. */
+/** Meals allowed in a slot. If there are none, also an understandable reason. */
 export function candidatesFor(
   slot: Slot, eaters: Member[], maxActiveMin: number, content: Content,
 ): { meals: Meal[]; reason: string | null } {
@@ -78,14 +78,14 @@ export function candidatesFor(
   return { meals, reason: `Z ${inSlot.length} ${SLOT_OF_MANY[slot]} nevyhovuje žiadne: ${why.join(", ")}.` };
 }
 
-/** Odchýlka od cieľa: do −10 % / +23 % mierna, ďalej prudko rastie. */
+/** Deviation from the goal: mild down to −10 % / up to +23 %, then rising steeply. */
 function proteinCost(totalG: number, targetG: number): number {
   const d = (totalG - targetG) / targetG;
   if (d < 0) return 100 * d * d + (d < -0.1 ? 10 + 200 * (-d - 0.1) : 0);
   return 40 * d * d + (d > 0.23 ? 5 + 100 * (d - 0.23) : 0);
 }
 
-/** Spoločná cenová funkcia generátora aj výmeny. Nižšia = lepší týždeň. */
+/** The cost function shared by the generator and the swap. Lower = a better week. */
 function createScorer(entries: PlanEntry[], input: GeneratorInput, content: Content, seed: number) {
   const random = seededRandom(seed ^ 0x9e3779b9);
   const members = new Map(input.members.map((m) => [m.id, m]));
@@ -94,7 +94,7 @@ function createScorer(entries: PlanEntry[], input: GeneratorInput, content: Cont
   const promo = new Set(input.promoIngredientIds);
   const recent = new Set(input.recentMealIds);
 
-  // Cieľ člena na deň sa počas hľadania nemení, mení sa iba obsah miest.
+  // A member's daily goal does not change during the search; only the content of the slots does.
   const goals: { targetG: number; indexes: number[] }[] = [];
   for (const date of new Set(entries.map((e) => e.date))) {
     for (const member of input.members) {
@@ -105,7 +105,7 @@ function createScorer(entries: PlanEntry[], input: GeneratorInput, content: Cont
     }
   }
 
-  // Cena jedla na konkrétnom mieste, nezávislá od zvyšku týždňa.
+  // The cost of a meal in a particular slot, independent of the rest of the week.
   const placeCosts = entries.map(() => new Map<string, number>());
   const placeCost = (index: number, mealId: string) => {
     const cached = placeCosts[index]!.get(mealId);
@@ -157,7 +157,7 @@ function createScorer(entries: PlanEntry[], input: GeneratorInput, content: Cont
       const before = timesCooked.get(meal.id) ?? 0;
       timesCooked.set(meal.id, before + 1);
       if (before > 0) {
-        // Raňajky a snack sa bežne opakujú, dvakrát to isté na obed už menej.
+        // Breakfasts and snacks are commonly repeated; the same lunch twice, less so.
         const light = cooking.entries.every((e) => e.slot === "ranajky" || e.slot === "snack");
         cost += light ? COST.repeatLight * before : COST.repeatCooking * before;
       }
@@ -181,7 +181,7 @@ function createScorer(entries: PlanEntry[], input: GeneratorInput, content: Cont
   };
 }
 
-/** Pripraví miesta a rozhodne, čo je pevné. */
+/** Prepares the slots and decides what is fixed. */
 function prepare(input: GeneratorInput, content: Content) {
   const members = new Map(input.members.map((m) => [m.id, m]));
   const entries: PlanEntry[] = [];
@@ -200,7 +200,7 @@ function prepare(input: GeneratorInput, content: Content) {
     if (base.eaterIds.length === 0) continue;
     const eaters = base.eaterIds.map((id) => {
       const member = members.get(id);
-      if (!member) throw new Error(`Neznámy člen ${id}`);
+      if (!member) throw new Error(`Unknown member ${id}`);
       return member;
     });
     const { meals, reason } = candidatesFor(request.slot, eaters, input.maxActiveMin, content);
@@ -216,8 +216,8 @@ function prepare(input: GeneratorInput, content: Content) {
 }
 
 /**
- * Navrhne týždeň. Čistá funkcia: rovnaký vstup a seed dajú rovnaký výsledok.
- * Tvrdé pravidlá sú zaručené tým, že sa hľadá len medzi vyhovujúcimi jedlami.
+ * Proposes a week. A pure function: the same input and seed give the same result.
+ * Hard rules are guaranteed because the search only covers suitable meals.
  */
 export function generateWeek(input: GeneratorInput, seed: number, content: Content): PlanEntry[] {
   const { entries, open } = prepare(input, content);
@@ -232,13 +232,13 @@ export function generateWeek(input: GeneratorInput, seed: number, content: Conte
   let best = cost;
   let bestIds = open.map(({ index }) => entries[index]!.mealId);
 
-  // Prijímanie s klesajúcim prahom: na začiatku dovolí aj zhoršenie, aby neuviazlo.
+  // Acceptance with a falling threshold: early on it allows a worse result so as not to get stuck.
   for (let step = 0; step < SEARCH_STEPS; step++) {
     const threshold = START_THRESHOLD * (1 - step / SEARCH_STEPS);
     const { index, meals } = pick(open);
     const entry = entries[index]!;
     const previous = entry.mealId;
-    // Každý štvrtý pokus skúsi varenie do zásoby: rovnaké jedlo ako inde v týždni.
+    // Every fourth attempt tries batch cooking: the same meal as elsewhere in the week.
     const copied = random() < 0.25 ? pick(entries).mealId : null;
     entry.mealId = copied && meals.some((m) => m.id === copied) ? copied : pick(meals).id;
     if (entry.mealId === previous) continue;
@@ -255,7 +255,7 @@ export function generateWeek(input: GeneratorInput, seed: number, content: Conte
   }
   open.forEach((o, i) => { entries[o.index]!.mealId = bestIds[i]!; });
 
-  // Dolaďovanie: kým sa dá jednou výmenou zlepšiť, vymeň.
+  // Fine-tuning: while a single swap can improve the week, swap.
   for (let improved = true, pass = 0; improved && pass < 10; pass++) {
     improved = false;
     for (const { index, meals } of open) {
@@ -277,8 +277,8 @@ export function generateWeek(input: GeneratorInput, seed: number, content: Conte
 }
 
 /**
- * Najlepšia náhrada pre jedno miesto, zvyšok týždňa sa nemení.
- * `seen` sú jedlá, ktoré používateľ na tomto mieste už odmietol; keď sa minú, začne sa odznova.
+ * The best replacement for one slot; the rest of the week does not change.
+ * `seen` holds the meals the user has already rejected in this slot; once they run out, it starts over.
  */
 export function swapMeal(
   entries: PlanEntry[], target: Pick<PlanEntry, "date" | "slot">, seen: readonly string[],
@@ -288,7 +288,7 @@ export function swapMeal(
   const entry = draft.find((e) => e.date === target.date && e.slot === target.slot);
   if (!entry) return null;
   const eaters = input.members.filter((m) => entry.eaterIds.includes(m.id));
-  if (eaters.length !== entry.eaterIds.length) throw new Error("Neznámy člen v pláne");
+  if (eaters.length !== entry.eaterIds.length) throw new Error("Unknown member in the plan");
   const meals = candidatesFor(entry.slot, eaters, input.maxActiveMin, content).meals.filter((m) => m.id !== entry.mealId);
   if (meals.length === 0) return null;
 

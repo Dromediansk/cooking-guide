@@ -11,10 +11,10 @@ import type { PlanEntry } from "./types";
 
 const ids = (entries: PlanEntry[]) => entries.map((e) => e.mealId);
 
-describe("ukážková domácnosť", () => {
-  it("má pri 60 seedoch každý deň bez voľného jedla 117 až 160 g bielkovín", () => {
+describe("sample household", () => {
+  it("has 117 to 160 g of protein on every day without a free slot, across 60 seeds", () => {
     for (let seed = 1; seed <= 60; seed++) {
-      // Plán môže začať v ktorýkoľvek deň týždňa.
+      // A plan can start on any day of the week.
       const start = addDays(START, seed % 7);
       const slots = slotsForWeek(start, SAMPLE_SCHEDULE);
       const entries = generateWeek(sampleInput({ slots }), seed, content);
@@ -27,23 +27,23 @@ describe("ukážková domácnosť", () => {
     }
   }, 60_000);
 
-  it("rovnaký vstup a seed dajú rovnaký výsledok, iný seed iný týždeň", () => {
+  it("the same input and seed give the same result, another seed another week", () => {
     const first = generateWeek(sampleInput(), 42, content);
     expect(generateWeek(sampleInput(), 42, content)).toEqual(first);
-    // Poradie vstupu nehrá rolu.
+    // The order of the input does not matter.
     const slots = slotsForWeek(START, SAMPLE_SCHEDULE).reverse().map((s) => ({ ...s, eaterIds: [...s.eaterIds].reverse() }));
     expect(generateWeek(sampleInput({ slots }), 42, content)).toEqual(first);
     expect(ids(generateWeek(sampleInput(), 43, content))).not.toEqual(ids(first));
   });
 
-  it("nemení vstup", () => {
+  it("does not mutate the input", () => {
     const input = sampleInput();
     const copy = structuredClone(input);
     generateWeek(input, 5, content);
     expect(input).toEqual(copy);
   });
 
-  it("plánuje pestro: najviac 2 varenia toho istého, aspoň 10 rôznych jedál", () => {
+  it("plans variety: at most 2 cookings of the same meal, at least 10 different meals", () => {
     for (let seed = 1; seed <= 10; seed++) {
       const entries = generateWeek(sampleInput(), seed, content);
       expect(new Set(ids(entries).filter(Boolean)).size).toBeGreaterThanOrEqual(10);
@@ -57,14 +57,14 @@ describe("ukážková domácnosť", () => {
   });
 });
 
-describe("mäkké pravidlá", () => {
+describe("soft rules", () => {
   const share = (over: Partial<GeneratorInput>, match: (mealId: string) => boolean) => {
     let hits = 0;
     for (let seed = 1; seed <= 12; seed++) hits += ids(generateWeek(sampleInput(over), seed, content)).filter((id) => id && match(id)).length;
     return hits;
   };
 
-  it("👎 jedlo prakticky vyradí a 👍 ho zvýhodní", () => {
+  it("👎 practically rules a meal out and 👍 favours it", () => {
     const id = "tofu-edamame-ryza";
     const neutral = share({}, (m) => m === id);
     expect(neutral).toBeGreaterThan(0);
@@ -72,12 +72,12 @@ describe("mäkké pravidlá", () => {
     expect(share({ feedback: { [id]: 2 } }, (m) => m === id)).toBeGreaterThan(neutral);
   });
 
-  it("surovina v akcii sa použije častejšie", () => {
+  it("an ingredient on promotion is used more often", () => {
     const usesSalmon = (m: string) => content.mealById.get(m)!.ingredients.some((i) => i.id === "losos");
     expect(share({ promoIngredientIds: ["losos"] }, usesSalmon)).toBeGreaterThanOrEqual(share({}, usesSalmon));
   });
 
-  it("neobľúbenej surovine sa vyhne, kým sa dá", () => {
+  it("avoids a disliked ingredient while it can", () => {
     const members = SAMPLE_MEMBERS.map((m) => (m.id === "b" ? { ...m, disliked: ["tofu", "losos"] } : m));
     for (let seed = 1; seed <= 8; seed++) {
       for (const e of generateWeek(sampleInput({ members }), seed, content)) {
@@ -90,11 +90,11 @@ describe("mäkké pravidlá", () => {
   });
 });
 
-describe("varenie do zásoby", () => {
+describe("batch cooking", () => {
   const entry = (day: number, mealId: string): PlanEntry =>
     ({ date: addDays(START, day), slot: "obed", mealId, eaterIds: ["a"], locked: false, free: false, emptyReason: null });
 
-  it("jedno varenie nepokryje viac dní, než jedlo vydrží", () => {
+  it("one cooking does not cover more days than the meal keeps", () => {
     const two = cookings([0, 1, 2].map((d) => entry(d, "tofu-edamame-ryza")), content);
     expect(two.map((c) => c.entries.length)).toEqual([2, 1]);
     const three = cookings([0, 1, 2, 3].map((d) => entry(d, "polievka-cervena-sosovica")), content);
@@ -102,7 +102,7 @@ describe("varenie do zásoby", () => {
     expect(cookings([entry(0, "losos-zelenina-ryza"), entry(1, "losos-zelenina-ryza")], content)).toHaveLength(2);
   });
 
-  it("generátor ho naozaj využíva", () => {
+  it("the generator really uses it", () => {
     let batches = 0;
     for (let seed = 1; seed <= 5; seed++) {
       batches += cookings(generateWeek(sampleInput(), seed, content), content).filter((c) => new Set(c.entries.map((e) => e.date)).size > 1).length;
@@ -111,10 +111,10 @@ describe("varenie do zásoby", () => {
   });
 });
 
-describe("zámok, výmena a oprava plánu", () => {
+describe("locking, swapping and repairing a plan", () => {
   const week = generateWeek(sampleInput(), 3, content);
 
-  it("pregenerovanie nechá zamknuté a minulosť", () => {
+  it("regenerating keeps locked meals and the past", () => {
     const locked = week.map((e, i) => ({ ...e, locked: i === 12 && !!e.mealId }));
     expect(locked.some((e) => e.locked)).toBe(true);
     const today = addDays(START, 2);
@@ -126,7 +126,7 @@ describe("zámok, výmena a oprava plánu", () => {
     expect(ids(next)).not.toEqual(ids(week));
   });
 
-  it("nová alergia vymení aj zamknuté jedlo, ostatné nechá", () => {
+  it("a new allergy replaces even a locked meal and keeps the rest", () => {
     const locked = week.map((e) => ({ ...e, locked: !!e.mealId }));
     const members = SAMPLE_MEMBERS.map((m) => (m.id === "a" ? { ...m, allergies: ["mlieko"] } : m));
     const fixed = generateWeek(sampleInput({ members, slots: slotsForUpdate(START, SAMPLE_SCHEDULE, locked, START, "repair") }), 3, content);
@@ -137,13 +137,13 @@ describe("zámok, výmena a oprava plánu", () => {
     for (const [i, e] of fixed.entries()) if (e.mealId !== week[i]!.mealId) expect(e.locked).toBe(false);
   });
 
-  it("jednorazové „jeme vonku“ prežije pregenerovanie", () => {
+  it("a one-off \"eating out\" survives regeneration", () => {
     const away = week.map((e, i) => (i === 0 ? { ...e, mealId: null, free: true, locked: true } : e));
     const slots = slotsForUpdate(START, SAMPLE_SCHEDULE, away, START, "regenerate");
     expect(generateWeek(sampleInput({ slots }), 9, content)[0]).toMatchObject({ free: true, mealId: null });
   });
 
-  it("opakovaná výmena ukáže všetky možnosti skôr, než sa začne opakovať", () => {
+  it("repeated swaps show every option before starting over", () => {
     const target = week.find((e) => e.slot === "snack")!;
     const options = candidatesFor("snack", [SAMPLE_MEMBERS[0]!], 15, content).meals.length;
     let entries = week;

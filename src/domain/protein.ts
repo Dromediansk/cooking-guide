@@ -2,13 +2,13 @@ import type { Content } from "./content";
 import { mealFacts } from "./meals";
 import type { PlanEntry, Slot } from "./types";
 
-/** Akú časť denného cieľa má pokryť ktorý chod. */
+/** What share of the daily goal each slot should cover. */
 export const SLOT_SHARE: Record<Slot, number> = { ranajky: 0.25, obed: 0.35, snack: 0.1, vecera: 0.3 };
 
 export interface MemberDayProtein {
   bySlot: { slot: Slot; proteinG: number }[];
   totalG: number;
-  /** Cieľ skrátený na chody, ktoré appka tomuto členovi v ten deň plánuje. */
+  /** The goal reduced to the slots the app plans for this member on that day. */
   targetG: number | null;
 }
 

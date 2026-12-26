@@ -1,4 +1,4 @@
-/** mulberry32: malý generátor, ktorý dá pre rovnaký seed vždy rovnakú postupnosť. */
+/** mulberry32: a small generator that always gives the same sequence for the same seed. */
 export function seededRandom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {

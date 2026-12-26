@@ -5,7 +5,7 @@ import { cache } from "react";
 import type { Database } from "./database.types";
 import { assertSupabaseEnv, SUPABASE_KEY, SUPABASE_URL } from "./env";
 
-/** Klient s právami prihláseného používateľa. Všetko prechádza cez RLS. */
+/** A client with the signed-in user's rights. Everything goes through RLS. */
 export const serverClient = cache(async () => {
   assertSupabaseEnv();
   const store = await cookies();
@@ -16,7 +16,7 @@ export const serverClient = cache(async () => {
         try {
           for (const { name, value, options } of all) store.set(name, value, options);
         } catch {
-          // V serverovom komponente sa cookies nastaviť nedajú; obnovu prihlásenia robí proxy.ts.
+          // Cookies cannot be set in a server component; proxy.ts takes care of refreshing the session.
         }
       },
     },

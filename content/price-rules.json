@@ -1,5 +1,5 @@
 {
-  "_navod": "Pravidlo spáruje produkt obchodu so surovinou. include/exclude/category/excludeCategory sú regulárne výrazy nad textom bez diakritiky a malými písmenami; types sú kódy druhov z cenyslovensko.sk. certain=false produkt len vypíše na kontrolu (npm run prices:review). loose=true dovolí predaj na váhu. ownPack=true: jedno balenie v obchode = jedno naše balenie (konzervy s odkvapkanou hmotnosťou).",
+  "_help": "A rule matches a shop product to an ingredient. include/exclude/category/excludeCategory are regular expressions over lowercase text without diacritics; types are type codes from cenyslovensko.sk. certain=false only lists the product for review (npm run prices:review). loose=true allows sale by weight. ownPack=true: one pack in the shop = one of our packs (cans with a drained weight).",
   "rules": [
     { "ingredient": "banan", "source": "ceny-slovensko", "types": ["bj"], "loose": true, "certain": true },
     { "ingredient": "banan", "source": "lidl", "include": "^(bio )?banany$", "loose": true, "certain": true },

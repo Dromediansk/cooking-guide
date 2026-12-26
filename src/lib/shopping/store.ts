@@ -8,7 +8,7 @@ export interface ShoppingState {
   snapshot: Snapshot | null;
   pending: PendingOp[];
   offline: boolean;
-  /** Niečo, čo má človek vedieť, napr. že týždeň medzitým zmizol. */
+  /** Something the person should know, for example that the week has disappeared meanwhile. */
   notice: string | null;
 }
 export const INITIAL_STATE: ShoppingState = { phase: "loading", snapshot: null, pending: [], offline: false, notice: null };
@@ -17,7 +17,7 @@ type Change = { field: ItemField; value: number | boolean; name?: string };
 const TS = { bought: "boughtTs", atHome: "atHomeTs", deleted: "deletedTs" } as const;
 const RETRY_MS = [3_000, 8_000, 20_000, 60_000];
 
-/** Zo stavov servera vyberie pre každé pole novší. Neskoro doručená správa tak nič nevráti späť. */
+/** Picks the newer server state for each field, so a late message cannot revert anything. */
 function newer(a: ItemState | undefined, b: ItemState): ItemState {
   if (!a) return b;
   const pick = (ts: "boughtTs" | "atHomeTs" | "deletedTs") => ((a[ts] ?? "") > (b[ts] ?? "") ? a : b);
@@ -34,8 +34,8 @@ const mergeItems = (old: ItemState[] = [], incoming: ItemState[]) => {
 };
 
 /**
- * Nákup, ktorý žije v zariadení. Ťuknutie sa hneď uloží lokálne a zobrazí,
- * na server odíde, keď je sieť. Zobrazený stav = stav servera + neodoslané zmeny.
+ * A shopping list that lives on the device. A tap is stored locally and shown at once,
+ * and goes to the server when there is a network. Displayed state = server state + unsent changes.
  */
 export class ShoppingStore {
   private state = INITIAL_STATE;
@@ -67,7 +67,7 @@ export class ShoppingStore {
       const [snapshot, pending] = await Promise.all([this.local.readSnapshot(), this.local.readOps()]);
       if (snapshot) this.set({ phase: "ready", snapshot, pending: pending.filter((p) => p.userId === snapshot.userId) });
     } catch (error) {
-      console.warn("Lokálne úložisko nie je dostupné:", error);
+      console.warn("Local storage is not available:", error);
     }
     await this.sync();
   }
@@ -82,7 +82,7 @@ export class ShoppingStore {
 
   dismissNotice = () => this.set({ notice: null });
 
-  /** Stav položiek týždňa vrátane neodoslaných zmien. */
+  /** The state of the week's items, including unsent changes. */
   itemStates(planId: string): Map<string, ItemState> {
     return withPendingOps(this.state.snapshot?.items[planId] ?? [], this.state.pending.filter((p) => p.planId === planId).map((p) => p.op));
   }
@@ -90,25 +90,25 @@ export class ShoppingStore {
   async change(planId: string, key: string, change: Change) {
     const { snapshot } = this.state;
     if (!snapshot) return;
-    // Zmena musí byť novšia než to, čo človek vidí, aj keď hodiny telefónu meškajú.
+    // The change must be newer than what the person sees, even if the phone's clock is slow.
     const seen = this.itemStates(planId).get(key)?.[TS[change.field]];
     const ts = new Date(Math.max(this.now(), seen ? Date.parse(seen) + 1 : 0)).toISOString();
     const entry = { userId: snapshot.userId, planId, op: { key, ts, ...change } as ItemOp };
     const temporary: PendingOp = { ...entry, id: this.memoryId-- };
-    // Najprv na obrazovku, až potom na disk: ťuknutie nesmie čakať.
+    // Screen first, disk second: a tap must not wait.
     this.set({ pending: [...this.state.pending, temporary] });
     try {
       const id = await this.local.addOp(entry);
       if (this.state.pending.includes(temporary)) this.set({ pending: this.state.pending.map((p) => (p === temporary ? { ...p, id } : p)) });
-      // Medzitým už odišla na server, z fronty na disku ju treba vyradiť.
+      // It has already gone to the server, so it must be removed from the queue on disk.
       else await this.local.removeOps([id]);
     } catch (error) {
-      console.warn("Zmena je len v pamäti, lokálne úložisko zlyhalo:", error);
+      console.warn("The change is only in memory, local storage failed:", error);
     }
     await this.sync();
   }
 
-  /** Odošle čakajúce zmeny a načíta stav. Naraz beží najviac jedna. */
+  /** Sends pending changes and loads the state. At most one runs at a time. */
   sync(): Promise<void> {
     if (this.running) {
       this.again = true;
@@ -129,7 +129,7 @@ export class ShoppingStore {
       await this.flush();
       const loaded = await this.api.load();
       if (loaded === "signed-out" || loaded === "no-household") {
-        // Neodoslané zmeny ostávajú v zariadení, kým sa človek znova neprihlási.
+        // Unsent changes stay on the device until the person signs in again.
         this.set({ phase: loaded, offline: false });
         return;
       }
@@ -140,7 +140,7 @@ export class ShoppingStore {
       this.failures = 0;
       let { pending } = this.state;
       if (previous?.userId !== loaded.userId) {
-        // Iný účet v tom istom zariadení: cudzie zmeny nikdy neposielať pod týmto účtom.
+        // Another account on the same device: never send someone else's changes under this account.
         pending = (await this.local.readOps().catch(() => [])).filter((p) => p.userId === loaded.userId);
         if (pending.length > 0) this.again = true;
       }
@@ -148,7 +148,7 @@ export class ShoppingStore {
       await this.persist();
       this.listen(loaded.householdId);
     } catch (error) {
-      if (!(error instanceof OfflineError)) console.error("Synchronizácia nákupu:", error);
+      if (!(error instanceof OfflineError)) console.error("Shopping sync:", error);
       this.set({ offline: true, phase: this.state.phase === "loading" ? "unavailable" : this.state.phase });
       if (this.stopped) return;
       this.retry = setTimeout(() => void this.sync(), RETRY_MS[Math.min(this.failures++, RETRY_MS.length - 1)]);
@@ -157,14 +157,14 @@ export class ShoppingStore {
 
   private async flush() {
     if (this.state.pending.length === 0) return;
-    // Zmeny patria účtu, ktorý ich urobil. Pod iným by ich server odmietol a stratili by sa.
+    // Changes belong to the account that made them. Under another one the server would refuse them and they would be lost.
     if ((await this.api.currentUser()) !== this.state.snapshot?.userId) return;
     while (this.state.snapshot && this.state.pending.length > 0) {
       const planId = this.state.pending[0]!.planId;
       const batch = this.state.pending.filter((p) => p.planId === planId).slice(0, 200);
       const result = await this.api.apply(planId, batch.map((p) => p.op));
       const { snapshot } = this.state;
-      // Id sa mohlo medzitým zmeniť z dočasného na trvalé, preto sa porovnáva samotná zmena.
+      // The id may have changed from temporary to permanent meanwhile, so the change itself is compared.
       const sent = new Set(batch.map((p) => p.op));
       const done = this.state.pending.filter((p) => sent.has(p.op));
       if (Array.isArray(result)) {
@@ -179,14 +179,14 @@ export class ShoppingStore {
             : `Server neprijal zmeny v nákupe (${batch.length}). Skontroluj odškrtnuté položky.`,
         });
       }
-      // Najprv uložiť výsledok, až potom zahodiť z fronty: pád medzitým zmenu len zopakuje.
+      // Store the result first, only then drop it from the queue: a crash in between merely repeats the change.
       await this.persist();
       await this.local.removeOps(done.map((p) => p.id).filter((id) => id > 0)).catch((e) => console.warn(e));
     }
   }
 
   private async persist() {
-    if (this.state.snapshot) await this.local.writeSnapshot(this.state.snapshot).catch((e) => console.warn("Zoznam sa neuložil do zariadenia:", e));
+    if (this.state.snapshot) await this.local.writeSnapshot(this.state.snapshot).catch((e) => console.warn("The list was not saved to the device:", e));
   }
 
   private listen(householdId: string) {

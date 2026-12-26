@@ -21,7 +21,7 @@ const ENTITIES: Record<string, string> = { quot: '"', amp: "&", lt: "<", gt: ">"
 const unescapeHtml = (text: string) => text.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, (all, hex, dec, name) =>
   hex ? String.fromCodePoint(parseInt(hex, 16)) : dec ? String.fromCodePoint(Number(dec)) : ENTITIES[name.toLowerCase()] ?? all);
 
-/** „Iba v predajniach od 21.12. - 03.01.“ Rok v texte nie je, berie sa najbližší k dnešku. */
+/** "Iba v predajniach od 21.12. - 03.01." The text has no year, so the one closest to today is used. */
 export function parseValidity(text: string, today: string): { from: string; to: string } | null {
   const match = text.match(/(\d{1,2})\.\s?(\d{1,2})\.(?:\d{4})?\s*[-–]\s*(\d{1,2})\.\s?(\d{1,2})\./);
   if (!match) return null;
@@ -39,7 +39,7 @@ export function parseValidity(text: string, today: string): { from: string; to: 
   return from && from <= to ? { from, to } : null;
 }
 
-/** null = nečitateľný produkt, "skip" = čitateľný, ale nie potravina alebo bez ceny. */
+/** null = an unreadable product, "skip" = readable, but not food or without a price. */
 export function parseProduct(raw: unknown, today: string): RawOffer | "skip" | null {
   const parsed = productSchema.safeParse(raw);
   if (!parsed.success) return null;
@@ -55,11 +55,11 @@ export function parseProduct(raw: unknown, today: string): RawOffer | "skip" | n
   return {
     store: "lidl", productKey: p.productId, name: p.fullTitle.trim(), type: null, category,
     packAmount: pack?.packAmount ?? 1, packUnit: pack?.packUnit ?? "ks", perWeight: pack?.perWeight ?? false,
-    // Cena na stránke je časovo obmedzená ponuka, bežná je tá prečiarknutá.
+    // The price on the page is a time-limited offer; the regular one is struck through.
     priceCents: toCents(p.price?.oldPrice), promoCents, loyaltyCents,
-    // Bez uvedenej platnosti vieme len to, že platí dnes.
+    // Without a stated validity, all we know is that it applies today.
     promoFrom: validity?.from ?? today, promoTo: validity?.to ?? today,
-    observedOn: today, doubt: pack ? null : "veľkosť balenia sa nedá prečítať",
+    observedOn: today, doubt: pack ? null : "the pack size cannot be read",
   };
 }
 
@@ -96,8 +96,8 @@ export const lidl: PriceSource = {
     };
     read(start);
     for (const path of categories) read(await get(ORIGIN + path));
-    log(`${categories.length} kategórií, ${offers.size} potravín`);
-    if (seen === 0 || invalid > seen * 0.2) throw new Error(`lidl.sk zmenil formát stránky (nečitateľných ${invalid} z ${seen})`);
+    log(`${categories.length} categories, ${offers.size} food products`);
+    if (seen === 0 || invalid > seen * 0.2) throw new Error(`lidl.sk changed its page format (${invalid} of ${seen} unreadable)`);
     return [...offers.values()];
   },
 };

@@ -8,13 +8,13 @@ export interface MealFacts {
   kcal: number;
   allergens: Allergen[];
   diet: Diet;
-  /** Aspoň jedna hodnota nie je overená v databáze. */
+  /** At least one value is not verified in a database. */
   approximate: boolean;
-  /** Surovina, z ktorej je najviac bielkovín. */
+  /** The ingredient that provides the most protein. */
   mainProteinId: string;
 }
 
-/** Všetko sa počíta zo surovín, v súbore jedál sa tieto údaje neuvádzajú. */
+/** Everything is calculated from ingredients; the meals file does not state these values. */
 export function mealFacts(meal: Meal, content: Content): MealFacts {
   let proteinG = 0;
   let kcal = 0;
@@ -25,7 +25,7 @@ export function mealFacts(meal: Meal, content: Content): MealFacts {
   const allergens = new Set<Allergen>();
   for (const { id, amount } of meal.ingredients) {
     const ingredient = content.ingredientById.get(id);
-    if (!ingredient) throw new Error(`Jedlo ${meal.id} používa neznámu surovinu ${id}`);
+    if (!ingredient) throw new Error(`Meal ${meal.id} uses an unknown ingredient ${id}`);
     const protein = (amount * ingredient.gramsPerUnit * ingredient.protein100g) / 100;
     proteinG += protein;
     kcal += (amount * ingredient.gramsPerUnit * ingredient.kcal100g) / 100;
@@ -42,7 +42,7 @@ export type Violation =
   | { kind: "allergy"; member: Member; what: string }
   | { kind: "time" };
 
-/** Tvrdé pravidlá. Prázdny výsledok = jedlo je pre týchto ľudí v poriadku. */
+/** Hard rules. An empty result = the meal is fine for these people. */
 export function hardViolations(meal: Meal, facts: MealFacts, eaters: Member[], maxActiveMin: number, content: Content): Violation[] {
   const violations: Violation[] = [];
   for (const member of eaters) {
@@ -62,7 +62,7 @@ export function hardViolations(meal: Meal, facts: MealFacts, eaters: Member[], m
   return violations;
 }
 
-/** Kto z jediacich nemá rád ktorú surovinu. */
+/** Which eater dislikes which ingredient. */
 export function dislikesIn(meal: Meal, eaters: Member[]): { member: Member; ingredientId: string }[] {
   return eaters.flatMap((member) =>
     meal.ingredients.filter((i) => member.disliked.includes(i.id)).map((i) => ({ member, ingredientId: i.id })));

@@ -4,7 +4,7 @@ import { expect, type Page } from "@playwright/test";
 const MAILBOX = "http://127.0.0.1:54524";
 export const newEmail = () => `e2e-${randomUUID().slice(0, 8)}@example.test`;
 
-/** Prečíta prihlasovací e-mail z lokálnej schránky (Mailpit). */
+/** Reads the sign-in email from the local mailbox (Mailpit). */
 export async function readMail(email: string): Promise<{ link: string; code: string }> {
   let html = "";
   await expect(async () => {
@@ -33,18 +33,18 @@ export async function signIn(page: Page, email: string, path = "/", how: "link" 
   }
 }
 
-/** Domácnosť s jedným pescetariánom a cieľom 130 g. Skončí na návrhu týždňa. */
+/** A household with one pescetarian and a 130 g goal. Ends on the proposed week. */
 export async function onboard(page: Page, name = "Miška") {
   await expect(page.getByRole("heading", { name: "Pre koho varíme?" })).toBeVisible();
   await page.getByLabel("Tvoje meno").fill(name);
   await page.getByText("Pescetariánska").click();
   await page.getByLabel(/Bielkoviny na deň/).fill("130");
   await page.getByRole("button", { name: "Navrhnúť prvý týždeň" }).click();
-  await expect(page).toHaveURL(/\/tyzden/);
-  await expect(page.getByTestId("jedlo").first()).toBeVisible();
+  await expect(page).toHaveURL(/\/week/);
+  await expect(page.getByTestId("meal").first()).toBeVisible();
 }
 
 export const row = (page: Page, key: string) => page.locator(`li[data-key="${key}"]`);
 export const todoRows = (page: Page) => page.locator('li[data-status="todo"]');
-/** Počká, kým sa offline kópia nákupu naozaj uloží. */
-export const offlineReady = (page: Page) => page.waitForFunction(async () => !!(await caches.match("/nakup")) && !!navigator.serviceWorker.controller);
+/** Waits until the offline copy of the shopping list is really stored. */
+export const offlineReady = (page: Page) => page.waitForFunction(async () => !!(await caches.match("/shopping")) && !!navigator.serviceWorker.controller);

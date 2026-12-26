@@ -6,7 +6,7 @@ import { SAMPLE_MEMBERS, SAMPLE_SCHEDULE } from "./sample";
 import { slotsForWeek } from "./schedule";
 import { DIETS, type Member, type PlanEntry } from "./types";
 
-/** Pondelok. */
+/** Monday. */
 export const START = "2026-12-28";
 export const sampleInput = (over: Partial<GeneratorInput> = {}): GeneratorInput => ({
   slots: slotsForWeek(START, SAMPLE_SCHEDULE), members: SAMPLE_MEMBERS, maxActiveMin: 15,
@@ -14,8 +14,8 @@ export const sampleInput = (over: Partial<GeneratorInput> = {}): GeneratorInput 
 });
 
 /**
- * Nezávislá kontrola tvrdých pravidiel priamo nad surovinami.
- * Zámerne nepoužíva `hardViolations`, inak by test overoval kód ním samým.
+ * An independent check of the hard rules, directly on the ingredients.
+ * Deliberately does not use `hardViolations`, otherwise the code would be verifying itself.
  */
 export function expectSafe(entries: PlanEntry[], members: Member[], maxActiveMin: number) {
   for (const entry of entries) {

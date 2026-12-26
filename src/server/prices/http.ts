@@ -12,8 +12,8 @@ export interface HttpDeps {
 export const realHttp: HttpDeps = { fetch: (...args) => fetch(...args), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
 
 /**
- * Jedna požiadavka naraz, medzi nimi pauza, žiadne opakovanie.
- * Blokovanie (403, 429, reset spojenia) zdroj ukončí; ochrana sa neobchádza.
+ * One request at a time with a pause between them, and no retries.
+ * Blocking (403, 429, connection reset) ends the source; the protection is never bypassed.
  */
 export function politeGet(source: PriceSource, deps: HttpDeps, log: (m: string) => void): SourceContext["get"] {
   const robots = new Map<string, string>();
@@ -30,12 +30,12 @@ export function politeGet(source: PriceSource, deps: HttpDeps, log: (m: string) 
     let text: string;
     try {
       const response = await request(`${origin}/robots.txt`);
-      // Chýbajúci súbor znamená, že pravidlá neexistujú. Odmietnutie je blokovanie.
+      // A missing file means there are no rules. A refusal is blocking.
       if (response.status >= 500 || [401, 403, 429].includes(response.status)) throw new Error(`HTTP ${response.status}`);
       text = response.ok ? await response.text() : "";
     } catch (error) {
-      if (source.whenRobotsUnreadable === "stop") throw new Error(`robots.txt na ${origin} sa nedá prečítať, nesťahujem`, { cause: error });
-      log(`robots.txt na ${origin} sa nedá prečítať, pokračujem podľa zadania`);
+      if (source.whenRobotsUnreadable === "stop") throw new Error(`robots.txt at ${origin} cannot be read, not downloading`, { cause: error });
+      log(`robots.txt at ${origin} cannot be read, continuing as the brief requires`);
       text = "";
     }
     robots.set(origin, text);
@@ -44,9 +44,9 @@ export function politeGet(source: PriceSource, deps: HttpDeps, log: (m: string) 
 
   return async (url) => {
     const { origin, pathname, search } = new URL(url);
-    if (!isAllowed(await robotsFor(origin), AGENT, pathname + search)) throw new Error(`robots.txt nepovoľuje ${pathname}`);
+    if (!isAllowed(await robotsFor(origin), AGENT, pathname + search)) throw new Error(`robots.txt disallows ${pathname}`);
     const response = await request(url);
-    if (!response.ok) throw new Error(`HTTP ${response.status} pri ${pathname}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status} at ${pathname}`);
     return response.text();
   };
 }

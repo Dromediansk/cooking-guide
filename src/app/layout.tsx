@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-// Atkinson je kreslený na čitateľnosť, čo sa hodí na zoznam v obchode.
+// Atkinson is designed for legibility, which suits a list read in a shop.
 const text = Atkinson_Hyperlegible_Next({ subsets: ["latin", "latin-ext"], variable: "--font-text", display: "swap", adjustFontFallback: false });
 const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
 

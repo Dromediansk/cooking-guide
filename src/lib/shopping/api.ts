@@ -6,14 +6,14 @@ import { browserClient } from "../supabase/browser";
 import type { Tables } from "../supabase/database.types";
 import { OfflineError, type ShoppingApi } from "./types";
 
-// Rovnaký tvar času z databázy aj z prehliadača, aby sa dal porovnávať ako text.
+// The same time format from the database and the browser, so that it can be compared as text.
 const iso = (ts: string | null) => (ts === null ? null : new Date(ts).toISOString());
 const toItem = (r: Tables<"shopping_items">): ItemState => ({
   key: r.key, name: r.name, bought: Number(r.bought), atHome: r.at_home, deleted: r.deleted,
   boughtTs: iso(r.bought_ts), atHomeTs: iso(r.at_home_ts), deletedTs: iso(r.deleted_ts),
 });
 
-/** Výpadok siete, servera alebo prihlásenia sa oplatí skúsiť znova, chybu v dátach nie. */
+/** A network, server or sign-in outage is worth retrying; a data error is not. */
 const temporary = (status: number) => status === 0 || status === 401 || status === 403 || status === 408 || status === 429 || status >= 500;
 
 function check<T>(result: { data: T | null; error: { message: string } | null; status: number }): T {
@@ -21,7 +21,7 @@ function check<T>(result: { data: T | null; error: { message: string } | null; s
   if (temporary(result.status)) throw new OfflineError(result.error.message);
   throw new Error(result.error.message);
 }
-/** Ceny sú doplnok: keď zlyhajú, zoznam funguje ďalej. */
+/** Prices are an extra: when they fail, the list keeps working. */
 const optional = <T,>(result: { data: T[] | null; error: unknown }): T[] => (result.error ? [] : result.data ?? []);
 
 export const supabaseApi: ShoppingApi = {
@@ -78,18 +78,18 @@ export const supabaseApi: ShoppingApi = {
   subscribe(householdId, on) {
     const supabase = browserClient();
     const filter = `household_id=eq.${householdId}`;
-    const channel = supabase.channel(`nakup:${householdId}`)
+    const channel = supabase.channel(`shopping:${householdId}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "shopping_items", filter }, ({ new: row }) => {
         if ("plan_id" in row) on.item(row.plan_id as string, toItem(row as Tables<"shopping_items">));
       })
-      // Verzia plánu rastie s každou zmenou jedál.
+      // The plan version grows with every change to the meals.
       .on("postgres_changes", { event: "*", schema: "public", table: "plans", filter }, () => on.stale())
-      // „SUBSCRIBED“ príde skôr, než databáza začne posielať zmeny. Až táto správa znamená, že nič neutečie;
-      // čo sa zmenilo dovtedy (aj počas výpadku spojenia), treba dočítať.
+      // "SUBSCRIBED" arrives before the database starts sending changes. Only this message means nothing will be missed;
+      // whatever changed until then (including during a connection outage) must be fetched.
       .on("system", {}, (message: { extension?: string; status?: string; message?: string }) => {
         if (message.extension !== "postgres_changes") return;
         if (message.status === "ok") on.stale();
-        else console.warn("Živé zmeny nejdú, zoznam sa obnovuje v intervale:", message.message);
+        else console.warn("Live changes are not working, the list refreshes on an interval:", message.message);
       })
       .subscribe();
     return () => void supabase.removeChannel(channel);

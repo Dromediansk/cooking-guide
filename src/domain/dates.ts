@@ -1,4 +1,4 @@
-/** Dátumy sú vždy reťazce YYYY-MM-DD, aby ich neposúvalo časové pásmo. */
+/** Dates are always YYYY-MM-DD strings, so that time zones cannot shift them. */
 const DAY = 86_400_000;
 
 const toMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
@@ -8,7 +8,7 @@ export const addDays = (iso: string, days: number) => toIso(toMs(iso) + days * D
 export const daysBetween = (from: string, to: string) => Math.round((toMs(to) - toMs(from)) / DAY);
 export const dateRange = (start: string, days: number) => Array.from({ length: days }, (_, i) => addDays(start, i));
 
-/** 1 = pondelok, 7 = nedeľa. */
+/** 1 = Monday, 7 = Sunday. */
 export const isoWeekday = (iso: string) => ((new Date(toMs(iso)).getUTCDay() + 6) % 7) + 1;
 
 export const isIsoDate = (value: string) =>
@@ -17,7 +17,7 @@ export const isIsoDate = (value: string) =>
 const bratislava = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Europe/Bratislava", year: "numeric", month: "2-digit", day: "2-digit",
 });
-/** Dátum na Slovensku v danom okamihu. */
+/** The date in Slovakia at the given moment. */
 export const bratislavaDate = (at: Date) => bratislava.format(at);
 
 const fmt = (options: Intl.DateTimeFormatOptions) => {

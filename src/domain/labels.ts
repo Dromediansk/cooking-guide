@@ -1,7 +1,7 @@
 import type { Department, Diet, Slot, Unit } from "./types";
 
 export const SLOT_LABEL: Record<Slot, string> = { ranajky: "Raňajky", obed: "Obed", snack: "Snack", vecera: "Večera" };
-/** Genitív množného čísla: „z 12 obedov“. */
+/** Genitive plural: "z 12 obedov". */
 export const SLOT_OF_MANY: Record<Slot, string> = { ranajky: "raňajok", obed: "obedov", snack: "snackov", vecera: "večerí" };
 
 export const DIET_LABEL: Record<Diet, string> = {
@@ -20,15 +20,15 @@ export function formatAmount(amount: number, unit: Unit): string {
   return `${number.format(amount)} ${unit}`;
 }
 
-/** „3 ks“, „2 kg“, „2 × kelímok 400 g“. */
+/** "3 ks", "2 kg", "2 × kelímok 400 g". */
 export function formatPacks(packs: number, pack: { size: number; label: string }, unit: Unit): string {
   if (pack.label === "ks") return `${packs} ks`;
   if (pack.label === "kg" || pack.label === "liter") return formatAmount(packs * pack.size, unit);
-  // Pri konzervách a balení po kusoch je veľkosť už v názve.
+  // For cans and packs sold by the piece, the size is already in the name.
   const size = unit === "ks" || /\d/.test(pack.label) ? "" : ` ${formatAmount(pack.size, unit)}`;
   return `${packs} × ${pack.label}${size}`;
 }
 
-/** 1 jedlo, 2 jedlá, 5 jedál. */
+/** 1 jedlo, 2 jedlá, 5 jedál (Slovak plural forms). */
 export const plural = (n: number, one: string, few: string, many: string) =>
   `${number.format(n)} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;

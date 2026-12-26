@@ -1,53 +1,53 @@
-# Plán a dátový model
+# Plan and data model
 
-Appka raz týždenne navrhne domácnosti jedlá a nákup. Človek návrh potvrdí alebo ťukne na výmenu.
+Once a week the app proposes meals and shopping to a household. People confirm the proposal or tap to swap.
 
-## Vrstvy
+## Layers
 
-| Vrstva | Kde | Pravidlo |
+| Layer | Where | Rule |
 |---|---|---|
-| Obsah | `content/*.json` | Suroviny, jedlá, pravidlá párovania cien. Žiadny kód. |
-| Doména | `src/domain` | Čisté funkcie: diéty, bielkoviny, generátor, nákupný zoznam, zlučovanie zmien. Bez databázy, UI a hodín. |
-| Ceny | `src/server/prices` | Samostatný modul. Zvyšok appky číta len hotové riadky z databázy a zvládne aj ich absenciu. |
-| Server | `src/server`, server actions | Načíta dáta používateľa cez RLS, zavolá doménu, uloží výsledok. |
-| UI | `src/app`, `src/components` | Dnes, Týždeň, Nákup, Domácnosť. |
-| Offline | `public/sw.js`, `src/lib/shopping` | Nákup beží z IndexedDB, zmeny idú do fronty a zosúladia sa. |
+| Content | `content/*.json` | Ingredients, meals, price matching rules. No code. |
+| Domain | `src/domain` | Pure functions: diets, protein, generator, shopping list, merging changes. No database, UI or clock. |
+| Prices | `src/server/prices` | A separate module. The rest of the app only reads finished rows from the database and copes with their absence. |
+| Server | `src/server`, server actions | Loads the user's data through RLS, calls the domain, saves the result. |
+| UI | `src/app`, `src/components` | Today (Dnes), Week (Týždeň), Shopping (Nákup), Household (Domácnosť). |
+| Offline | `public/sw.js`, `src/lib/shopping` | Shopping runs from IndexedDB; changes go into a queue and are synchronised. |
 
-## Dátový model
+## Data model
 
 ```
-households 1─* household_users (účet, najviac jedna domácnosť)
-           1─* invites          (len hash tokenu, platnosť 7 dní)
-           1─* members          (diéta, alergie, neobľúbené, cieľ bielkovín; účet je nepovinný)
-           1─* attendance       (člen × deň v týždni × jedlo = je)
-           1─* free_slots       (deň v týždni × jedlo = voľné)
-           1─* plans            (7 dní od start_date, seed, verzia, potvrdené)
-                 1─* plan_entries   (dátum × chod: jedlo, kto je, zámok, voľné, dôvod prázdneho miesta)
-                 1─* shopping_items (len STAV: odškrtnuté/máme doma/vlastná položka)
-           1─* feedback         (účet × jedlo = 👍/👎)
-           1─* manual_prices    (cena zadaná domácnosťou)
+households 1─* household_users (account, at most one household)
+           1─* invites          (token hash only, valid for 7 days)
+           1─* members          (diet, allergies, dislikes, protein goal; account is optional)
+           1─* attendance       (member × weekday × slot = eats)
+           1─* free_slots       (weekday × slot = free)
+           1─* plans            (7 days from start_date, seed, version, confirmed)
+                 1─* plan_entries   (date × slot: meal, who eats, lock, free, reason for an empty slot)
+                 1─* shopping_items (STATE only: checked off/at home/custom item)
+           1─* feedback         (account × meal = 👍/👎)
+           1─* manual_prices    (price entered by the household)
 
-price_offers, price_runs  (spoločné pre všetkých, zapisuje iba server)
+price_offers, price_runs  (shared by everyone, written only by the server)
 ```
 
-- **Množstvá sa neukladajú.** Zoznam sa vždy počíta z `plan_entries`, preto sa nemôže rozísť s plánom.
-  V databáze je iba stav: koľko z položky je kúpené a či je doma.
-- **Varenie do zásoby sa neukladá.** Odvodí sa z plánu: ďalší výskyt jedla do jeho trvanlivosti je zvyšok z toho istého varenia.
-- **Bielkoviny, alergény a diéta jedla sa neukladajú.** Počítajú sa zo surovín.
+- **Amounts are not stored.** The list is always calculated from `plan_entries`, so it cannot drift from the plan.
+  The database holds only state: how much of an item has been bought and whether it is at home.
+- **Batch cooking is not stored.** It is derived from the plan: a later occurrence of a meal within its shelf life is a leftover from the same cooking.
+- **A meal's protein, allergens and diet are not stored.** They are calculated from ingredients.
 
-## Generátor
+## Generator
 
-`generateWeek(vstup, seed)`:
-1. Pre každé miesto vyradí jedlá, ktoré porušujú diétu, alergiu alebo časový limit. Nič nezostalo → prázdne miesto s dôvodom.
-2. Hľadá najlacnejšiu kombináciu (náhodné zmeny so seedom, potom lokálne dolaďovanie) podľa bielkovín, spoločných surovín, pestrosti, spätnej väzby a akcií.
-3. Výmena je tá istá cenová funkcia s jedným voľným miestom.
+`generateWeek(input, seed)`:
+1. For each slot, rules out meals that break a diet, allergy or time limit. Nothing left → an empty slot with a reason.
+2. Searches for the cheapest combination (seeded random changes, then local fine-tuning) by protein, shared ingredients, variety, feedback and promotions.
+3. A swap is the same cost function with a single free slot.
 
-## Offline nákup
+## Offline shopping
 
-Každé ťuknutie = operácia s časom, hneď sa prejaví lokálne a uloží do fronty v IndexedDB. Databázová funkcia
-`apply_shopping_ops` ju zlúči po jednotlivých poliach (novšia zmena vyhráva), takže poradie ani opakovanie nevadí.
-Druhé zariadenie dostane zmenu cez Realtime.
+Every tap = an operation with a timestamp, applied locally at once and stored in a queue in IndexedDB. The database function
+`apply_shopping_ops` merges it field by field (the newer change wins), so neither order nor repetition matters.
+The other device receives the change through Realtime.
 
-## Poradie prác
+## Order of work
 
-1. Tento dokument. 2. Obsah, generátor, zoznam + testy. 3. Databáza, účty, obrazovky. 4. PWA a offline. 5. Ceny.
+1. This document. 2. Content, generator, list + tests. 3. Database, accounts, screens. 4. PWA and offline. 5. Prices.

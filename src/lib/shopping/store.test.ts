@@ -6,7 +6,7 @@ import { ShoppingStore } from "./store";
 import { OfflineError, type ShoppingApi, type Snapshot } from "./types";
 
 const PLAN = "p1";
-/** Server v pamäti s rovnakým pravidlom ako databáza; sieť sa dá vypnúť. */
+/** An in-memory server with the same rule as the database; the network can be switched off. */
 class FakeServer {
   items = new Map<string, ItemState>();
   online = true;
@@ -14,11 +14,11 @@ class FakeServer {
   planGone = false;
   received: ItemOp[] = [];
   private listeners = new Set<(planId: string, item: ItemState) => void>();
-  /** Stratí odpoveď: zmena sa zapíše, ale zariadenie sa to nedozvie. */
+  /** Loses the reply: the change is written, but the device never learns about it. */
   loseNextReply = false;
 
   api(): ShoppingApi {
-    const net = async () => { await Promise.resolve(); if (!this.online) throw new OfflineError("bez siete"); };
+    const net = async () => { await Promise.resolve(); if (!this.online) throw new OfflineError("no network"); };
     return {
       currentUser: async () => this.userId,
       load: async (): Promise<Snapshot> => {
@@ -36,7 +36,7 @@ class FakeServer {
         for (const op of ops) this.items.set(op.key, applyOp(this.items.get(op.key), op));
         const changed = [...new Set(ops.map((o) => o.key))].map((k) => this.items.get(k)!);
         for (const item of changed) for (const l of this.listeners) l(planId, item);
-        if (this.loseNextReply) { this.loseNextReply = false; throw new OfflineError("odpoveď sa stratila"); }
+        if (this.loseNextReply) { this.loseNextReply = false; throw new OfflineError("the reply was lost"); }
         return changed;
       },
       subscribe: (_, on) => {
@@ -46,7 +46,7 @@ class FakeServer {
     };
   }
 }
-/** Druhé zariadenie s vlastnou pamäťou. */
+/** A second device with its own storage. */
 const memoryLocal = () => {
   let snapshot: Snapshot | undefined;
   let next = 1;
@@ -65,8 +65,8 @@ beforeEach(async () => {
   server = new FakeServer();
 });
 
-describe("nákup v zariadení", () => {
-  it("zmeny bez siete prežijú zatvorenie appky a po pripojení sa odošlú", async () => {
+describe("shopping on the device", () => {
+  it("changes made offline survive closing the app and are sent after reconnecting", async () => {
     const first = new ShoppingStore(server.api());
     await first.start();
     server.online = false;
@@ -91,7 +91,7 @@ describe("nákup v zariadení", () => {
     reopened.stop();
   });
 
-  it("odškrtnutie sa naživo ukáže na druhom zariadení", async () => {
+  it("a check-off appears live on the other device", async () => {
     const [phone, tablet] = [new ShoppingStore(server.api()), new ShoppingStore(server.api(), memoryLocal())];
     await Promise.all([phone.start(), tablet.start()]);
     await phone.change(PLAN, "tofu", { field: "bought", value: 200 });
@@ -99,7 +99,7 @@ describe("nákup v zariadení", () => {
     phone.stop(); tablet.stop();
   });
 
-  it("staršia offline zmena neprepíše novšiu z iného zariadenia, iná položka sa nestratí", async () => {
+  it("an older offline change does not overwrite a newer one from another device, and no other item is lost", async () => {
     let clock = Date.parse("2026-12-28T10:00:00Z");
     const [phone, tablet] = [new ShoppingStore(server.api(), local, () => clock), new ShoppingStore(server.api(), memoryLocal(), () => clock)];
     await Promise.all([phone.start(), tablet.start()]);
@@ -119,7 +119,7 @@ describe("nákup v zariadení", () => {
     phone.stop(); tablet.stop();
   });
 
-  it("telefón s meškajúcimi hodinami vie zrušiť odškrtnutie z iného zariadenia", async () => {
+  it("a phone with a slow clock can undo a check-off from another device", async () => {
     const [ahead, behind] = [new ShoppingStore(server.api(), memoryLocal(), () => 2_000_000), new ShoppingStore(server.api(), local, () => 1_000_000)];
     await Promise.all([ahead.start(), behind.start()]);
     await ahead.change(PLAN, "tofu", { field: "bought", value: 200 });
@@ -128,7 +128,7 @@ describe("nákup v zariadení", () => {
     ahead.stop(); behind.stop();
   });
 
-  it("stratená odpoveď zmenu len zopakuje", async () => {
+  it("a lost reply only repeats the change", async () => {
     const store = new ShoppingStore(server.api());
     await store.start();
     server.loseNextReply = true;
@@ -140,7 +140,7 @@ describe("nákup v zariadení", () => {
     store.stop();
   });
 
-  it("rýchle ťukanie skončí posledným stavom a vyprázdni frontu", async () => {
+  it("fast tapping ends in the last state and empties the queue", async () => {
     const store = new ShoppingStore(server.api(), local, () => 5_000);
     await store.start();
     await Promise.all(Array.from({ length: 21 }, (_, i) => store.change(PLAN, "tofu", { field: "bought", value: i % 2 === 0 ? 200 : 0 })));
@@ -151,7 +151,7 @@ describe("nákup v zariadení", () => {
     store.stop();
   });
 
-  it("zmeny jedného účtu sa neodošlú pod druhým", async () => {
+  it("changes of one account are not sent under another", async () => {
     const first = new ShoppingStore(server.api());
     await first.start();
     server.online = false;
@@ -160,12 +160,12 @@ describe("nákup v zariadení", () => {
     server.online = true;
     server.userId = "u2";
     const second = new ShoppingStore(server.api());
-    // Účet sa zmenil, ale zariadenie to zistí až pri načítaní.
+    // The account has changed, but the device only finds out when loading.
     await second.start();
     expect(second.getState().snapshot?.userId).toBe("u2");
     expect(server.received).toEqual([]);
     second.stop();
-    // Po návrate pôvodného účtu sa zmena doručí.
+    // Once the original account returns, the change is delivered.
     server.userId = "u1";
     const back = new ShoppingStore(server.api());
     await back.start();
@@ -174,7 +174,7 @@ describe("nákup v zariadení", () => {
     back.stop();
   });
 
-  it("na zmiznutý týždeň upozorní a nezasekne sa", async () => {
+  it("warns about a week that has disappeared and does not get stuck", async () => {
     const store = new ShoppingStore(server.api());
     await store.start();
     server.planGone = true;

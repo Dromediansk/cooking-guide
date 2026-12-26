@@ -32,7 +32,7 @@
    "Pridaj čučoriedky a nakrájaný banán."
   ],
   "source": {
-   "kind": "zadanie"
+   "kind": "requested"
   }
  },
  {
@@ -69,7 +69,7 @@
    "Pridaj rozpolené vajcia, plátky avokáda a chlieb."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Raňajková miska s cottage syrom, avokádom a vajcom",
    "author": "Nikoleta Kohútová",
@@ -126,7 +126,7 @@
    "Zalej vajcami, posyp parmezánom a prikryté peč na miernom ohni, kým omeleta nestuhne."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Omeleta so syrom a zeleninou",
    "author": "Michaela Dobiášová",
@@ -175,7 +175,7 @@
    "Na polovicu daj cottage, omeletu prelož a podávaj s chlebom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Omeleta s cottage a špenátom",
    "author": "Tereza Šlancarová",
@@ -241,7 +241,7 @@
    "Podávaj s cottage a avokádom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Shakshuka: izraelské raňajky",
    "author": null,
@@ -286,7 +286,7 @@
    "Podávaj s paradajkami."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Cottage cheese toast naslano",
    "author": "Lea Půčková",
@@ -335,7 +335,7 @@
    "Peč asi 10 minút, kým bielok nestuhne, na konci posyp eidamom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Toast s vajcom a šunkou z teplovzdušnej fritézy",
    "author": "Karolína Kramářová",
@@ -392,7 +392,7 @@
    "Pridaj lososa, plátky vajca, šalát, uhorku a paradajky."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Fitness sendvič s údeným lososom",
    "author": "Kristína Močková",
@@ -445,7 +445,7 @@
    "Chlieb natri, naplň zeleninou a priklop."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Rýchle sendviče s tofu nátierkou",
    "author": "Veronika Žmolilová",
@@ -498,7 +498,7 @@
    "Prilej trochu vody, premiešaj a podávaj s chlebom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Vegánske miešané vajíčka z tofu",
    "author": "Tatiana Gernátová",
@@ -559,7 +559,7 @@
    "Tortillu naplň praženicou, eidamom, fazuľou, avokádom a šalátom, zviň a nasucho opeč."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Rýchle raňajkové burrito s fazuľou, avokádom a vajíčkami",
    "author": "Simona Malková",
@@ -608,7 +608,7 @@
    "Posyp granolou."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Tvarohová bowl s banánom a granolou",
    "author": "Šárka Chynová",
@@ -653,7 +653,7 @@
    "Pridaj čučoriedky a pokvapkaj medom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Granola Bowl s ovocím",
    "author": null,
@@ -710,7 +710,7 @@
    "Natri na chlieb."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Strukovinová nátierka z cíceru a fazule",
    "author": "Tatiana Gernátová",
@@ -759,7 +759,7 @@
    "Zmiešaj a podávaj. Zvyšok do hodiny schlaď a daj do chladničky."
   ],
   "source": {
-   "kind": "zadanie"
+   "kind": "requested"
   }
  },
  {
@@ -824,7 +824,7 @@
    "Na ryžu daj lososa, zeleninu a jogurtový dip."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Pečený losos so zeleninou",
    "author": "Romana Henželova",
@@ -881,7 +881,7 @@
    "Bataty olúp a roztlač s mliekom a soľou. Podávaj s lososom, brokolicou a zvyškom omáčky."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Pečený losos s batatovým pyré a brokolicou",
    "author": "Lea Půčková",
@@ -942,7 +942,7 @@
    "Peč spolu ešte 20 minút. Podávaj so šalátom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Pečený losos s medovo-horčicovou marinádou",
    "author": "Tatiana Gernátová",
@@ -999,7 +999,7 @@
    "Pridaj ricottu, trochu vody, cestoviny a parmezán, prehrej a navrch daj lososa."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Krémová slovenská ryža so špenátom a lososom",
    "author": "Karolína Kramářová",
@@ -1056,7 +1056,7 @@
    "V polovici prilej rozpustené maslo s cesnakom a citrónom. Podávaj so zemiakmi a brokolicou."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Treska s citrónovým maslom hotová za pár minút",
    "author": "Simona Malková",
@@ -1125,7 +1125,7 @@
    "Zmiešaj cestoviny s passatou, jogurtom, horčicou, scedeným tuniakom a zeleninou, osoľ a okoreň."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Cestoviny s tuniakom a olivami",
    "author": null,
@@ -1190,7 +1190,7 @@
    "Všetko premiešaj s nakrájanou zeleninou, kukuricou a scedeným tuniakom, navrch daj vajce."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Cestovinový šalát s tuniakom a vajíčkom",
    "author": null,
@@ -1247,7 +1247,7 @@
    "Všetko premiešaj so scedeným tuniakom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Fazuľový šalát s tuniakom",
    "author": "Simona Malková",
@@ -1316,7 +1316,7 @@
    "Zalej olejom zmiešaným s citrónom, horčicou a cesnakom. Navrch daj vajcia a makrelu."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Cícerový šalát s vajíčkom a makrelou",
    "author": "Simona Malková",
@@ -1369,7 +1369,7 @@
    "Dochuť soľou a korením a zmiešaj s cestovinami."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Cestoviny so sardinkovou omáčkou",
    "author": "Tatiana Gernátová",
@@ -1438,7 +1438,7 @@
    "Rozmrazené krevety opeč zvlášť minútu z každej strany, pridaj ich a pokvapkaj citrónom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Thajské ryžové rezance s krevetami",
    "author": "Lea Půčková",
@@ -1491,7 +1491,7 @@
    "Naplň teplé tortilly."
   ],
   "source": {
-   "kind": "zadanie"
+   "kind": "requested"
   }
  },
  {
@@ -1531,7 +1531,7 @@
    "Pridaj scedené sardinky, šalát a citrón, zviň."
   ],
   "source": {
-   "kind": "zadanie"
+   "kind": "requested"
   }
  },
  {
@@ -1584,7 +1584,7 @@
    "Opeč nasucho z oboch strán a podávaj so šalátom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Tuniaková quesadilla",
    "author": "Šárka Chynová",
@@ -1641,7 +1641,7 @@
    "Vmiešaj cestoviny, ricottu a nakrájaný šalát, posyp parmezánom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Šošovicové cestoviny s paradajkami a ricottou",
    "author": "Aneta Pohořelická",
@@ -1706,7 +1706,7 @@
    "Tofu opeč z oboch strán a podávaj s ryžou, zeleninou, kukuricou a omáčkou. Zvyšok do hodiny schlaď."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Grilované tofu s ryžou",
    "author": "Romana Henželova",
@@ -1767,7 +1767,7 @@
    "Var 15 minút, osoľ a podávaj s ryžou. Zvyšok do hodiny schlaď a daj do chladničky."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Cícerové karí s tofu a ryžou",
    "author": "Kristína Močková",
@@ -1828,7 +1828,7 @@
    "Vmiešaj kokosové mlieko a podávaj s ryžou. Zvyšok do hodiny schlaď a daj do chladničky."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Krémové kari z červenej šošovice",
    "author": "Romana Henželova",
@@ -1889,7 +1889,7 @@
    "Zo zmesi tvaruj malé placky, opeč ich na oleji z oboch strán a podávaj s dipom a uhorkou."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Cícerové placky s tvarohovým dipom",
    "author": "Simona Malková",
@@ -1950,7 +1950,7 @@
    "Tortilly zohrej, potri horčicou, naplň a zviň."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Tortilla wrap s tofu a medovo-horčicovou omáčkou",
    "author": "Tatiana Gernátová",
@@ -2011,7 +2011,7 @@
    "Pridaj špenát, parmezán, vodu z cestovín a cestoviny, dochuť citrónom a soľou."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Cestoviny s cícerom a parmezánom",
    "author": "Simona Malková",
@@ -2068,7 +2068,7 @@
    "Zmiešaj s cestovinami."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Špagety s tempehom a paradajkovou omáčkou",
    "author": "Simona Malková",
@@ -2125,7 +2125,7 @@
    "Vmiešaj vajcia, osoľ, nechaj stuhnúť a podávaj s chlebom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Zeleninové lečo s vajcom",
    "author": "Simona Malková",
@@ -2193,7 +2193,7 @@
    "Vmiešaj kokosové mlieko a sójovú omáčku, nechaj prevrieť a navrch daj cícer."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Výživná polievka z červenej šošovice, ktorá zahreje",
    "author": "Michaela Dobiášová",
@@ -2262,7 +2262,7 @@
    "Podávaj s ryžou. Zvyšok do hodiny schlaď a daj do chladničky."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Hovädzie chilli con carne s ryžou",
    "author": null,
@@ -2331,7 +2331,7 @@
    "Vmiešaj ryžu, jogurt a mozzarellu. Zvyšok do hodiny schlaď a daj do chladničky."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Kuracie fajitas s ryžou",
    "author": "Šárka Chynová",
@@ -2392,7 +2392,7 @@
    "Peč 40 minút dozlatista a posyp parmezánom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Zapečené kuracie prsia so zemiakmi a light majonézou",
    "author": "Tatiana Gernátová",
@@ -2457,7 +2457,7 @@
    "Vráť kura, premiešaj a podávaj v teplých tortillách s avokádom."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Kuracie fajitas",
    "author": "Simona Malková",
@@ -2500,7 +2500,7 @@
    "Pridaj plátky tofu a uhorku."
   ],
   "source": {
-   "kind": "zadanie"
+   "kind": "requested"
   }
  },
  {
@@ -2548,7 +2548,7 @@
    "Osoľ, okoreň, natri na chlieb a podávaj s uhorkou."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "GymBeam",
    "title": "Tuniaková nátierka s vajíčkami",
    "author": "Tatiana Gernátová",
@@ -2600,7 +2600,7 @@
    "Chlieb natri skyrom, pridaj šalát, kúsky makrely a cibuľu."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Istanbulský sendvič s makrelou",
    "author": "Šárka Chynová",
@@ -2630,7 +2630,7 @@
    "Otvor a zjedz."
   ],
   "source": {
-   "kind": "zadanie"
+   "kind": "requested"
   }
  },
  {
@@ -2657,7 +2657,7 @@
    "Pridaj cottage a okoreň."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Cottage pohár naslano",
    "author": "Kristína Močková",
@@ -2701,7 +2701,7 @@
    "Rozlož na plech a peč 25 až 30 minút."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Chrumkavé pečené fazuľe",
    "author": "Nikoleta Kohútová",
@@ -2744,7 +2744,7 @@
    "Vmiešaj tvaroh, nakrájané paradajky, citrónovú šťavu a soľ."
   ],
   "source": {
-   "kind": "recept",
+   "kind": "recipe",
    "site": "Vilgain",
    "title": "Avokádová nátierka s tvarohom",
    "author": "Kristína Močková",

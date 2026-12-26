@@ -8,8 +8,8 @@ const invite = async (user: TestUser) => {
   return (data as { token: string }).token;
 };
 
-describe("domácnosť a pozvánky", () => {
-  it("prvý člen je prepojený s účtom a má nastavené jedlá", async () => {
+describe("household and invites", () => {
+  it("the first member is linked to the account and has slots set", async () => {
     const user = await newUser();
     await newHousehold(user);
     const { data } = await user.client.from("members").select("user_id, attendance(weekday)").single();
@@ -18,7 +18,7 @@ describe("domácnosť a pozvánky", () => {
     await expect(newHousehold(user)).rejects.toMatchObject({ message: "already_in_household" });
   });
 
-  it("pozvaný sa pripojí ako existujúci člen a uvidí domácnosť", async () => {
+  it("an invited person joins as an existing member and sees the household", async () => {
     const [owner, guest] = await Promise.all([newUser(), newUser()]);
     const home = await newHousehold(owner);
     const { data: child } = await owner.client.rpc("add_member", { p_member: { name: "Janka", diet: "vegan" }, p_slots: ["obed"] });
@@ -30,26 +30,26 @@ describe("domácnosť a pozvánky", () => {
     expect((await guest.client.from("members").select("user_id").eq("id", child).single()).data!.user_id).toBe(guest.id);
   });
 
-  it("neplatná, vypršaná a zrušená pozvánka neprejde", async () => {
+  it("an invalid, expired or cancelled invite is refused", async () => {
     const [owner, guest] = await Promise.all([newUser(), newUser()]);
     const home = await newHousehold(owner);
     const accept = async (token: string) => (await guest.client.rpc("accept_invite", { p_token: token })).error?.message;
-    expect(await accept("vymyslený")).toBe("invite_invalid");
+    expect(await accept("made-up")).toBe("invite_invalid");
     const old = await invite(owner);
     const current = await invite(owner);
     expect(await accept(old)).toBe("invite_invalid");
     await sql.query("update public.invites set expires_at = now() - interval '1 second' where household_id = $1", [home]);
     expect(await accept(current)).toBe("invite_invalid");
     expect((await guest.client.rpc("preview_invite", { p_token: current })).data).toBeNull();
-    // V databáze nie je token v čitateľnej podobe.
+    // The database does not hold the token in readable form.
     const { rows } = await sql.query("select token_hash from public.invites where household_id = $1", [home]);
     expect(rows[0].token_hash).not.toContain(current);
   });
 
-  it("odobratý člen stratí prístup, posledný odchádzajúci domácnosť zmaže", async () => {
+  it("a removed member loses access, the last one leaving deletes the household", async () => {
     const [owner, guest] = await Promise.all([newUser(), newUser()]);
     const home = await newHousehold(owner);
-    const { data: member } = await owner.client.rpc("add_member", { p_member: { name: "Hosť", diet: "vegan" }, p_slots: [] });
+    const { data: member } = await owner.client.rpc("add_member", { p_member: { name: "Guest", diet: "vegan" }, p_slots: [] });
     await guest.client.rpc("accept_invite", { p_token: await invite(owner), p_member: member });
     expect((await owner.client.rpc("remove_member", { p_member: member })).error).toBeNull();
     expect((await guest.client.from("households").select("id")).data).toEqual([]);
@@ -58,8 +58,8 @@ describe("domácnosť a pozvánky", () => {
   });
 });
 
-describe("plán a nákup", () => {
-  it("odmietne prepísať novšiu verziu a prekrývajúce sa týždne", async () => {
+describe("plan and shopping", () => {
+  it("refuses to overwrite a newer version and overlapping weeks", async () => {
     const user = await newUser();
     await newHousehold(user);
     const plan = await newPlan(user);
@@ -70,7 +70,7 @@ describe("plán a nákup", () => {
     await expect(newPlan(user, "2027-01-04")).resolves.toBeTruthy();
   });
 
-  it("zlúči zmeny po poliach: novšia vyhráva, opakovanie a poradie nevadí", async () => {
+  it("merges changes field by field: the newer wins, repetition and order do not matter", async () => {
     const user = await newUser();
     await newHousehold(user);
     const plan = await newPlan(user);
@@ -82,7 +82,7 @@ describe("plán a nákup", () => {
     await apply(older, { key: "k", field: "atHome", value: true, ts: "2026-12-20T09:00:00.000Z" });
     await apply(older);
     expect(await row()).toMatchObject({ bought: 0, at_home: true });
-    // Hodiny o rok napred nesmú zablokovať neskoršie zmeny.
+    // A clock running a year ahead must not block later changes.
     await apply({ ...newer, value: 7, ts: "2099-01-01T00:00:00.000Z" });
     await apply({ ...newer, value: 9, ts: new Date(Date.now() + 1000).toISOString() });
     expect(await row()).toMatchObject({ bought: 9 });

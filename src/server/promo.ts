@@ -1,7 +1,7 @@
 import "server-only";
 import { serverClient } from "@/lib/supabase/server";
 
-/** Suroviny v akcii počas plánu. Keď ceny nefungujú alebo sú vypnuté, plánuje sa bez nich. */
+/** Ingredients on promotion during the plan. When prices fail or are off, planning goes on without them. */
 export async function promoIngredients(from: string, to: string): Promise<string[]> {
   try {
     const supabase = await serverClient();
@@ -10,7 +10,7 @@ export async function promoIngredients(from: string, to: string): Promise<string
     if (error) throw new Error(error.message);
     return [...new Set(data.flatMap((o) => o.ingredient_id ?? []))].sort();
   } catch (error) {
-    console.warn("Akcie sa nepodarilo načítať, plánujem bez nich:", error);
+    console.warn("Could not load promotions, planning without them:", error);
     return [];
   }
 }

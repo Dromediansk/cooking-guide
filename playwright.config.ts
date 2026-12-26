@@ -15,10 +15,10 @@ export default defineConfig({
     timezoneId: "Europe/Bratislava",
     trace: "retain-on-failure",
   },
-  // Offline režim existuje len v produkčnom zostavení, preto sa testuje to isté, čo sa nasadí.
+  // Offline mode exists only in a production build, so we test exactly what gets deployed.
   webServer: {
     command: `npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}/prihlasenie`,
+    url: `http://localhost:${PORT}/sign-in`,
     env: { SITE_URL: `http://localhost:${PORT}` },
     reuseExistingServer: false,
     timeout: 30_000,

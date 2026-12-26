@@ -12,8 +12,8 @@ export const byDateAndSlot = (a: Pick<PlanEntry, "date" | "slot">, b: Pick<PlanE
   a.date < b.date ? -1 : a.date > b.date ? 1 : SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot);
 
 /**
- * Odvodí varenia z plánu. Ďalší výskyt jedla patrí k tomu istému vareniu,
- * kým od neho neuplynulo viac dní, než jedlo vydrží.
+ * Derives cookings from the plan. A later occurrence of a meal belongs to the same cooking
+ * until more days have passed since it than the meal keeps.
  */
 export function cookings(entries: PlanEntry[], content: Content): Cooking[] {
   const result: Cooking[] = [];

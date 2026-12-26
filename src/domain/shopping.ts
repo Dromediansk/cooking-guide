@@ -7,18 +7,18 @@ export interface ShoppingNeed {
   name: string;
   department: Department;
   unit: Unit;
-  /** Presne to, čo treba podľa plánu. */
+  /** Exactly what the plan needs. */
   needed: number;
   packSize: number;
   packLabel: string;
   uses: { date: string; slot: Slot; mealId: string; portions: number; amount: number }[];
 }
 
-/** Zbaví súčty chýb typu 0.1 + 0.2. */
+/** Removes errors such as 0.1 + 0.2 from sums. */
 const clean = (n: number) => Math.round(n * 1e6) / 1e6;
 export const packsFor = (amount: number, packSize: number) => Math.ceil(clean(amount / packSize));
 
-/** Množstvo = súčet cez jedlá: porcia × počet ľudí pri danom jedle. */
+/** Amount = the sum over meals: portion × number of people at that meal. */
 export function shoppingNeeds(entries: PlanEntry[], content: Content): ShoppingNeed[] {
   const needs = new Map<string, ShoppingNeed>();
   for (const entry of [...entries].sort(byDateAndSlot)) {
@@ -40,12 +40,12 @@ export function shoppingNeeds(entries: PlanEntry[], content: Content): ShoppingN
     DEPARTMENTS.indexOf(a.department) - DEPARTMENTS.indexOf(b.department) || a.name.localeCompare(b.name, "sk"));
 }
 
-/** Uložený stav jednej položky. `key` je id suroviny alebo `vlastna:<uuid>`. */
+/** The stored state of one item. `key` is an ingredient id or `vlastna:<uuid>`. */
 export interface ItemState {
   key: string;
-  /** Len pri vlastnej položke. */
+  /** Only for a custom item. */
   name: string | null;
-  /** Koľko z potrebného množstva je kúpené, v jednotke suroviny. Vlastná položka: 0 alebo 1. */
+  /** How much of the needed amount is bought, in the ingredient's unit. Custom item: 0 or 1. */
   bought: number;
   atHome: boolean;
   deleted: boolean;
@@ -55,7 +55,7 @@ export interface ItemState {
 }
 
 export type ItemField = "bought" | "atHome" | "deleted";
-/** Jedna zmena položky. Časy sú ISO v UTC, dajú sa porovnávať ako text. */
+/** One change to an item. Times are ISO in UTC, so they can be compared as text. */
 export type ItemOp = { key: string; ts: string; name?: string } & (
   | { field: "bought"; value: number }
   | { field: "atHome"; value: boolean }
@@ -66,7 +66,7 @@ const emptyState = (key: string): ItemState => ({
   key, name: null, bought: 0, atHome: false, deleted: false, boughtTs: null, atHomeTs: null, deletedTs: null,
 });
 
-/** Novšia zmena poľa vyhráva. Rovnaké pravidlo má databázová funkcia `apply_shopping_ops`. */
+/** The newer change to a field wins. The database function `apply_shopping_ops` has the same rule. */
 export function applyOp(state: ItemState | undefined, op: ItemOp): ItemState {
   const base = state ?? emptyState(op.key);
   const named = op.name && !base.name ? { ...base, name: op.name } : base;
@@ -76,7 +76,7 @@ export function applyOp(state: ItemState | undefined, op: ItemOp): ItemState {
   return { ...named, [op.field]: op.value, [tsField]: op.ts };
 }
 
-/** Stav zo servera a nad ním zmeny, ktoré ešte neodišli. */
+/** The server state with the changes not yet sent applied on top. */
 export function withPendingOps(server: ItemState[], pending: ItemOp[]): Map<string, ItemState> {
   const states = new Map(server.map((s) => [s.key, s]));
   for (const op of pending) states.set(op.key, applyOp(states.get(op.key), op));
@@ -88,10 +88,10 @@ export interface ShoppingRow {
   name: string;
   department: Department | "vlastne";
   need: ShoppingNeed | null;
-  /** Koľko ešte kúpiť; po odškrtnutí 0. */
+  /** How much is left to buy; 0 once checked off. */
   remaining: number;
   packs: number;
-  /** Čiastočne kúpené, plán sa medzitým zväčšil. */
+  /** Partly bought, and the plan has grown since. */
   topUp: boolean;
   status: "todo" | "bought" | "atHome";
 }
@@ -120,6 +120,6 @@ export function shoppingRows(needs: ShoppingNeed[], states: ReadonlyMap<string, 
   return [...rows, ...custom];
 }
 
-/** Koľko zapísať ako kúpené: celé balenia, lebo tie si naozaj odnesieš domov. */
+/** How much to record as bought: whole packs, because that is what you really take home. */
 export const boughtAmount = (need: ShoppingNeed | null, alreadyBought: number) =>
   need ? clean(alreadyBought + packsFor(Math.max(0, need.needed - alreadyBought), need.packSize) * need.packSize) : 1;

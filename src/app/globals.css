@@ -1,85 +1,85 @@
 @import "tailwindcss";
 
-/* Cvikla = akcia, horčica = bielkoviny, kôpor = hotovo. Každá farba má jediný význam. */
+/* Beet = action, mustard = protein, dill = done. Each colour has exactly one meaning. */
 :root {
   color-scheme: light dark;
-  --papier: #f3f5fb;
-  --plocha: #ffffff;
-  --atrament: #1d1a33;
-  --tlmeny: #5b5775;
-  --linka: #d9dbea;
-  --cvikla: #8e1753;
-  --na-cvikle: #ffffff;
-  --cvikla-jemna: #f8e4ee;
-  --horcica: #e5ab1a;
-  --horcica-text: #755100;
-  --kopor: #2b6943;
-  --kopor-jemny: #dff0e4;
+  --paper: #f3f5fb;
+  --surface: #ffffff;
+  --ink: #1d1a33;
+  --muted: #5b5775;
+  --line: #d9dbea;
+  --beet: #8e1753;
+  --on-beet: #ffffff;
+  --beet-soft: #f8e4ee;
+  --mustard: #e5ab1a;
+  --mustard-text: #755100;
+  --dill: #2b6943;
+  --dill-soft: #dff0e4;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #17141f;
-    --plocha: #221e30;
-    --atrament: #f2effa;
-    --tlmeny: #b1abc9;
-    --linka: #3b354f;
-    --cvikla: #f29ac0;
-    --na-cvikle: #3a0820;
-    --cvikla-jemna: #43223a;
-    --horcica: #e9b93a;
-    --horcica-text: #f2cd6e;
-    --kopor: #8ad3a4;
-    --kopor-jemny: #1f3a2c;
+    --paper: #17141f;
+    --surface: #221e30;
+    --ink: #f2effa;
+    --muted: #b1abc9;
+    --line: #3b354f;
+    --beet: #f29ac0;
+    --on-beet: #3a0820;
+    --beet-soft: #43223a;
+    --mustard: #e9b93a;
+    --mustard-text: #f2cd6e;
+    --dill: #8ad3a4;
+    --dill-soft: #1f3a2c;
   }
 }
 
 @theme inline {
-  --color-papier: var(--papier);
-  --color-plocha: var(--plocha);
-  --color-atrament: var(--atrament);
-  --color-tlmeny: var(--tlmeny);
-  --color-linka: var(--linka);
-  --color-cvikla: var(--cvikla);
-  --color-na-cvikle: var(--na-cvikle);
-  --color-cvikla-jemna: var(--cvikla-jemna);
-  --color-horcica: var(--horcica);
-  --color-horcica-text: var(--horcica-text);
-  --color-kopor: var(--kopor);
-  --color-kopor-jemny: var(--kopor-jemny);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-beet: var(--beet);
+  --color-on-beet: var(--on-beet);
+  --color-beet-soft: var(--beet-soft);
+  --color-mustard: var(--mustard);
+  --color-mustard-text: var(--mustard-text);
+  --color-dill: var(--dill);
+  --color-dill-soft: var(--dill-soft);
   --font-sans: var(--font-text), system-ui, sans-serif;
-  --font-nadpis: var(--font-display), var(--font-text), system-ui, sans-serif;
+  --font-heading: var(--font-display), var(--font-text), system-ui, sans-serif;
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { background: var(--papier); color: var(--atrament); font-family: var(--font-text), system-ui, sans-serif; line-height: 1.45; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-text), system-ui, sans-serif; line-height: 1.45; }
   h1, h2, h3 { font-family: var(--font-display), var(--font-text), sans-serif; text-wrap: balance; line-height: 1.12; }
-  :focus-visible { outline: 3px solid var(--cvikla); outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--beet); outline-offset: 2px; border-radius: 6px; }
   button:not(:disabled), summary, label:has(input:not(:disabled)) { cursor: pointer; }
   button, summary, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  /* Menej než 16px a iOS pri písaní stránku priblíži. */
+  /* Below 16px, iOS zooms the page in while typing. */
   input, select { font-size: 1rem; }
   dialog::backdrop { background: rgb(15 10 30 / 0.55); }
 }
 
-@utility tlacidlo {
+@utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 3.25rem; padding: 0.5rem 1.25rem; border-radius: 0.9rem; font-weight: 700; text-align: center;
   &:disabled { opacity: 0.6; }
 }
-@utility hlavne { background: var(--cvikla); color: var(--na-cvikle); }
-@utility vedlajsie { background: var(--plocha); color: var(--atrament); border: 1.5px solid var(--linka); }
-@utility ikonove {
-  display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.9rem; color: var(--tlmeny); flex: none;
+@utility btn-primary { background: var(--beet); color: var(--on-beet); }
+@utility btn-secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+@utility btn-icon {
+  display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.9rem; color: var(--muted); flex: none;
   &:disabled { opacity: 0.45; }
 }
-@utility pole {
+@utility field {
   width: 100%; min-height: 3.25rem; padding: 0.5rem 0.9rem; border-radius: 0.9rem;
-  background: var(--plocha); color: var(--atrament); border: 1.5px solid var(--linka);
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
 }
 
-@keyframes vysun { from { transform: translateY(24px); opacity: 0; } }
-dialog[open] { animation: vysun 180ms ease-out; }
+@keyframes slide-up { from { transform: translateY(24px); opacity: 0; } }
+dialog[open] { animation: slide-up 180ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
