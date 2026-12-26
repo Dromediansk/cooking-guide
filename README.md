@@ -2,7 +2,7 @@
 
 PWA, ktorá domácnosti raz za týždeň navrhne, čo jesť a čo kúpiť. Ľudia návrh iba potvrdia alebo niečo vymenia.
 
-Ako je appka postavená: [docs/plan.md](docs/plan.md). Prečo je to tak: [docs/decisions.md](docs/decisions.md).
+Čo appka robí a podľa akých pravidiel (anglicky): [docs/business](docs/business/README.md). Ako je appka postavená: [docs/plan.md](docs/plan.md). Prečo je to tak: [docs/decisions.md](docs/decisions.md).
 
 ## Spustenie na počítači
 
