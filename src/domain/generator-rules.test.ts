@@ -80,6 +80,6 @@ describe("tvrdé pravidlá", () => {
     const entries = generateWeek(sampleInput({ members: [member], slots: [{ date: START, slot: "ranajky", eaterIds: ["z"], free: false }] }), 1, content);
     expect(entries[0]!.mealId).toBeNull();
     expect(entries[0]!.emptyReason).toContain("Zuzka");
-    expect(entries[0]!.emptyReason).toContain("Z 11 raňajok nevyhovuje žiadne");
+    expect(entries[0]!.emptyReason).toContain("Z 14 raňajok nevyhovuje žiadne");
   });
 });

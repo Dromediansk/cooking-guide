@@ -28,6 +28,7 @@ export interface Ingredient {
   /** Hmotnosť jednej jednotky v gramoch (1 pre g, hustota pre ml, hmotnosť kusa pre ks). */
   gramsPerUnit: number;
   protein100g: number;
+  kcal100g: number;
   allergens: Allergen[];
   /** Najprísnejšia diéta, ktorej surovina vyhovuje. */
   diet: Diet;
@@ -50,7 +51,27 @@ export interface Meal {
   /** Množstvá na jednu porciu v jednotke suroviny. */
   ingredients: { id: string; amount: number }[];
   steps: string[];
+  source: MealSource;
 }
+
+/** Odkiaľ sú množstvá. Bez zdroja smie byť len jedlo, ktoré si vyžiadalo zadanie. */
+export type MealSource =
+  | {
+      kind: "recept";
+      site: string;
+      title: string;
+      /** null = web autora neuvádza. */
+      author: string | null;
+      url: string;
+      /** Hodnoty, ktoré zdroj uvádza na svoju porciu. */
+      kcal: number;
+      proteinG: number;
+      /** Koľko porcií zo zdroja je jedna naša porcia. */
+      portions: number;
+      /** V čom sa náš recept od zdroja líši. */
+      changes: string;
+    }
+  | { kind: "zadanie" };
 
 export interface Member {
   id: string;

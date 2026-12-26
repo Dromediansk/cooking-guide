@@ -4,7 +4,7 @@ import { cookingOf, cookings } from "@/domain/cooking";
 import { formatWeekday } from "@/domain/dates";
 import { formatAmount } from "@/domain/labels";
 import { dislikesIn, hardViolations, mealFacts } from "@/domain/meals";
-import type { Slot } from "@/domain/types";
+import type { MealSource, Slot } from "@/domain/types";
 import type { Household } from "./household";
 import type { Plan, StoredEntry } from "./planning";
 
@@ -12,6 +12,9 @@ export interface MealView {
   id: string;
   name: string;
   proteinG: number;
+  /** Zaokrúhlené na desiatky, je to len orientácia. */
+  kcal: number;
+  source: MealSource;
   approximate: boolean;
   activeMin: number;
   passiveMin: number;
@@ -58,7 +61,7 @@ export function entryView(entry: StoredEntry, plan: Plan, household: Household, 
   return {
     ...base,
     meal: {
-      id: meal.id, name: meal.name, proteinG: Math.round(facts.proteinG), approximate: facts.approximate,
+      id: meal.id, name: meal.name, proteinG: Math.round(facts.proteinG), kcal: Math.round(facts.kcal / 10) * 10, source: meal.source, approximate: facts.approximate,
       activeMin: meal.activeMin, passiveMin: meal.passiveMin, steps: meal.steps, portions,
       ingredients: meal.ingredients.map((i) => {
         const ingredient = content.ingredientById.get(i.id)!;

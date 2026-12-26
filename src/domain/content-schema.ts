@@ -11,6 +11,7 @@ const ingredientSchema = z.strictObject({
   pack: z.strictObject({ size: z.number().positive(), label: z.string().min(1) }),
   gramsPerUnit: z.number().positive(),
   protein100g: z.number().min(0).max(100),
+  kcal100g: z.number().min(0).max(900),
   allergens: z.array(z.enum(ALLERGENS)),
   diet: z.enum(DIETS),
   perishable: z.boolean(),
@@ -28,6 +29,20 @@ const mealSchema = z.strictObject({
   keepsDays: z.number().int().min(1).max(5),
   ingredients: z.array(z.strictObject({ id, amount: z.number().positive() })).min(1),
   steps: z.array(z.string().min(1)).min(1).max(3),
+  source: z.discriminatedUnion("kind", [
+    z.strictObject({
+      kind: z.literal("recept"),
+      site: z.string().min(1),
+      title: z.string().min(1),
+      author: z.string().min(1).nullable(),
+      url: z.url({ protocol: /^https$/, error: "Odkaz na recept musí byť platná adresa s https" }),
+      kcal: z.number().positive(),
+      proteinG: z.number().positive(),
+      portions: z.number().positive().max(3),
+      changes: z.string(),
+    }),
+    z.strictObject({ kind: z.literal("zadanie") }),
+  ]),
 });
 
 /** Vráti zoznam chýb zrozumiteľných aj pre toho, kto upravuje len obsah. */

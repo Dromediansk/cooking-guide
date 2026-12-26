@@ -17,15 +17,15 @@ describe("nákupný zoznam", () => {
     const needs = shoppingNeeds([
       entry({ eaterIds: ["a", "b"] }),
       entry({ date: "2026-12-29" }),
-      entry({ date: "2026-12-30", mealId: "krevety-edamame-ryza" }),
+      entry({ date: "2026-12-30", mealId: "krevety-ryzove-rezance" }),
       entry({ date: "2026-12-31", mealId: null, free: true }),
     ], content);
     const by = (id: string) => needs.find((n) => n.ingredientId === id)!;
     expect(by("tofu").needed).toBe(3 * 180);
     expect(packsFor(by("tofu").needed, by("tofu").packSize)).toBe(3);
-    expect(by("edamame").needed).toBe(3 * 120 + 120);
-    expect(by("edamame").uses.map((u) => u.portions)).toEqual([2, 1, 1]);
-    expect(by("krevety").needed).toBe(150);
+    expect(by("edamame").needed).toBe(3 * 120);
+    expect(by("edamame").uses.map((u) => u.portions)).toEqual([2, 1]);
+    expect(by("krevety").needed).toBe(180);
   });
 
   it("presne zodpovedá vygenerovanému plánu", () => {
@@ -54,7 +54,7 @@ describe("nákupný zoznam", () => {
   });
 
   it("je zoradený podľa oddelení", () => {
-    const needs = shoppingNeeds([entry({}), entry({ slot: "vecera", mealId: "omeleta-hrasok-cottage" })], content);
+    const needs = shoppingNeeds([entry({}), entry({ slot: "vecera", mealId: "omeleta-spenat-cottage" })], content);
     const order = needs.map((n) => DEPARTMENTS.indexOf(n.department));
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });

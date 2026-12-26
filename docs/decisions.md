@@ -28,6 +28,13 @@ Pri nejasnosti vyhralo riešenie, pri ktorom používateľ rozhoduje menej.
 - **Zdroj bielkovín: USDA FoodData Central** (SR Legacy a Foundation), pri každej surovine je ID záznamu. Kde USDA nemá zodpovedajúci výrobok (skyr, tofu, proteínový puding…), je hodnota z etikiet podobných výrobkov a `verified: false`. Appka ich označuje ako orientačné.
 - **Alergény sú konzervatívne** (údené tofu má aj lepok kvôli sójovej omáčke, mrazené krevety siričitany). Stopové množstvá („môže obsahovať“) neevidujeme, appka na etiketu upozorňuje.
 
+- **Recepty sa nevymýšľajú, preberajú sa.** Množstvá sú z receptov na weboch Vilgain a GymBeam, prepočítané na osobu. Každé jedlo má odkaz, autora (ak ho web uvádza) a poznámku, v čom sa líši. Postup je napísaný vlastnými slovami, texty ani fotky nekopírujeme.
+- **Čo zdroj nezaručuje:** weby pri autoroch neuvádzajú, že by boli tréneri alebo výživoví poradcovia. GymBeam svoju hlavnú autorku opisuje ako autorku kuchárskych kníh a blogerku. Zdroj teda znamená „publikované na fitness webe“, nie „schválené trénerom“.
+- **Šesť jedál zo zadania nemá zodpovedajúci recept** (`"kind": "zadanie"`): skyr s vločkami, tofu s edamame a ryžou, tortilly s krevetami, tortilly so sardinkami, údené tofu s hummusom a proteínový puding. Appka pri nich píše, že množstvá sú odhad.
+- **Porcia** je 0,5 až 2 porcie zo zdroja, aby deň vyšiel na cieľ bielkovín. Násobok je v `source.portions`.
+- **Kalórie** sú len jedno orientačné číslo v detaile jedla, vypočítané zo surovín. Nesčítavajú sa a nemajú cieľ, appka nie je počítadlo kalórií.
+- **Uvarená ryža vydrží najviac 2 dni** vrátane dňa varenia a postup pripomína rýchle schladenie. Stráži to test.
+
 ## Ceny
 - **Neporovnávame obchody.** Ukáže sa cena z prvého obchodu domácnosti, ktorý ju má (predvolene Lidl, potom Fresh). Ručná cena má prednosť.
 - **Akcia bez uvedenej platnosti** na lidl.sk platí iba v deň stiahnutia.

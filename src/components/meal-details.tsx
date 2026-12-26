@@ -47,7 +47,23 @@ export function Preparation({ meal }: { meal: MealView }) {
             <li key={i.name} className="flex justify-between gap-4 border-b border-linka py-1.5 last:border-0"><span>{i.name}</span><span className="tabular-nums text-tlmeny">{i.amount}</span></li>
           ))}
         </ul>
+        <p className="mt-2 text-tlmeny">Jedna porcia má asi {meal.kcal} kcal.</p>
       </div>
+      <Source source={meal.source} />
+    </div>
+  );
+}
+
+function Source({ source }: { source: MealView["source"] }) {
+  if (source.kind === "zadanie") return <p className="text-tlmeny">Vlastné jedlo bez overeného zdroja. Množstvá sú odhad.</p>;
+  return (
+    <div className="text-tlmeny">
+      <h3 className="font-bold text-atrament">Zdroj receptu</h3>
+      <p>
+        <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline">{source.title}</a>
+        <br />{source.site}, {source.author ?? "autor neuvedený"}
+      </p>
+      {source.changes && <p className="mt-1">Čo je u nás inak: {source.changes}</p>}
     </div>
   );
 }

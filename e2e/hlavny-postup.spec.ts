@@ -75,7 +75,7 @@ test("prihlásenie kódom, nová alergia hneď zmení plán", async ({ page }) =
   await expect(page.getByTestId("jedlo").first()).toBeVisible();
   const after = await page.getByTestId("jedlo").allTextContents();
   expect(after).not.toEqual(before);
-  expect(after.join()).not.toMatch(/skyr|cottage|tvaroh|eidam|fetou|puding/i);
+  expect(after.join()).not.toMatch(/skyr|cottage|tvaroh|eidam|mozzarell|parmez|ricott|jogurt|quesadill|maslom|puding/i);
   // Nevyhnutné zmeny áno, zvyšok týždňa ostal.
   expect(after.filter((m, i) => m === before[i]).length).toBeGreaterThan(0);
 

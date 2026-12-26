@@ -109,9 +109,10 @@ describe("pravidlá párovania", () => {
     expect(match("Paprika mix", { packUnit: "g" })).toBe("review:paprika");
   });
   it("ochutený nápoj nie je obyčajný, ani keď je názov skrátený", () => {
-    const drink = (name: string) => matchOffers("ceny-slovensko", [offer(name, { type: "cd", packAmount: 1000, packUnit: "ml" })], content);
+    const table = [{ ingredient: "mlieko", source: "ceny-slovensko" as const, types: ["cd"], exclude: "prichut|\\bvan|cokol|banan", certain: true }];
+    const drink = (name: string) => matchOffers("ceny-slovensko", [offer(name, { type: "cd", packAmount: 1000, packUnit: "ml" })], content, table);
     expect(drink("NÁPOJ SÓJ. VAN. 1l")).toEqual([]);
-    expect(drink("SÓJOVÝ NÁPOJ NATUR 1l")[0]).toMatchObject({ match: "matched", ingredient_id: "sojovy-napoj" });
+    expect(drink("SÓJOVÝ NÁPOJ NATUR 1l")[0]).toMatchObject({ match: "matched", ingredient_id: "mlieko" });
   });
   it("čo sedí na dve suroviny, nepoužije", () => {
     const table = [{ ingredient: "tofu", source: "lidl" as const, include: "tofu", certain: true }, { ingredient: "hummus", source: "lidl" as const, include: "hummus", certain: true }];

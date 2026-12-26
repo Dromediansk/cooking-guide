@@ -5,6 +5,7 @@ export const INGREDIENT_ALLERGY_PREFIX = "surovina:";
 
 export interface MealFacts {
   proteinG: number;
+  kcal: number;
   allergens: Allergen[];
   diet: Diet;
   /** Aspoň jedna hodnota nie je overená v databáze. */
@@ -16,6 +17,7 @@ export interface MealFacts {
 /** Všetko sa počíta zo surovín, v súbore jedál sa tieto údaje neuvádzajú. */
 export function mealFacts(meal: Meal, content: Content): MealFacts {
   let proteinG = 0;
+  let kcal = 0;
   let dietRank = 0;
   let approximate = false;
   let mainProteinId = "";
@@ -26,12 +28,13 @@ export function mealFacts(meal: Meal, content: Content): MealFacts {
     if (!ingredient) throw new Error(`Jedlo ${meal.id} používa neznámu surovinu ${id}`);
     const protein = (amount * ingredient.gramsPerUnit * ingredient.protein100g) / 100;
     proteinG += protein;
+    kcal += (amount * ingredient.gramsPerUnit * ingredient.kcal100g) / 100;
     if (protein > mainProtein) [mainProtein, mainProteinId] = [protein, id];
     dietRank = Math.max(dietRank, DIETS.indexOf(ingredient.diet));
     if (!ingredient.verified && protein > 0) approximate = true;
     for (const allergen of ingredient.allergens) allergens.add(allergen);
   }
-  return { proteinG, allergens: [...allergens], diet: DIETS[dietRank]!, approximate, mainProteinId };
+  return { proteinG, kcal, allergens: [...allergens], diet: DIETS[dietRank]!, approximate, mainProteinId };
 }
 
 export type Violation =

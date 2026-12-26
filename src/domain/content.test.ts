@@ -26,7 +26,7 @@ describe("obsah", () => {
       content.meals.find((m) => ids.every((id) => m.ingredients.some((i) => i.id === id)));
     expect(uses("skyr", "vlocky", "banan")).toBeDefined();
     expect(uses("tofu", "edamame", "ryza")?.keepsDays).toBe(2);
-    expect(uses("losos", "zelenina-mix", "ryza")).toBeDefined();
+    expect(uses("losos", "uhorka", "mrkva", "ryza")).toBeDefined();
     expect(uses("cestoviny-sosovicove", "tuniak")).toBeDefined();
     expect(uses("tortilla", "krevety", "fazula")).toBeDefined();
     expect(uses("tortilla", "sardinky", "cottage")).toBeDefined();
@@ -41,6 +41,25 @@ describe("obsah", () => {
     expect(facts.proteinG).toBeCloseTo(9.93 + 22.14 + 8.88 + 0.615 + 0.22, 1);
     expect(facts.diet).toBe("pescetarian");
     expect([...facts.allergens].sort()).toEqual(["lepok", "mlieko", "ryby"]);
+  });
+
+  it("každé jedlo má zdroj, bez neho sú len jedlá zo zadania", () => {
+    const own = content.meals.filter((m) => m.source.kind === "zadanie").map((m) => m.id);
+    expect(own.sort()).toEqual(["proteinovy-puding", "skyr-vlocky-ovocie", "tofu-edamame-ryza", "tortilly-krevety-fazula", "tortilly-sardinky-cottage", "udene-tofu-hummus-chlieb"]);
+    expect(validateContent([{ ...content.meals[0]!, source: undefined }], content.ingredients).join()).toContain("source");
+    const recipe = content.meals.find((m) => m.source.kind === "recept")!;
+    expect(validateContent([{ ...recipe, source: { ...recipe.source, url: "http://x.test" } }], content.ingredients).join()).toContain("https");
+  });
+
+  it("uvarená ryža sa neje dlhšie ako dva dni", () => {
+    const rice = content.meals.filter((m) => m.ingredients.some((i) => i.id === "ryza"));
+    expect(rice.length).toBeGreaterThan(0);
+    for (const m of rice) expect(m.keepsDays, m.id).toBeLessThanOrEqual(2);
+  });
+
+  it("nemá suroviny, ktoré nepoužíva žiadne jedlo", () => {
+    const used = new Set(content.meals.flatMap((m) => m.ingredients.map((i) => i.id)));
+    expect(content.ingredients.filter((i) => !used.has(i.id)).map((i) => i.id)).toEqual([]);
   });
 
   it("nesúlad v dátach pomenuje zrozumiteľne", () => {

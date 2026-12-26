@@ -30,11 +30,59 @@
    "Čučoriedky nechaj chvíľu povoliť alebo ich zohrej v mikrovlnke.",
    "Zmiešaj skyr s vločkami.",
    "Pridaj čučoriedky a nakrájaný banán."
-  ]
+  ],
+  "source": {
+   "kind": "zadanie"
+  }
  },
  {
   "id": "vajcia-cottage-chlieb",
-  "name": "Vajcia s cottage a chlebom",
+  "name": "Vajcia s cottage, avokádom a chlebom",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 3,
+  "passiveMin": 7,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cottage",
+    "amount": 150
+   },
+   {
+    "id": "vajcia",
+    "amount": 2.0
+   },
+   {
+    "id": "avokado",
+    "amount": 0.2
+   },
+   {
+    "id": "chlieb",
+    "amount": 50
+   }
+  ],
+  "steps": [
+   "Vajcia daj do vriacej vody na 7 minút, potom ich schlaď a olúp.",
+   "Cottage daj do misky, osoľ a okoreň.",
+   "Pridaj rozpolené vajcia, plátky avokáda a chlieb."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Raňajková miska s cottage syrom, avokádom a vajcom",
+   "author": "Nikoleta Kohútová",
+   "url": "https://vilgain.sk/ranajkova-miska-s-cottage-syrom-avokadom-a-vajcom",
+   "kcal": 453,
+   "proteinG": 35,
+   "portions": 1,
+   "changes": "Celozrnný chlieb namiesto ražného."
+  }
+ },
+ {
+  "id": "omeleta-zelenina-parmezan",
+  "name": "Omeleta so zeleninou a parmezánom",
   "slots": [
    "ranajky",
    "vecera"
@@ -45,67 +93,372 @@
   "ingredients": [
    {
     "id": "vajcia",
-    "amount": 2
+    "amount": 3.0
    },
    {
-    "id": "cottage",
-    "amount": 150
+    "id": "vlocky",
+    "amount": 40
    },
    {
-    "id": "chlieb",
-    "amount": 80
+    "id": "mlieko",
+    "amount": 50
    },
    {
-    "id": "paradajky",
-    "amount": 80
+    "id": "parmezan",
+    "amount": 20
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.2
    },
    {
     "id": "olej",
-    "amount": 5
+    "amount": 1
+   },
+   {
+    "id": "zelenina-mix",
+    "amount": 150
    }
   ],
   "steps": [
-   "Na oleji urob praženicu alebo volské oká.",
-   "Na chlieb natri cottage.",
-   "Pridaj vajcia a paradajky, osoľ a okoreň."
-  ]
+   "Vajcia rozšľahaj s vločkami, mliekom, soľou a korením a nechaj chvíľu stáť.",
+   "Na oleji krátko opeč cesnak, pridaj zeleninu a restuj, kým sa voda neodparí.",
+   "Zalej vajcami, posyp parmezánom a prikryté peč na miernom ohni, kým omeleta nestuhne."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Omeleta so syrom a zeleninou",
+   "author": "Michaela Dobiášová",
+   "url": "https://vilgain.sk/vajecna-omeleta-so-zeleninou-a-syrom",
+   "kcal": 558,
+   "proteinG": 38,
+   "portions": 1,
+   "changes": "Celé vločky namiesto mletých, olej namiesto ghee."
+  }
  },
  {
-  "id": "ovsena-kasa-skyr",
-  "name": "Ovsená kaša so skyrom a banánom",
+  "id": "omeleta-spenat-cottage",
+  "name": "Omeleta so špenátom a cottage",
   "slots": [
-   "ranajky"
+   "ranajky",
+   "vecera"
   ],
-  "activeMin": 10,
+  "activeMin": 15,
   "passiveMin": 0,
   "keepsDays": 1,
   "ingredients": [
    {
-    "id": "vlocky",
-    "amount": 60
+    "id": "vajcia",
+    "amount": 3.0
    },
    {
-    "id": "mlieko",
-    "amount": 250
+    "id": "cottage",
+    "amount": 75
    },
    {
-    "id": "skyr",
-    "amount": 150
+    "id": "spenat",
+    "amount": 30
    },
    {
-    "id": "banan",
+    "id": "olej",
+    "amount": 10
+   },
+   {
+    "id": "chlieb",
+    "amount": 50
+   }
+  ],
+  "steps": [
+   "Špenát rozmraz na panvici a nechaj odpariť vodu.",
+   "Pridaj olej, zalej vajcami rozšľahanými s lyžicou vody a peč na miernom ohni.",
+   "Na polovicu daj cottage, omeletu prelož a podávaj s chlebom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Omeleta s cottage a špenátom",
+   "author": "Tereza Šlancarová",
+   "url": "https://vilgain.sk/vajickova-omeleta-so-spenatom-a-syrom-cottage",
+   "kcal": 389,
+   "proteinG": 30,
+   "portions": 1,
+   "changes": "Mrazený špenát namiesto čerstvého, olej namiesto ghee. Zdroj chlieb odporúča, ale bez množstva; 50 g je náš odhad."
+  }
+ },
+ {
+  "id": "saksuka-cottage",
+  "name": "Šakšuka s cottage a avokádom",
+  "slots": [
+   "ranajky",
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "vajcia",
+    "amount": 2.0
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "paradajky",
+    "amount": 180
+   },
+   {
+    "id": "cottage",
+    "amount": 100
+   },
+   {
+    "id": "avokado",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika-mleta",
     "amount": 1
    }
   ],
   "steps": [
-   "Vločky var v mlieku asi 5 minút.",
-   "Odstav a vmiešaj skyr.",
-   "Navrch nakrájaj banán."
-  ]
+   "Na oleji opeč cibuľu a papriku, pridaj paradajky, cesnak a mletú papriku a prikryté dus 10 minút.",
+   "Urob jamky, rozbi do nich vajcia a prikryté nechaj, kým bielok nestuhne.",
+   "Podávaj s cottage a avokádom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Shakshuka: izraelské raňajky",
+   "author": null,
+   "url": "https://vilgain.sk/izraelska-shakshuka-zdrave-ranajky-s-chutou-orientu",
+   "kcal": 461,
+   "proteinG": 30,
+   "portions": 1,
+   "changes": "Množstvo avokáda zdroj neuvádza, polovica na osobu je náš odhad."
+  }
  },
  {
-  "id": "tofu-prazenica",
-  "name": "Tofu praženica s chlebom",
+  "id": "toast-cottage-eidam",
+  "name": "Zapečený chlieb s cottage a eidamom",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 10,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 120
+   },
+   {
+    "id": "cottage",
+    "amount": 110
+   },
+   {
+    "id": "eidam",
+    "amount": 30
+   },
+   {
+    "id": "paradajky",
+    "amount": 100
+   }
+  ],
+  "steps": [
+   "Rúru zohrej na 180 °C. Zmiešaj cottage s nastrúhaným eidamom.",
+   "Natri na chlieb a peč asi 10 minút dozlatista.",
+   "Podávaj s paradajkami."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Cottage cheese toast naslano",
+   "author": "Lea Půčková",
+   "url": "https://vilgain.sk/cottage-cheese-toast-naslano",
+   "kcal": 334,
+   "proteinG": 20,
+   "portions": 1.5,
+   "changes": "Jeden a pol porcie zo zdroja. Celozrnný chlieb namiesto kváskového, eidam namiesto goudy, navyše paradajky."
+  }
+ },
+ {
+  "id": "toast-vajce-sunka",
+  "name": "Zapečený chlieb s vajcom a šunkou",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 10,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 70
+   },
+   {
+    "id": "passata",
+    "amount": 20
+   },
+   {
+    "id": "vajcia",
+    "amount": 2.0
+   },
+   {
+    "id": "sunka",
+    "amount": 40
+   },
+   {
+    "id": "eidam",
+    "amount": 20
+   }
+  ],
+  "steps": [
+   "Rúru alebo teplovzdušnú fritézu zohrej na 180 °C. Do krajcov vytlač jamku a natri ich passatou.",
+   "Na okraj daj pásiky šunky, do jamky rozbi vajce.",
+   "Peč asi 10 minút, kým bielok nestuhne, na konci posyp eidamom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Toast s vajcom a šunkou z teplovzdušnej fritézy",
+   "author": "Karolína Kramářová",
+   "url": "https://vilgain.sk/toast-s-vajcom-a-sunkou-z-teplovzdusnej-fritezy",
+   "kcal": 454,
+   "proteinG": 34,
+   "portions": 1,
+   "changes": "Dá sa aj v rúre, celozrnný chlieb namiesto toastového."
+  }
+ },
+ {
+  "id": "chlieb-udeny-losos",
+  "name": "Chlieb s údeným lososom a vajcom",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 7,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "krem-syr",
+    "amount": 30
+   },
+   {
+    "id": "losos-udeny",
+    "amount": 50
+   },
+   {
+    "id": "vajcia",
+    "amount": 1.0
+   },
+   {
+    "id": "salat",
+    "amount": 40
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   },
+   {
+    "id": "paradajky",
+    "amount": 100
+   },
+   {
+    "id": "chlieb",
+    "amount": 100
+   }
+  ],
+  "steps": [
+   "Vajce uvar natvrdo, asi 10 minút.",
+   "Chlieb natri krémovým syrom.",
+   "Pridaj lososa, plátky vajca, šalát, uhorku a paradajky."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Fitness sendvič s údeným lososom",
+   "author": "Kristína Močková",
+   "url": "https://vilgain.sk/fitness-sendvic-s-udenym-lososom",
+   "kcal": 524,
+   "proteinG": 28,
+   "portions": 1,
+   "changes": "Druh ani váhu pečiva zdroj neuvádza, 100 g celozrnného chleba je náš odhad."
+  }
+ },
+ {
+  "id": "chlieb-tofu-natierka",
+  "name": "Sendvič s tofu nátierkou",
+  "slots": [
+   "ranajky",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 100
+   },
+   {
+    "id": "mrkva",
+    "amount": 65
+   },
+   {
+    "id": "salat",
+    "amount": 55
+   },
+   {
+    "id": "tofu",
+    "amount": 100
+   },
+   {
+    "id": "horcica",
+    "amount": 10
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   }
+  ],
+  "steps": [
+   "Tofu rozmixuj s horčicou, cesnakom, soľou a trochou vody na hladkú nátierku.",
+   "Mrkvu a šalát nakrájaj na tenké pásiky.",
+   "Chlieb natri, naplň zeleninou a priklop."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Rýchle sendviče s tofu nátierkou",
+   "author": "Veronika Žmolilová",
+   "url": "https://vilgain.sk/rychle-sendvice-s-tofu-natierkou",
+   "kcal": 192,
+   "proteinG": 13,
+   "portions": 2,
+   "changes": "Dve porcie zo zdroja. Celozrnný chlieb namiesto toastového, bez kurkumy a lahôdkového droždia."
+  }
+ },
+ {
+  "id": "miesane-tofu",
+  "name": "Miešané tofu s chlebom",
   "slots": [
    "ranajky",
    "vecera"
@@ -119,200 +472,107 @@
     "amount": 180
    },
    {
-    "id": "chlieb",
-    "amount": 80
-   },
-   {
-    "id": "paprika",
-    "amount": 0.5
-   },
-   {
     "id": "cibula",
-    "amount": 0.5
+    "amount": 1.0
+   },
+   {
+    "id": "olej",
+    "amount": 5
    },
    {
     "id": "paprika-mleta",
     "amount": 1
    },
    {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Na oleji opeč nakrájanú cibuľu a papriku.",
-   "Pridaj rozdrvené tofu a mletú papriku, opekaj 5 minút.",
-   "Osoľ a podávaj s chlebom."
-  ]
- },
- {
-  "id": "cottage-jablko-orechy",
-  "name": "Cottage s jablkom a orechmi",
-  "slots": [
-   "ranajky",
-   "snack"
-  ],
-  "activeMin": 5,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "cottage",
-    "amount": 250
-   },
-   {
-    "id": "jablko",
+    "id": "kari",
     "amount": 1
    },
    {
-    "id": "orechy",
-    "amount": 25
-   }
-  ],
-  "steps": [
-   "Jablko nakrájaj na kocky.",
-   "Zmiešaj s cottage a posyp orechmi."
-  ]
- },
- {
-  "id": "vlocky-sojove-arasidove",
-  "name": "Vločky so sójovým nápojom a arašidovým maslom",
-  "slots": [
-   "ranajky"
-  ],
-  "activeMin": 5,
-  "passiveMin": 10,
-  "keepsDays": 2,
-  "ingredients": [
-   {
-    "id": "vlocky",
-    "amount": 60
-   },
-   {
-    "id": "sojovy-napoj",
-    "amount": 250
-   },
-   {
-    "id": "arasidove-maslo",
-    "amount": 30
-   },
-   {
-    "id": "banan",
-    "amount": 0.5
-   }
-  ],
-  "steps": [
-   "Zmiešaj vločky, sójový nápoj a arašidové maslo.",
-   "Nechaj 10 minút napučať, pokojne aj cez noc v chladničke.",
-   "Pridaj banán."
-  ]
- },
- {
-  "id": "chlieb-udeny-losos",
-  "name": "Chlieb s údeným lososom a cottage",
-  "slots": [
-   "ranajky",
-   "vecera"
-  ],
-  "activeMin": 5,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
     "id": "chlieb",
-    "amount": 80
-   },
-   {
-    "id": "losos-udeny",
     "amount": 70
-   },
-   {
-    "id": "cottage",
-    "amount": 120
-   },
-   {
-    "id": "uhorka",
-    "amount": 0.25
-   },
-   {
-    "id": "citron",
-    "amount": 0.25
    }
   ],
   "steps": [
-   "Na chlieb natri cottage.",
-   "Polož lososa a uhorku, pokvapkaj citrónom."
-  ]
+   "Nadrobno nakrájanú cibuľu opeč na oleji.",
+   "Tofu rozdrob rukou na panvicu, pridaj kari, mletú papriku a soľ a opekaj 5 minút.",
+   "Prilej trochu vody, premiešaj a podávaj s chlebom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Vegánske miešané vajíčka z tofu",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-veganske-miesane-vajicka-z-tofu/",
+   "kcal": 308,
+   "proteinG": 26,
+   "portions": 1,
+   "changes": "180 g pevného tofu (zdroj: 240 g v náleve alebo 140 g bez nálevu), kari namiesto kurkumy, bez sójovej smotany a droždia. Chlieb zdroj odporúča bez množstva, 70 g je náš odhad."
+  }
  },
  {
-  "id": "omeleta-spenat-eidam",
-  "name": "Omeleta so špenátom a eidamom",
+  "id": "burrito-vajcia-fazula",
+  "name": "Raňajkové burrito s vajcami a fazuľou",
   "slots": [
    "ranajky",
    "vecera"
-  ],
-  "activeMin": 12,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "vajcia",
-    "amount": 3
-   },
-   {
-    "id": "eidam",
-    "amount": 40
-   },
-   {
-    "id": "spenat",
-    "amount": 100
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Špenát na oleji rozmraz a odpar vodu.",
-   "Zalej rozšľahanými vajcami a osoľ.",
-   "Posyp syrom, prelož a dopeč."
-  ]
- },
- {
-  "id": "chlieb-sunka-vajce",
-  "name": "Chlieb so šunkou a vajcom",
-  "slots": [
-   "ranajky"
   ],
   "activeMin": 10,
   "passiveMin": 0,
   "keepsDays": 1,
   "ingredients": [
    {
-    "id": "chlieb",
-    "amount": 80
+    "id": "tortilla",
+    "amount": 1.0
    },
    {
-    "id": "sunka",
-    "amount": 80
+    "id": "fazula",
+    "amount": 50
+   },
+   {
+    "id": "avokado",
+    "amount": 0.3
+   },
+   {
+    "id": "salsa",
+    "amount": 25
+   },
+   {
+    "id": "eidam",
+    "amount": 15
    },
    {
     "id": "vajcia",
-    "amount": 1
+    "amount": 2.0
    },
    {
-    "id": "uhorka",
-    "amount": 0.25
+    "id": "salat",
+    "amount": 20
+   },
+   {
+    "id": "olej",
+    "amount": 2
    }
   ],
   "steps": [
-   "Uvar vajce natvrdo (9 minút).",
-   "Na chlieb polož šunku, vajce a uhorku."
-  ]
+   "Z vajec urob na oleji krémovú praženicu.",
+   "Fazuľu sceď a zmiešaj so salsou.",
+   "Tortillu naplň praženicou, eidamom, fazuľou, avokádom a šalátom, zviň a nasucho opeč."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Rýchle raňajkové burrito s fazuľou, avokádom a vajíčkami",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-rychle-ranajkove-burrito-s-fazulou-avokadom-a-vajickami/",
+   "kcal": 469,
+   "proteinG": 24,
+   "portions": 1,
+   "changes": "Eidam namiesto čedaru, rímsky šalát namiesto rukoly, salsa namiesto kečupu."
+  }
  },
  {
-  "id": "chlebicky-arasidove-banan",
-  "name": "Ryžové chlebíčky s arašidovým maslom a banánom",
+  "id": "tvaroh-banan-granola",
+  "name": "Tvaroh s banánom a granolou",
   "slots": [
    "ranajky",
    "snack"
@@ -322,54 +582,144 @@
   "keepsDays": 1,
   "ingredients": [
    {
-    "id": "ryzove-chlebicky",
-    "amount": 40
-   },
-   {
-    "id": "arasidove-maslo",
-    "amount": 45
-   },
-   {
     "id": "banan",
-    "amount": 1
+    "amount": 1.0
+   },
+   {
+    "id": "tvaroh",
+    "amount": 140
+   },
+   {
+    "id": "granola",
+    "amount": 20
+   },
+   {
+    "id": "cucoriedky",
+    "amount": 60
+   },
+   {
+    "id": "mlieko",
+    "amount": 30
    }
   ],
   "steps": [
-   "Chlebíčky natri arašidovým maslom.",
-   "Navrch nakrájaj banán."
-  ]
+   "Tvaroh rozmiešaj s mliekom dohladka.",
+   "Pridaj nakrájaný banán a čučoriedky.",
+   "Posyp granolou."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Tvarohová bowl s banánom a granolou",
+   "author": "Šárka Chynová",
+   "url": "https://vilgain.sk/tvarohova-bowl-s-bananom-a-granolou",
+   "kcal": 414,
+   "proteinG": 29,
+   "portions": 1,
+   "changes": "Polotučný tvaroh namiesto odtučneného, čučoriedky namiesto zmesi ovocia, bez kakaa, orechového masla a proteínových chrumiek."
+  }
  },
  {
-  "id": "tvaroh-cucoriedky-vlocky",
-  "name": "Tvaroh s čučoriedkami a vločkami",
+  "id": "jogurt-granola-ovocie",
+  "name": "Grécky jogurt s granolou a ovocím",
   "slots": [
-   "ranajky"
+   "ranajky",
+   "snack"
   ],
   "activeMin": 5,
   "passiveMin": 0,
   "keepsDays": 1,
   "ingredients": [
    {
-    "id": "tvaroh",
-    "amount": 250
+    "id": "grecky-jogurt",
+    "amount": 200
+   },
+   {
+    "id": "granola",
+    "amount": 40
    },
    {
     "id": "cucoriedky",
     "amount": 100
    },
    {
-    "id": "vlocky",
-    "amount": 40
-   },
-   {
-    "id": "mlieko",
-    "amount": 50
+    "id": "med",
+    "amount": 5
    }
   ],
   "steps": [
-   "Tvaroh rozmiešaj s mliekom dohladka.",
-   "Pridaj vločky a čučoriedky."
-  ]
+   "Čučoriedky nechaj chvíľu povoliť.",
+   "Jogurt daj do misky a posyp granolou.",
+   "Pridaj čučoriedky a pokvapkaj medom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Granola Bowl s ovocím",
+   "author": null,
+   "url": "https://vilgain.sk/granola-bowl-s-ovocim",
+   "kcal": 370,
+   "proteinG": 25,
+   "portions": 1,
+   "changes": "Mrazené čučoriedky namiesto letného ovocia; množstvo ovocia zdroj neuvádza."
+  }
+ },
+ {
+  "id": "natierka-cicer-fazula",
+  "name": "Chlieb s cícerovo-fazuľovou nátierkou",
+  "slots": [
+   "ranajky",
+   "snack"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cicer",
+    "amount": 75
+   },
+   {
+    "id": "fazula",
+    "amount": 40
+   },
+   {
+    "id": "salsa",
+    "amount": 15
+   },
+   {
+    "id": "cibula",
+    "amount": 0.25
+   },
+   {
+    "id": "olej",
+    "amount": 2
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "chlieb",
+    "amount": 60
+   }
+  ],
+  "steps": [
+   "Cícer a fazuľu prepláchni a rozmixuj so salsou, olejom a cesnakom.",
+   "Vmiešaj nadrobno nakrájanú cibuľu, osoľ a okoreň.",
+   "Natri na chlieb."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Strukovinová nátierka z cíceru a fazule",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-strukovinova-natierka-z-ciceru-a-fazule/",
+   "kcal": 408,
+   "proteinG": 20,
+   "portions": 0.5,
+   "changes": "Polovica nátierky na osobu. Červená fazuľa namiesto čiernej, salsa namiesto kečupu. Množstvo chleba je náš odhad."
+  }
  },
  {
   "id": "tofu-edamame-ryza",
@@ -404,10 +754,13 @@
    }
   ],
   "steps": [
-   "Tofu na kocky, premiešaj s olejom a sójovou omáčkou, peč 25 minút na 200 °C.",
-   "Medzitým uvar ryžu, posledných 5 minút k nej pridaj edamame.",
-   "Zmiešaj a podávaj."
-  ]
+   "Rúru zohrej na 200 °C. Tofu nakrájaj na kocky, premiešaj s olejom a sójovou omáčkou a peč 25 minút.",
+   "Medzitým uvar ryžu v dvojnásobku vody, posledných 5 minút k nej pridaj edamame.",
+   "Zmiešaj a podávaj. Zvyšok do hodiny schlaď a daj do chladničky."
+  ],
+  "source": {
+   "kind": "zadanie"
+  }
  },
  {
   "id": "losos-zelenina-ryza",
@@ -422,15 +775,149 @@
   "ingredients": [
    {
     "id": "losos",
-    "amount": 125
-   },
-   {
-    "id": "zelenina-mix",
-    "amount": 200
+    "amount": 100
    },
    {
     "id": "ryza",
-    "amount": 75
+    "amount": 60
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   },
+   {
+    "id": "mrkva",
+    "amount": 40
+   },
+   {
+    "id": "avokado",
+    "amount": 0.25
+   },
+   {
+    "id": "paradajky",
+    "amount": 30
+   },
+   {
+    "id": "grecky-jogurt",
+    "amount": 30
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   },
+   {
+    "id": "med",
+    "amount": 5
+   },
+   {
+    "id": "sojova-omacka",
+    "amount": 4
+   },
+   {
+    "id": "horcica",
+    "amount": 2
+   }
+  ],
+  "steps": [
+   "Ryžu daj variť v dvojnásobku vody. Lososa osoľ, potri olejom, medom a sójovou omáčkou a peč 12 minút na 180 °C.",
+   "Zeleninu a avokádo nakrájaj, jogurt zmiešaj s horčicou.",
+   "Na ryžu daj lososa, zeleninu a jogurtový dip."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Pečený losos so zeleninou",
+   "author": "Romana Henželova",
+   "url": "https://vilgain.sk/peceny-losos-so-zeleninou",
+   "kcal": 580,
+   "proteinG": 29,
+   "portions": 1,
+   "changes": "Dlhozrnná ryža namiesto hnedej, grécky jogurt namiesto bieleho, bez sezamu, zázvoru a srirachy."
+  }
+ },
+ {
+  "id": "losos-bataty-brokolica",
+  "name": "Losos s batatovým pyré a brokolicou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 40,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "losos",
+    "amount": 125
+   },
+   {
+    "id": "bataty",
+    "amount": 250
+   },
+   {
+    "id": "brokolica",
+    "amount": 100
+   },
+   {
+    "id": "mlieko",
+    "amount": 20
+   },
+   {
+    "id": "sojova-omacka",
+    "amount": 17
+   },
+   {
+    "id": "med",
+    "amount": 15
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Bataty poprepichuj a peč 40 minút na 180 °C. Sójovú omáčku, med, olej a lyžicu vody nechaj minútu prevrieť.",
+   "Lososa potri polovicou omáčky a posledných 12 minút ho peč s batatmi. Brokolicu uvar.",
+   "Bataty olúp a roztlač s mliekom a soľou. Podávaj s lososom, brokolicou a zvyškom omáčky."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Pečený losos s batatovým pyré a brokolicou",
+   "author": "Lea Půčková",
+   "url": "https://vilgain.sk/peceny-losos-s-batatovym-pyre-a-brokolicou",
+   "kcal": 525,
+   "proteinG": 35,
+   "portions": 1,
+   "changes": "Mrazená brokolica, repkový olej namiesto sezamového, bez srirachy a sezamu."
+  }
+ },
+ {
+  "id": "losos-horcica-zemiaky",
+  "name": "Losos s medom a horčicou, pečené zemiaky",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 40,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "losos",
+    "amount": 150
+   },
+   {
+    "id": "horcica",
+    "amount": 10
+   },
+   {
+    "id": "med",
+    "amount": 10
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
    },
    {
     "id": "citron",
@@ -438,14 +925,147 @@
    },
    {
     "id": "olej",
-    "amount": 10
+    "amount": 2
+   },
+   {
+    "id": "salat",
+    "amount": 50
+   },
+   {
+    "id": "zemiaky",
+    "amount": 250
    }
   ],
   "steps": [
-   "Lososa a zeleninu daj na plech, pokvapkaj olejom, osoľ a peč 20 minút na 200 °C.",
-   "Medzitým uvar ryžu.",
-   "Lososa pokvapkaj citrónom."
-  ]
+   "Zemiaky nakrájaj na mesiačiky, osoľ, pokvapkaj olejom a daj piecť na 180 °C.",
+   "Horčicu zmiešaj s medom, cesnakom a citrónom a obaľ v nej lososa. Po 20 minútach ho pridaj k zemiakom.",
+   "Peč spolu ešte 20 minút. Podávaj so šalátom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Pečený losos s medovo-horčicovou marinádou",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-peceny-losos-s-medovo-horcicovou-marinadou/",
+   "kcal": 364,
+   "proteinG": 34,
+   "portions": 1,
+   "changes": "Zemiaky ako prílohu zdroj odporúča bez množstva, 250 g je náš odhad. Bez hotovej omáčky."
+  }
+ },
+ {
+  "id": "cestoviny-losos-spenat",
+  "name": "Krémové cestoviny s lososom a špenátom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 10,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "losos",
+    "amount": 100
+   },
+   {
+    "id": "cestoviny",
+    "amount": 60
+   },
+   {
+    "id": "spenat",
+    "amount": 30
+   },
+   {
+    "id": "ricotta",
+    "amount": 50
+   },
+   {
+    "id": "parmezan",
+    "amount": 15
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "olej",
+    "amount": 2
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny a odlož si trochu vody z varenia.",
+   "Lososa nakrájaj na kocky, osoľ, opeč na oleji a vyber. Na panvici krátko opeč cesnak a rozmraz špenát.",
+   "Pridaj ricottu, trochu vody, cestoviny a parmezán, prehrej a navrch daj lososa."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Krémová slovenská ryža so špenátom a lososom",
+   "author": "Karolína Kramářová",
+   "url": "https://vilgain.sk/kremova-slovenska-ryza-so-spenatom-a-lososom",
+   "kcal": 564,
+   "proteinG": 39,
+   "portions": 1,
+   "changes": "Celozrnné cestoviny varené vo vode namiesto orza vo vývare, mrazený špenát, olej namiesto ghee."
+  }
+ },
+ {
+  "id": "treska-maslo-zemiaky",
+  "name": "Treska s citrónovým maslom a zemiakmi",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 20,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "treska",
+    "amount": 135
+   },
+   {
+    "id": "maslo",
+    "amount": 10
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "citron",
+    "amount": 0.15
+   },
+   {
+    "id": "olej",
+    "amount": 2
+   },
+   {
+    "id": "zemiaky",
+    "amount": 300
+   },
+   {
+    "id": "brokolica",
+    "amount": 150
+   }
+  ],
+  "steps": [
+   "Rúru zohrej na 200 °C. Zemiaky nakrájaj na malé kúsky, osoľ, pokvapkaj olejom a peč 30 minút. Brokolicu uvar.",
+   "Rozmrazenú tresku osuš, osoľ, okoreň a opekaj 4 minúty z každej strany.",
+   "V polovici prilej rozpustené maslo s cesnakom a citrónom. Podávaj so zemiakmi a brokolicou."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Treska s citrónovým maslom hotová za pár minút",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-treska-s-citronovym-maslom-hotova-za-par-minut/",
+   "kcal": 186,
+   "proteinG": 25,
+   "portions": 1,
+   "changes": "Zemiaky a zeleninu zdroj odporúča bez množstva, 300 g a 150 g je náš odhad."
+  }
  },
  {
   "id": "sosovicove-cestoviny-tuniak",
@@ -460,34 +1080,374 @@
   "ingredients": [
    {
     "id": "cestoviny-sosovicove",
-    "amount": 85
-   },
-   {
-    "id": "tuniak",
-    "amount": 112
+    "amount": 75
    },
    {
     "id": "passata",
-    "amount": 150
+    "amount": 75
+   },
+   {
+    "id": "tuniak",
+    "amount": 90
+   },
+   {
+    "id": "grecky-jogurt",
+    "amount": 15
+   },
+   {
+    "id": "horcica",
+    "amount": 8
    },
    {
     "id": "cibula",
-    "amount": 0.5
+    "amount": 0.45
+   },
+   {
+    "id": "paradajky",
+    "amount": 40
+   },
+   {
+    "id": "olivy",
+    "amount": 22
+   },
+   {
+    "id": "paprika",
+    "amount": 0.2
+   },
+   {
+    "id": "kukurica",
+    "amount": 30
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny podľa obalu.",
+   "Medzitým nakrájaj zeleninu a olivy.",
+   "Zmiešaj cestoviny s passatou, jogurtom, horčicou, scedeným tuniakom a zeleninou, osoľ a okoreň."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Cestoviny s tuniakom a olivami",
+   "author": null,
+   "url": "https://vilgain.sk/cestoviny-s-tuniakom-a-olivami",
+   "kcal": 405,
+   "proteinG": 29,
+   "portions": 1.5,
+   "changes": "Jeden a pol porcie zo zdroja. Šošovicové cestoviny namiesto cícerových, passata namiesto hotovej omáčky, cibuľa namiesto póru."
+  }
+ },
+ {
+  "id": "cestovinovy-salat-tuniak",
+  "name": "Cestovinový šalát s tuniakom a vajcom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cestoviny",
+    "amount": 100
+   },
+   {
+    "id": "salat",
+    "amount": 30
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.15
+   },
+   {
+    "id": "kukurica",
+    "amount": 50
+   },
+   {
+    "id": "tuniak",
+    "amount": 60
+   },
+   {
+    "id": "grecky-jogurt",
+    "amount": 50
+   },
+   {
+    "id": "horcica",
+    "amount": 10
+   },
+   {
+    "id": "paradajky",
+    "amount": 60
+   },
+   {
+    "id": "vajcia",
+    "amount": 1.0
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny a prepláchni ich studenou vodou. Vajce uvar natvrdo.",
+   "Jogurt zmiešaj s horčicou, soľou a korením.",
+   "Všetko premiešaj s nakrájanou zeleninou, kukuricou a scedeným tuniakom, navrch daj vajce."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Cestovinový šalát s tuniakom a vajíčkom",
+   "author": null,
+   "url": "https://vilgain.sk/cestovinovy-salat-s-tuniakom",
+   "kcal": 510,
+   "proteinG": 31,
+   "portions": 1,
+   "changes": "Celozrnné cestoviny namiesto špaldových, grécky jogurt namiesto bieleho, rímsky šalát."
+  }
+ },
+ {
+  "id": "fazulovy-salat-tuniak",
+  "name": "Fazuľový šalát s tuniakom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "fazula",
+    "amount": 240
+   },
+   {
+    "id": "tuniak",
+    "amount": 60
+   },
+   {
+    "id": "olivy",
+    "amount": 30
+   },
+   {
+    "id": "olej",
+    "amount": 12
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   },
+   {
+    "id": "cibula",
+    "amount": 0.35
+   },
+   {
+    "id": "horcica",
+    "amount": 4
+   }
+  ],
+  "steps": [
+   "Fazuľu prepláchni a sceď. Cibuľu a olivy nakrájaj nadrobno.",
+   "Olej zmiešaj s citrónovou šťavou, horčicou, soľou a korením.",
+   "Všetko premiešaj so scedeným tuniakom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Fazuľový šalát s tuniakom",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-fazulovy-salat-s-tuniakom/",
+   "kcal": 341,
+   "proteinG": 23,
+   "portions": 1.5,
+   "changes": "Jeden a pol porcie zo zdroja. Červená fazuľa namiesto maslovej, tuniak vo vlastnej šťave, bez byliniek."
+  }
+ },
+ {
+  "id": "cicerovy-salat-makrela",
+  "name": "Cícerový šalát s makrelou a vajcom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 8,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cicer",
+    "amount": 150
+   },
+   {
+    "id": "makrela-udena",
+    "amount": 35
+   },
+   {
+    "id": "salat",
+    "amount": 35
+   },
+   {
+    "id": "olivy",
+    "amount": 35
+   },
+   {
+    "id": "olej",
+    "amount": 15
+   },
+   {
+    "id": "vajcia",
+    "amount": 1.35
    },
    {
     "id": "cesnak",
     "amount": 0.1
    },
    {
-    "id": "olej",
-    "amount": 10
+    "id": "cibula",
+    "amount": 0.4
+   },
+   {
+    "id": "citron",
+    "amount": 0.35
+   },
+   {
+    "id": "horcica",
+    "amount": 2
    }
   ],
   "steps": [
-   "Uvar cestoviny podľa obalu.",
-   "Na oleji opeč cibuľu a cesnak, prilej passatu a 5 minút povar.",
-   "Pridaj scedeného tuniaka a cestoviny."
-  ]
+   "Vajcia var 8 minút, schlaď a olúp.",
+   "Cícer prepláchni a zmiešaj s tenko nakrájanou cibuľou, olivami a šalátom.",
+   "Zalej olejom zmiešaným s citrónom, horčicou a cesnakom. Navrch daj vajcia a makrelu."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Cícerový šalát s vajíčkom a makrelou",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/zdravy-recept-cicerovy-salat-s-vajickom-a-makrelou/",
+   "kcal": 642,
+   "proteinG": 29,
+   "portions": 1,
+   "changes": "Údená makrela namiesto konzervy, rímsky šalát namiesto rukoly, čierne olivy, bez petržlenu."
+  }
+ },
+ {
+  "id": "cestoviny-sardinky",
+  "name": "Cestoviny so sardinkovou omáčkou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cestoviny",
+    "amount": 80
+   },
+   {
+    "id": "sardinky",
+    "amount": 90
+   },
+   {
+    "id": "passata",
+    "amount": 200
+   },
+   {
+    "id": "cibula",
+    "amount": 1.0
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.3
+   },
+   {
+    "id": "olej",
+    "amount": 3
+   }
+  ],
+  "steps": [
+   "Daj variť cestoviny. Cibuľu a cesnak nakrájaj a opeč dozlatista.",
+   "Pridaj passatu, po 5 minútach scedené sardinky a var ešte 5 minút.",
+   "Dochuť soľou a korením a zmiešaj s cestovinami."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Cestoviny so sardinkovou omáčkou",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-cestoviny-so-sardinkovou-omackou/",
+   "kcal": 593,
+   "proteinG": 45,
+   "portions": 1,
+   "changes": "Jedna 90 g konzerva v oleji namiesto 125 g vo vlastnej šťave, passata namiesto paradajok, 3 strúčiky cesnaku namiesto celej hlavičky."
+  }
+ },
+ {
+  "id": "krevety-ryzove-rezance",
+  "name": "Ryžové rezance s krevetami",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "krevety",
+    "amount": 180
+   },
+   {
+    "id": "ryzove-rezance",
+    "amount": 70
+   },
+   {
+    "id": "mrkva",
+    "amount": 40
+   },
+   {
+    "id": "cibula",
+    "amount": 0.6
+   },
+   {
+    "id": "brokolica",
+    "amount": 60
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "sojova-omacka",
+    "amount": 30
+   },
+   {
+    "id": "med",
+    "amount": 10
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Rezance zalej vriacou vodou na 3 minúty a sceď. Zeleninu nakrájaj a opeč na polovici oleja.",
+   "Pridaj sójovú omáčku, med a rezance a premiešaj.",
+   "Rozmrazené krevety opeč zvlášť minútu z každej strany, pridaj ich a pokvapkaj citrónom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Thajské ryžové rezance s krevetami",
+   "author": "Lea Půčková",
+   "url": "https://vilgain.sk/thajske-ryzove-rezance-s-krevetami",
+   "kcal": 524,
+   "proteinG": 25,
+   "portions": 1,
+   "changes": "Cibuľa namiesto póru, citrón namiesto limetky, olej namiesto ghee, bez sezamu a chilli omáčky."
+  }
  },
  {
   "id": "tortilly-krevety-fazula",
@@ -526,610 +1486,13 @@
    }
   ],
   "steps": [
-   "Krevety s paprikou opeč na oleji 4 minúty.",
+   "Rozmrazené krevety s paprikou opeč na oleji 4 minúty.",
    "Pridaj scedenú fazuľu a salsu, zohrej.",
    "Naplň teplé tortilly."
-  ]
- },
- {
-  "id": "cicerove-kari-tofu",
-  "name": "Cícerové kari s tofu",
-  "slots": [
-   "obed",
-   "vecera"
   ],
-  "activeMin": 15,
-  "passiveMin": 10,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "cicer",
-    "amount": 120
-   },
-   {
-    "id": "tofu",
-    "amount": 140
-   },
-   {
-    "id": "kokosove-mlieko",
-    "amount": 100
-   },
-   {
-    "id": "spenat",
-    "amount": 100
-   },
-   {
-    "id": "ryza",
-    "amount": 65
-   },
-   {
-    "id": "kari",
-    "amount": 2
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Na oleji opeč cibuľu, tofu a kari.",
-   "Prilej kokosové mlieko, pridaj cícer a špenát, 10 minút povar.",
-   "Podávaj s uvarenou ryžou."
-  ]
- },
- {
-  "id": "sosovicovy-dhal",
-  "name": "Šošovicový dhal s ryžou",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 10,
-  "passiveMin": 20,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "sosovica",
-    "amount": 100
-   },
-   {
-    "id": "ryza",
-    "amount": 55
-   },
-   {
-    "id": "passata",
-    "amount": 125
-   },
-   {
-    "id": "kokosove-mlieko",
-    "amount": 80
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "kari",
-    "amount": 2
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Na oleji opeč cibuľu a kari.",
-   "Pridaj šošovicu, passatu, kokosové mlieko a trochu vody, var 20 minút.",
-   "Podávaj s ryžou."
-  ]
- },
- {
-  "id": "treska-zemiaky-brokolica",
-  "name": "Pečená treska so zemiakmi a brokolicou",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 10,
-  "passiveMin": 35,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "treska",
-    "amount": 200
-   },
-   {
-    "id": "zemiaky",
-    "amount": 300
-   },
-   {
-    "id": "brokolica",
-    "amount": 200
-   },
-   {
-    "id": "citron",
-    "amount": 0.25
-   },
-   {
-    "id": "olej",
-    "amount": 15
-   }
-  ],
-  "steps": [
-   "Zemiaky na mesiačiky, premiešaj s olejom a peč 15 minút na 200 °C.",
-   "Pridaj tresku a brokolicu, osoľ a peč ďalších 20 minút.",
-   "Pokvapkaj citrónom."
-  ]
- },
- {
-  "id": "kura-ryza-zelenina",
-  "name": "Kuracie prsia s ryžou a zeleninou",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 12,
-  "passiveMin": 20,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "kuracie-prsia",
-    "amount": 160
-   },
-   {
-    "id": "ryza",
-    "amount": 75
-   },
-   {
-    "id": "zelenina-mix",
-    "amount": 200
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Kura na kúsky a so zeleninou, olejom a soľou peč 20 minút na 200 °C.",
-   "Medzitým uvar ryžu.",
-   "Zmiešaj a podávaj."
-  ]
- },
- {
-  "id": "chili-hovadzie",
-  "name": "Chilli s hovädzím a fazuľou",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 15,
-  "passiveMin": 20,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "hovadzie-mlete",
-    "amount": 120
-   },
-   {
-    "id": "fazula",
-    "amount": 120
-   },
-   {
-    "id": "kukurica",
-    "amount": 60
-   },
-   {
-    "id": "passata",
-    "amount": 150
-   },
-   {
-    "id": "ryza",
-    "amount": 50
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "paprika-mleta",
-    "amount": 2
-   },
-   {
-    "id": "olej",
-    "amount": 5
-   }
-  ],
-  "steps": [
-   "Na oleji opeč cibuľu a mäso.",
-   "Pridaj papriku, passatu, fazuľu a kukuricu, 20 minút povar.",
-   "Podávaj s ryžou."
-  ]
- },
- {
-  "id": "cestoviny-cottage-spenat",
-  "name": "Cestoviny s cottage a špenátom",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 15,
-  "passiveMin": 0,
-  "keepsDays": 2,
-  "ingredients": [
-   {
-    "id": "cestoviny",
-    "amount": 90
-   },
-   {
-    "id": "cottage",
-    "amount": 200
-   },
-   {
-    "id": "spenat",
-    "amount": 125
-   },
-   {
-    "id": "cesnak",
-    "amount": 0.1
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Uvar cestoviny podľa obalu.",
-   "Na oleji opeč cesnak a špenát.",
-   "Primiešaj cestoviny a cottage, osoľ."
-  ]
- },
- {
-  "id": "salat-tuniak-fazula-vajce",
-  "name": "Šalát s tuniakom, fazuľou a vajcom",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 12,
-  "passiveMin": 0,
-  "keepsDays": 2,
-  "ingredients": [
-   {
-    "id": "tuniak",
-    "amount": 112
-   },
-   {
-    "id": "fazula",
-    "amount": 120
-   },
-   {
-    "id": "vajcia",
-    "amount": 1
-   },
-   {
-    "id": "kukurica",
-    "amount": 60
-   },
-   {
-    "id": "paprika",
-    "amount": 0.5
-   },
-   {
-    "id": "chlieb",
-    "amount": 40
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Uvar vajce natvrdo.",
-   "Zmiešaj scedeného tuniaka, fazuľu, kukuricu a papriku s olejom.",
-   "Pridaj vajce a podávaj s chlebom."
-  ]
- },
- {
-  "id": "tortilly-kura",
-  "name": "Kuracie tortilly",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 15,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "tortilla",
-    "amount": 2
-   },
-   {
-    "id": "kuracie-prsia",
-    "amount": 130
-   },
-   {
-    "id": "paprika",
-    "amount": 0.5
-   },
-   {
-    "id": "salsa",
-    "amount": 60
-   },
-   {
-    "id": "salat",
-    "amount": 50
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Kura na rezančeky opeč s paprikou na oleji 8 minút.",
-   "Naplň tortilly kuraťom, šalátom a salsou."
-  ]
- },
- {
-  "id": "saksuka-cicer",
-  "name": "Šakšuka s cícerom",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 15,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "vajcia",
-    "amount": 3
-   },
-   {
-    "id": "cicer",
-    "amount": 120
-   },
-   {
-    "id": "passata",
-    "amount": 200
-   },
-   {
-    "id": "paprika",
-    "amount": 0.5
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "chlieb",
-    "amount": 60
-   },
-   {
-    "id": "paprika-mleta",
-    "amount": 2
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Na oleji opeč cibuľu s paprikou a mletou paprikou.",
-   "Prilej passatu a cícer, 5 minút povar.",
-   "Urob jamky, rozbi do nich vajcia a prikryté dus 5 minút. Podávaj s chlebom."
-  ]
- },
- {
-  "id": "sojove-bolognese",
-  "name": "Sójové bolonské cestoviny",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 15,
-  "passiveMin": 10,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "sojovy-granulat",
-    "amount": 45
-   },
-   {
-    "id": "cestoviny",
-    "amount": 80
-   },
-   {
-    "id": "passata",
-    "amount": 200
-   },
-   {
-    "id": "mrkva",
-    "amount": 60
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Granulát zalej horúcou vodou na 10 minút a sceď.",
-   "Na oleji opeč cibuľu, mrkvu a granulát, prilej passatu a 10 minút povar.",
-   "Zmiešaj s uvarenými cestovinami."
-  ]
- },
- {
-  "id": "krevety-edamame-ryza",
-  "name": "Krevety s edamame a ryžou",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 15,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "krevety",
-    "amount": 150
-   },
-   {
-    "id": "edamame",
-    "amount": 120
-   },
-   {
-    "id": "ryza",
-    "amount": 75
-   },
-   {
-    "id": "sojova-omacka",
-    "amount": 15
-   },
-   {
-    "id": "cesnak",
-    "amount": 0.1
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Uvar ryžu, posledných 5 minút k nej pridaj edamame.",
-   "Na oleji opeč cesnak a krevety 4 minúty.",
-   "Pridaj sójovú omáčku a zmiešaj."
-  ]
- },
- {
-  "id": "fazulove-chili",
-  "name": "Fazuľové chilli so šošovicou",
-  "slots": [
-   "obed",
-   "vecera"
-  ],
-  "activeMin": 12,
-  "passiveMin": 20,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "fazula",
-    "amount": 160
-   },
-   {
-    "id": "sosovica",
-    "amount": 60
-   },
-   {
-    "id": "kukurica",
-    "amount": 60
-   },
-   {
-    "id": "passata",
-    "amount": 200
-   },
-   {
-    "id": "ryza",
-    "amount": 45
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "paprika-mleta",
-    "amount": 2
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Na oleji opeč cibuľu s mletou paprikou.",
-   "Pridaj šošovicu, passatu a trochu vody, var 15 minút.",
-   "Pridaj fazuľu a kukuricu, zohrej a podávaj s ryžou."
-  ]
- },
- {
-  "id": "hovadzie-zemiaky-hrasok",
-  "name": "Mleté hovädzie so zemiakmi a hráškom",
-  "slots": [
-   "obed"
-  ],
-  "activeMin": 15,
-  "passiveMin": 20,
-  "keepsDays": 2,
-  "ingredients": [
-   {
-    "id": "hovadzie-mlete",
-    "amount": 150
-   },
-   {
-    "id": "zemiaky",
-    "amount": 300
-   },
-   {
-    "id": "hrasok",
-    "amount": 100
-   },
-   {
-    "id": "cibula",
-    "amount": 0.5
-   },
-   {
-    "id": "paprika-mleta",
-    "amount": 2
-   },
-   {
-    "id": "olej",
-    "amount": 5
-   }
-  ],
-  "steps": [
-   "Zemiaky na kocky uvar v osolenej vode.",
-   "Na oleji opeč cibuľu, mäso a mletú papriku.",
-   "Pridaj hrášok a zemiaky, spolu zohrej."
-  ]
- },
- {
-  "id": "udene-tofu-hummus-chlieb",
-  "name": "Údené tofu s hummusom a chlebom",
-  "slots": [
-   "vecera"
-  ],
-  "activeMin": 5,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "tofu-udene",
-    "amount": 150
-   },
-   {
-    "id": "hummus",
-    "amount": 60
-   },
-   {
-    "id": "chlieb",
-    "amount": 80
-   },
-   {
-    "id": "uhorka",
-    "amount": 0.25
-   }
-  ],
-  "steps": [
-   "Na chlieb natri hummus.",
-   "Pridaj plátky tofu a uhorku."
-  ]
+  "source": {
+   "kind": "zadanie"
+  }
  },
  {
   "id": "tortilly-sardinky-cottage",
@@ -1166,145 +1529,719 @@
   "steps": [
    "Tortilly natri cottage.",
    "Pridaj scedené sardinky, šalát a citrón, zviň."
-  ]
+  ],
+  "source": {
+   "kind": "zadanie"
+  }
  },
  {
-  "id": "tuniakova-natierka",
-  "name": "Tuniaková nátierka s chlebom",
-  "slots": [
-   "vecera"
-  ],
-  "activeMin": 8,
-  "passiveMin": 0,
-  "keepsDays": 2,
-  "ingredients": [
-   {
-    "id": "tuniak",
-    "amount": 112
-   },
-   {
-    "id": "cottage",
-    "amount": 100
-   },
-   {
-    "id": "chlieb",
-    "amount": 80
-   },
-   {
-    "id": "cibula",
-    "amount": 0.25
-   },
-   {
-    "id": "uhorka",
-    "amount": 0.25
-   }
-  ],
-  "steps": [
-   "Tuniaka sceď a zmiešaj s cottage a nadrobno nakrájanou cibuľou.",
-   "Osoľ, okoreň a natri na chlieb.",
-   "Podávaj s uhorkou."
-  ]
- },
- {
-  "id": "omeleta-hrasok-cottage",
-  "name": "Omeleta s hráškom a cottage",
-  "slots": [
-   "vecera"
-  ],
-  "activeMin": 12,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "vajcia",
-    "amount": 3
-   },
-   {
-    "id": "hrasok",
-    "amount": 80
-   },
-   {
-    "id": "cottage",
-    "amount": 120
-   },
-   {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Hrášok na oleji 3 minúty zohrej.",
-   "Zalej rozšľahanými vajcami, osoľ a nechaj stuhnúť.",
-   "Podávaj s cottage."
-  ]
- },
- {
-  "id": "cicerovy-salat-feta",
-  "name": "Cícerový šalát s fetou a vajcom",
+  "id": "quesadilla-tuniak",
+  "name": "Tuniaková quesadilla",
   "slots": [
    "obed",
    "vecera"
   ],
-  "activeMin": 12,
+  "activeMin": 10,
   "passiveMin": 0,
   "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tortilla",
+    "amount": 1.5
+   },
+   {
+    "id": "tuniak",
+    "amount": 85
+   },
+   {
+    "id": "krem-syr",
+    "amount": 60
+   },
+   {
+    "id": "spenat",
+    "amount": 30
+   },
+   {
+    "id": "mozzarella",
+    "amount": 60
+   },
+   {
+    "id": "salsa",
+    "amount": 8
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "salat",
+    "amount": 60
+   }
+  ],
+  "steps": [
+   "Špenát rozmraz a vyžmýkaj. Zmiešaj ho so scedeným tuniakom, krémovým syrom, salsou a cesnakom.",
+   "Natri na polovicu tortilly, pridaj mozzarellu a prelož.",
+   "Opeč nasucho z oboch strán a podávaj so šalátom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Tuniaková quesadilla",
+   "author": "Šárka Chynová",
+   "url": "https://vilgain.sk/tuniakova-quesadilla",
+   "kcal": 500,
+   "proteinG": 26,
+   "portions": 1.5,
+   "changes": "Jeden a pol porcie zo zdroja. Mrazený špenát, salsa namiesto chilli omáčky, navyše šalát."
+  }
+ },
+ {
+  "id": "sosovicove-cestoviny-ricotta",
+  "name": "Šošovicové cestoviny s paradajkami a ricottou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cestoviny-sosovicove",
+    "amount": 85
+   },
+   {
+    "id": "passata",
+    "amount": 135
+   },
+   {
+    "id": "olej",
+    "amount": 3
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "ricotta",
+    "amount": 35
+   },
+   {
+    "id": "parmezan",
+    "amount": 13
+   },
+   {
+    "id": "salat",
+    "amount": 20
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny podľa obalu.",
+   "Na oleji krátko opeč cesnak, prilej passatu, osoľ, okoreň a var 5 minút.",
+   "Vmiešaj cestoviny, ricottu a nakrájaný šalát, posyp parmezánom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Šošovicové cestoviny s paradajkami a ricottou",
+   "author": "Aneta Pohořelická",
+   "url": "https://vilgain.sk/sosovicove-cestoviny-s-paradajkami-a-ricottou",
+   "kcal": 443,
+   "proteinG": 30,
+   "portions": 1,
+   "changes": "Passata namiesto paradajok z konzervy, rímsky šalát namiesto rukoly, bez byliniek a citrónovej kôry."
+  }
+ },
+ {
+  "id": "tofu-mozzarella-ryza",
+  "name": "Tofu s mozzarellou, paprikou a ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 20,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "tofu",
+    "amount": 100
+   },
+   {
+    "id": "olej",
+    "amount": 7
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "paprika",
+    "amount": 0.75
+   },
+   {
+    "id": "mozzarella",
+    "amount": 60
+   },
+   {
+    "id": "ryza",
+    "amount": 40
+   },
+   {
+    "id": "brokolica",
+    "amount": 50
+   },
+   {
+    "id": "kukurica",
+    "amount": 70
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Ryžu daj variť v dvojnásobku vody, uvar brokolicu. Tofu prekroj, potri polovicou oleja, soľou a mletou paprikou.",
+   "Na zvyšku oleja opeč papriku s cesnakom do mäkka, pridaj mozzarellu a nechaj roztopiť.",
+   "Tofu opeč z oboch strán a podávaj s ryžou, zeleninou, kukuricou a omáčkou. Zvyšok do hodiny schlaď."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Grilované tofu s ryžou",
+   "author": "Romana Henželova",
+   "url": "https://vilgain.sk/grilovane-tofu-s-ryzou",
+   "kcal": 527,
+   "proteinG": 32,
+   "portions": 1,
+   "changes": "Dlhozrnná ryža namiesto basmati, repkový olej, bez chilli a petržlenu."
+  }
+ },
+ {
+  "id": "cicerove-kari-tofu",
+  "name": "Cícerové kari s tofu a ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 25,
+  "keepsDays": 2,
   "ingredients": [
    {
     "id": "cicer",
     "amount": 120
    },
    {
-    "id": "feta",
-    "amount": 80
-   },
-   {
-    "id": "vajcia",
-    "amount": 2
-   },
-   {
-    "id": "uhorka",
-    "amount": 0.5
+    "id": "tofu",
+    "amount": 100
    },
    {
     "id": "paradajky",
     "amount": 125
    },
    {
-    "id": "olej",
-    "amount": 10
-   }
-  ],
-  "steps": [
-   "Uvar vajcia natvrdo.",
-   "Nakrájaj zeleninu a zmiešaj so scedeným cícerom a olejom.",
-   "Pridaj fetu a vajcia."
-  ]
- },
- {
-  "id": "polievka-cervena-sosovica",
-  "name": "Polievka z červenej šošovice s chlebom",
-  "slots": [
-   "vecera"
-  ],
-  "activeMin": 10,
-  "passiveMin": 20,
-  "keepsDays": 3,
-  "ingredients": [
-   {
-    "id": "sosovica",
-    "amount": 90
-   },
-   {
-    "id": "mrkva",
-    "amount": 80
+    "id": "ryza",
+    "amount": 40
    },
    {
     "id": "cibula",
     "amount": 0.5
    },
    {
-    "id": "chlieb",
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "kari",
+    "amount": 3
+   },
+   {
+    "id": "olej",
+    "amount": 4
+   }
+  ],
+  "steps": [
+   "Ryžu daj variť v dvojnásobku vody. Cibuľu, cesnak a kari krátko opeč na oleji.",
+   "Pridaj rozpolené paradajky, tofu na kocky, scedený cícer a 100 ml vody na osobu.",
+   "Var 15 minút, osoľ a podávaj s ryžou. Zvyšok do hodiny schlaď a daj do chladničky."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Cícerové karí s tofu a ryžou",
+   "author": "Kristína Močková",
+   "url": "https://vilgain.sk/paradajkovo-cicerove-kari-s-tofu-a-ryzou",
+   "kcal": 454,
+   "proteinG": 22,
+   "portions": 1,
+   "changes": "Voda a soľ namiesto bujónu, dlhozrnná ryža, bez zázvoru, kurkumy a koriandra."
+  }
+ },
+ {
+  "id": "sosovicove-kari",
+  "name": "Krémové kari z červenej šošovice s ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 25,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "sosovica",
+    "amount": 75
+   },
+   {
+    "id": "olej",
+    "amount": 9
+   },
+   {
+    "id": "cibula",
+    "amount": 0.15
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "kari",
+    "amount": 2
+   },
+   {
+    "id": "kokosove-mlieko",
+    "amount": 50
+   },
+   {
+    "id": "passata",
+    "amount": 130
+   },
+   {
+    "id": "ryza",
+    "amount": 75
+   }
+  ],
+  "steps": [
+   "Ryžu daj variť v dvojnásobku vody. Cibuľu, cesnak a kari krátko opeč na oleji.",
+   "Pridaj prepláchnutú šošovicu, passatu a 150 ml vody na osobu, osoľ a var 20 minút domäkka.",
+   "Vmiešaj kokosové mlieko a podávaj s ryžou. Zvyšok do hodiny schlaď a daj do chladničky."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Krémové kari z červenej šošovice",
+   "author": "Romana Henželova",
+   "url": "https://vilgain.sk/kremove-kari-z-cervenej-sosovice",
+   "kcal": 495,
+   "proteinG": 19,
+   "portions": 1.5,
+   "changes": "Jeden a pol porcie zo zdroja. Voda a soľ namiesto vývaru, dlhozrnná ryža, bez kurkumy."
+  }
+ },
+ {
+  "id": "cicerove-placky-tvaroh",
+  "name": "Cícerové placky s tvarohovým dipom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "cicer",
+    "amount": 150
+   },
+   {
+    "id": "parmezan",
+    "amount": 15
+   },
+   {
+    "id": "vlocky",
+    "amount": 10
+   },
+   {
+    "id": "vajcia",
+    "amount": 1.0
+   },
+   {
+    "id": "tvaroh",
+    "amount": 100
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.15
+   },
+   {
+    "id": "olej",
+    "amount": 6
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
+   }
+  ],
+  "steps": [
+   "Tvaroh zmiešaj s polovicou cesnaku, lyžičkou oleja a soľou.",
+   "Cícer prepláchni a rozmixuj s vajcom, vločkami, parmezánom, zvyškom cesnaku a soľou.",
+   "Zo zmesi tvaruj malé placky, opeč ich na oleji z oboch strán a podávaj s dipom a uhorkou."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Cícerové placky s tvarohovým dipom",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-cicerove-placky-s-tvarohovym-dipom/",
+   "kcal": 479,
+   "proteinG": 37,
+   "portions": 1,
+   "changes": "Vločky namiesto špaldovej múky, polotučný tvaroh, bez rasce a petržlenu, navyše uhorka."
+  }
+ },
+ {
+  "id": "tortilly-tofu",
+  "name": "Tortilly s tofu a zeleninou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tortilla",
+    "amount": 2.0
+   },
+   {
+    "id": "tofu",
+    "amount": 160
+   },
+   {
+    "id": "cibula",
+    "amount": 0.25
+   },
+   {
+    "id": "salat",
     "amount": 60
+   },
+   {
+    "id": "mrkva",
+    "amount": 40
+   },
+   {
+    "id": "olej",
+    "amount": 4
+   },
+   {
+    "id": "horcica",
+    "amount": 10
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Tofu osuš, nakrájaj na pásiky, osoľ, posyp mletou paprikou a opeč na oleji dozlatista.",
+   "Šalát, mrkvu a cibuľu nakrájaj na tenké pásiky.",
+   "Tortilly zohrej, potri horčicou, naplň a zviň."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Tortilla wrap s tofu a medovo-horčicovou omáčkou",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-tortilla-wrap-s-tofu-a-medovo-horcicovou-omackou/",
+   "kcal": 313,
+   "proteinG": 14.5,
+   "portions": 2,
+   "changes": "Dve porcie zo zdroja. Horčica namiesto hotovej medovo-horčicovej omáčky, pšeničné tortilly, bez sezamu."
+  }
+ },
+ {
+  "id": "cestoviny-cicer-parmezan",
+  "name": "Cestoviny s cícerom a parmezánom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cestoviny",
+    "amount": 80
+   },
+   {
+    "id": "cicer",
+    "amount": 75
+   },
+   {
+    "id": "parmezan",
+    "amount": 15
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.15
+   },
+   {
+    "id": "spenat",
+    "amount": 40
+   },
+   {
+    "id": "olej",
+    "amount": 8
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Uvar cestoviny a odlož si trochu vody z varenia.",
+   "Na oleji opeč cesnak, pridaj scedený cícer a mletú papriku a restuj 10 minút.",
+   "Pridaj špenát, parmezán, vodu z cestovín a cestoviny, dochuť citrónom a soľou."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Cestoviny s cícerom a parmezánom",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-cestoviny-s-cicerom-a-parmezanom/",
+   "kcal": 503,
+   "proteinG": 22,
+   "portions": 1,
+   "changes": "Celozrnné cestoviny, mrazený špenát namiesto čerstvého."
+  }
+ },
+ {
+  "id": "spagety-udene-tofu",
+  "name": "Cestoviny s údeným tofu a paradajkovou omáčkou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "cestoviny",
+    "amount": 85
+   },
+   {
+    "id": "passata",
+    "amount": 235
+   },
+   {
+    "id": "tofu-udene",
+    "amount": 60
+   },
+   {
+    "id": "mrkva",
+    "amount": 35
+   },
+   {
+    "id": "cibula",
+    "amount": 0.35
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.15
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Daj variť cestoviny. Mrkvu, cibuľu a tofu nakrájaj nadrobno a 5 minút restuj na oleji.",
+   "Pridaj cesnak a passatu, osoľ, okoreň a var 5 minút.",
+   "Zmiešaj s cestovinami."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Špagety s tempehom a paradajkovou omáčkou",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-spagety-s-tempehom-a-paradajkovou-omackou/",
+   "kcal": 532,
+   "proteinG": 27,
+   "portions": 1,
+   "changes": "Údené tofu namiesto tempehu, celozrnné cestoviny, passata namiesto krájaných paradajok, bez cukru, octu a droždia."
+  }
+ },
+ {
+  "id": "leco-vajcia",
+  "name": "Lečo s vajcom a chlebom",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "paradajky",
+    "amount": 225
+   },
+   {
+    "id": "paprika",
+    "amount": 1.5
+   },
+   {
+    "id": "vajcia",
+    "amount": 2.25
+   },
+   {
+    "id": "cibula",
+    "amount": 0.9
+   },
+   {
+    "id": "olej",
+    "amount": 11
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "chlieb",
+    "amount": 70
+   }
+  ],
+  "steps": [
+   "Cibuľu opeč na oleji, pridaj mletú papriku a nakrájanú papriku a restuj 5 minút.",
+   "Pridaj paradajky a dus domäkka.",
+   "Vmiešaj vajcia, osoľ, nechaj stuhnúť a podávaj s chlebom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Zeleninové lečo s vajcom",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-zeleninove-leco-s-vajcom/",
+   "kcal": 272,
+   "proteinG": 14,
+   "portions": 1.5,
+   "changes": "Jeden a pol porcie zo zdroja. Chlieb zdroj odporúča bez množstva, 70 g je náš odhad."
+  }
+ },
+ {
+  "id": "polievka-cervena-sosovica",
+  "name": "Polievka z červenej šošovice s cícerom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 30,
+  "keepsDays": 3,
+  "ingredients": [
+   {
+    "id": "sosovica",
+    "amount": 50
+   },
+   {
+    "id": "passata",
+    "amount": 100
+   },
+   {
+    "id": "kokosove-mlieko",
+    "amount": 100
+   },
+   {
+    "id": "cicer",
+    "amount": 60
+   },
+   {
+    "id": "mrkva",
+    "amount": 40
+   },
+   {
+    "id": "cibula",
+    "amount": 0.25
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "kari",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 2
+   },
+   {
+    "id": "sojova-omacka",
+    "amount": 4
+   }
+  ],
+  "steps": [
+   "Cibuľu, cesnak a nastrúhanú mrkvu opeč na oleji, pridaj kari.",
+   "Pridaj prepláchnutú šošovicu, passatu a 200 ml vody na osobu a var 20 minút domäkka.",
+   "Vmiešaj kokosové mlieko a sójovú omáčku, nechaj prevrieť a navrch daj cícer."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Výživná polievka z červenej šošovice, ktorá zahreje",
+   "author": "Michaela Dobiášová",
+   "url": "https://vilgain.sk/vyzivna-polievka-z-cervenej-sosovice-ktora-zahreje",
+   "kcal": 328,
+   "proteinG": 17,
+   "portions": 1,
+   "changes": "Passata namiesto paradajok z konzervy, kari namiesto kurkumy, škorice a zázvoru. Množstvo cíceru zdroj neuvádza."
+  }
+ },
+ {
+  "id": "chili-hovadzie",
+  "name": "Hovädzie chilli s ryžou",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 10,
+  "passiveMin": 30,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "hovadzie-mlete",
+    "amount": 125
+   },
+   {
+    "id": "passata",
+    "amount": 100
+   },
+   {
+    "id": "fazula",
+    "amount": 100
+   },
+   {
+    "id": "kukurica",
+    "amount": 70
+   },
+   {
+    "id": "cibula",
+    "amount": 0.25
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   },
+   {
+    "id": "paprika",
+    "amount": 0.25
    },
    {
     "id": "paprika-mleta",
@@ -1312,32 +2249,242 @@
    },
    {
     "id": "olej",
-    "amount": 10
+    "amount": 1
+   },
+   {
+    "id": "ryza",
+    "amount": 50
    }
   ],
   "steps": [
-   "Na oleji opeč cibuľu, mrkvu a mletú papriku.",
-   "Pridaj šošovicu a vodu, var 20 minút.",
-   "Osoľ, rozmixuj a podávaj s chlebom."
-  ]
+   "Ryžu daj variť v dvojnásobku vody. Cibuľu a cesnak opeč na oleji, pridaj mäso a mletú papriku a opeč.",
+   "Pridaj passatu, scedenú fazuľu, papriku, kukuricu a trochu vody, osoľ a var 20 minút.",
+   "Podávaj s ryžou. Zvyšok do hodiny schlaď a daj do chladničky."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Hovädzie chilli con carne s ryžou",
+   "author": null,
+   "url": "https://vilgain.sk/hovaedzie-chilli-con-carne-s-ryzou",
+   "kcal": 433,
+   "proteinG": 40,
+   "portions": 1,
+   "changes": "50 g suchej ryže na osobu (zdroj uvádza dva hrnčeky na štyri porcie), bez chilli, oregana a koriandra."
+  }
  },
  {
-  "id": "makrela-skyr-chlieb",
-  "name": "Údená makrela so skyrovým dipom",
+  "id": "kura-fajitas-ryza",
+  "name": "Kuracie fajitas s ryžou",
   "slots": [
+   "obed",
    "vecera"
   ],
-  "activeMin": 7,
+  "activeMin": 15,
+  "passiveMin": 10,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "ryza",
+    "amount": 50
+   },
+   {
+    "id": "kuracie-prsia",
+    "amount": 100
+   },
+   {
+    "id": "cibula",
+    "amount": 0.35
+   },
+   {
+    "id": "paprika",
+    "amount": 0.65
+   },
+   {
+    "id": "olej",
+    "amount": 5
+   },
+   {
+    "id": "citron",
+    "amount": 0.1
+   },
+   {
+    "id": "mozzarella",
+    "amount": 35
+   },
+   {
+    "id": "grecky-jogurt",
+    "amount": 45
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   }
+  ],
+  "steps": [
+   "Ryžu daj variť v dvojnásobku vody. Kura, papriku a cibuľu nakrájaj na pásiky, pridaj korenie, cesnak, olej a citrón.",
+   "Restuj na horúcej panvici asi 10 minút, kým nie je kura prepečené.",
+   "Vmiešaj ryžu, jogurt a mozzarellu. Zvyšok do hodiny schlaď a daj do chladničky."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Kuracie fajitas s ryžou",
+   "author": "Šárka Chynová",
+   "url": "https://vilgain.sk/kuracie-fajitas-s-ryzou",
+   "kcal": 407,
+   "proteinG": 37.6,
+   "portions": 1,
+   "changes": "Dlhozrnná ryža namiesto jazmínovej, citrón namiesto limetky, červená paprika, bez chilli."
+  }
+ },
+ {
+  "id": "kura-zemiaky",
+  "name": "Zapečené kuracie prsia so zemiakmi",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 40,
+  "keepsDays": 2,
+  "ingredients": [
+   {
+    "id": "zemiaky",
+    "amount": 300
+   },
+   {
+    "id": "kuracie-prsia",
+    "amount": 150
+   },
+   {
+    "id": "grecky-jogurt",
+    "amount": 25
+   },
+   {
+    "id": "parmezan",
+    "amount": 5
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.1
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 2
+   },
+   {
+    "id": "olej",
+    "amount": 2
+   }
+  ],
+  "steps": [
+   "Rúru zohrej na 190 °C. Kura nakrájaj, osoľ, posyp mletou paprikou a opeč na oleji.",
+   "V pekáči zmiešaj zemiaky na hranolky, cibuľu, cesnak, kura a jogurt.",
+   "Peč 40 minút dozlatista a posyp parmezánom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Zapečené kuracie prsia so zemiakmi a light majonézou",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-zapecene-kuracie-prsia-so-zemiakmi-a-light-majonezou/",
+   "kcal": 571,
+   "proteinG": 43,
+   "portions": 1,
+   "changes": "Grécky jogurt namiesto light majonézy."
+  }
+ },
+ {
+  "id": "tortilly-kura",
+  "name": "Kuracie fajitas v tortille",
+  "slots": [
+   "obed",
+   "vecera"
+  ],
+  "activeMin": 15,
   "passiveMin": 0,
   "keepsDays": 1,
   "ingredients": [
    {
-    "id": "makrela-udena",
+    "id": "kuracie-prsia",
     "amount": 100
    },
    {
-    "id": "skyr",
-    "amount": 100
+    "id": "olej",
+    "amount": 7
+   },
+   {
+    "id": "paprika",
+    "amount": 0.5
+   },
+   {
+    "id": "cibula",
+    "amount": 0.5
+   },
+   {
+    "id": "citron",
+    "amount": 0.1
+   },
+   {
+    "id": "tortilla",
+    "amount": 1.0
+   },
+   {
+    "id": "avokado",
+    "amount": 0.1
+   },
+   {
+    "id": "paprika-mleta",
+    "amount": 1
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
+   }
+  ],
+  "steps": [
+   "Kura nakrájaj na prúžky a premiešaj s olejom, citrónom, cesnakom, mletou paprikou a soľou.",
+   "Opeč ho dozlatista a vyber. Na tej istej panvici opeč papriku a cibuľu domäkka.",
+   "Vráť kura, premiešaj a podávaj v teplých tortillách s avokádom."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Kuracie fajitas",
+   "author": "Simona Malková",
+   "url": "https://gymbeam.sk/blog/fitness-recept-kuracie-fajitas/",
+   "kcal": 548,
+   "proteinG": 34,
+   "portions": 1,
+   "changes": "Bez hodinovej marinády, citrón namiesto limetky, bez rasce, chilli a koriandra."
+  }
+ },
+ {
+  "id": "udene-tofu-hummus-chlieb",
+  "name": "Údené tofu s hummusom a chlebom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 5,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "tofu-udene",
+    "amount": 150
+   },
+   {
+    "id": "hummus",
+    "amount": 60
    },
    {
     "id": "chlieb",
@@ -1346,83 +2493,123 @@
    {
     "id": "uhorka",
     "amount": 0.25
-   },
-   {
-    "id": "citron",
-    "amount": 0.25
    }
   ],
   "steps": [
-   "Skyr zmiešaj s citrónovou šťavou, osoľ.",
-   "Makrelu zbav kostí.",
-   "Podávaj s chlebom, dipom a uhorkou."
-  ]
+   "Na chlieb natri hummus.",
+   "Pridaj plátky tofu a uhorku."
+  ],
+  "source": {
+   "kind": "zadanie"
+  }
  },
  {
-  "id": "toasty-sunka-eidam",
-  "name": "Toasty so šunkou a eidamom",
+  "id": "tuniakova-natierka",
+  "name": "Tuniaková nátierka s vajcom a chlebom",
   "slots": [
    "vecera"
   ],
   "activeMin": 10,
   "passiveMin": 0,
-  "keepsDays": 1,
+  "keepsDays": 2,
   "ingredients": [
    {
-    "id": "chlieb",
-    "amount": 100
-   },
-   {
-    "id": "sunka",
-    "amount": 70
-   },
-   {
-    "id": "eidam",
-    "amount": 50
-   },
-   {
-    "id": "paradajky",
+    "id": "tuniak",
     "amount": 80
-   }
-  ],
-  "steps": [
-   "Chlieb oblož šunkou a syrom.",
-   "Zapeč v toastovači alebo 8 minút v rúre.",
-   "Podávaj s paradajkami."
-  ]
- },
- {
-  "id": "zemiaky-tvaroh",
-  "name": "Zemiaky s tvarohom",
-  "slots": [
-   "vecera"
-  ],
-  "activeMin": 7,
-  "passiveMin": 25,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "zemiaky",
-    "amount": 350
    },
    {
-    "id": "tvaroh",
-    "amount": 200
+    "id": "grecky-jogurt",
+    "amount": 35
    },
    {
-    "id": "mlieko",
-    "amount": 30
+    "id": "vajcia",
+    "amount": 1.0
    },
    {
     "id": "cibula",
     "amount": 0.25
+   },
+   {
+    "id": "horcica",
+    "amount": 3
+   },
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "uhorka",
+    "amount": 0.25
    }
   ],
   "steps": [
-   "Zemiaky uvar v šupke (25 minút).",
-   "Tvaroh zmiešaj s mliekom a cibuľou, osoľ.",
-   "Podávaj spolu."
-  ]
+   "Vajcia uvar natvrdo, asi 10 minút, schlaď a olúp.",
+   "Roztlač ich vidličkou a zmiešaj so scedeným tuniakom, jogurtom, nakrájanou cibuľou a horčicou.",
+   "Osoľ, okoreň, natri na chlieb a podávaj s uhorkou."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "GymBeam",
+   "title": "Tuniaková nátierka s vajíčkami",
+   "author": "Tatiana Gernátová",
+   "url": "https://gymbeam.sk/blog/fitness-recept-tuniakova-natierka-s-vajickami/",
+   "kcal": 204,
+   "proteinG": 29,
+   "portions": 1,
+   "changes": "Chlieb zdroj odporúča bez množstva, 80 g je náš odhad, navyše uhorka."
+  }
+ },
+ {
+  "id": "makrela-skyr-chlieb",
+  "name": "Chlieb s makrelou a skyrom",
+  "slots": [
+   "vecera"
+  ],
+  "activeMin": 15,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "chlieb",
+    "amount": 80
+   },
+   {
+    "id": "makrela-udena",
+    "amount": 60
+   },
+   {
+    "id": "cibula",
+    "amount": 0.3
+   },
+   {
+    "id": "citron",
+    "amount": 0.25
+   },
+   {
+    "id": "skyr",
+    "amount": 70
+   },
+   {
+    "id": "salat",
+    "amount": 30
+   }
+  ],
+  "steps": [
+   "Cibuľu nakrájaj na tenké kolieska, osoľ, pokvapkaj polovicou citróna a nechaj chvíľu stáť.",
+   "Skyr zmiešaj so zvyškom citróna, soľou a korením.",
+   "Chlieb natri skyrom, pridaj šalát, kúsky makrely a cibuľu."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Istanbulský sendvič s makrelou",
+   "author": "Šárka Chynová",
+   "url": "https://vilgain.sk/istanbulsky-sendvic-s-makrelou",
+   "kcal": 308,
+   "proteinG": 25,
+   "portions": 1,
+   "changes": "Celozrnný chlieb namiesto ciabatty, údená makrela namiesto konzervy (váhy zdroj neuvádza), citrón namiesto octu a cukru, bez kôpru."
+  }
  },
  {
   "id": "proteinovy-puding",
@@ -1441,34 +2628,14 @@
   ],
   "steps": [
    "Otvor a zjedz."
-  ]
+  ],
+  "source": {
+   "kind": "zadanie"
+  }
  },
  {
-  "id": "skyr-ovocie",
-  "name": "Skyr s čučoriedkami",
-  "slots": [
-   "snack"
-  ],
-  "activeMin": 3,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "skyr",
-    "amount": 200
-   },
-   {
-    "id": "cucoriedky",
-    "amount": 70
-   }
-  ],
-  "steps": [
-   "Zmiešaj skyr s čučoriedkami."
-  ]
- },
- {
-  "id": "edamame-citron",
-  "name": "Edamame s citrónom a soľou",
+  "id": "cottage-paradajky",
+  "name": "Cottage s paradajkami",
   "slots": [
    "snack"
   ],
@@ -1477,96 +2644,33 @@
   "keepsDays": 1,
   "ingredients": [
    {
-    "id": "edamame",
-    "amount": 150
-   },
-   {
-    "id": "citron",
-    "amount": 0.25
-   }
-  ],
-  "steps": [
-   "Edamame var 5 minút.",
-   "Pokvapkaj citrónom a osoľ."
-  ]
- },
- {
-  "id": "cottage-paradajky",
-  "name": "Cottage s paradajkami",
-  "slots": [
-   "snack"
-  ],
-  "activeMin": 3,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
     "id": "cottage",
-    "amount": 180
+    "amount": 200
    },
    {
     "id": "paradajky",
-    "amount": 80
+    "amount": 120
    }
   ],
   "steps": [
-   "Cottage osoľ, okoreň a pridaj rozkrojené paradajky."
-  ]
+   "Paradajky nakrájaj a osoľ.",
+   "Pridaj cottage a okoreň."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Cottage pohár naslano",
+   "author": "Kristína Močková",
+   "url": "https://vilgain.sk/cottage-pohar-naslano",
+   "kcal": 226,
+   "proteinG": 23,
+   "portions": 1,
+   "changes": "Bez semienok a byliniek."
+  }
  },
  {
-  "id": "jablko-arasidove-maslo",
-  "name": "Jablko s arašidovým maslom",
-  "slots": [
-   "snack"
-  ],
-  "activeMin": 3,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "jablko",
-    "amount": 1
-   },
-   {
-    "id": "arasidove-maslo",
-    "amount": 40
-   }
-  ],
-  "steps": [
-   "Jablko nakrájaj a namáčaj do masla."
-  ]
- },
- {
-  "id": "vajcia-hummus-mrkva",
-  "name": "Vajcia s hummusom a mrkvou",
-  "slots": [
-   "snack"
-  ],
-  "activeMin": 10,
-  "passiveMin": 0,
-  "keepsDays": 1,
-  "ingredients": [
-   {
-    "id": "vajcia",
-    "amount": 2
-   },
-   {
-    "id": "hummus",
-    "amount": 50
-   },
-   {
-    "id": "mrkva",
-    "amount": 80
-   }
-  ],
-  "steps": [
-   "Uvar vajcia natvrdo (9 minút).",
-   "Podávaj s hummusom a mrkvou."
-  ]
- },
- {
-  "id": "peceny-cicer",
-  "name": "Chrumkavý pečený cícer",
+  "id": "pecena-fazula",
+  "name": "Chrumkavá pečená fazuľa",
   "slots": [
    "snack"
   ],
@@ -1575,21 +2679,80 @@
   "keepsDays": 2,
   "ingredients": [
    {
-    "id": "cicer",
-    "amount": 120
+    "id": "fazula",
+    "amount": 200
    },
    {
     "id": "olej",
-    "amount": 10
+    "amount": 2
+   },
+   {
+    "id": "cesnak",
+    "amount": 0.05
    },
    {
     "id": "paprika-mleta",
-    "amount": 1
+    "amount": 2
    }
   ],
   "steps": [
-   "Cícer sceď a dobre osuš.",
-   "Premiešaj s olejom, soľou a paprikou, peč 30 minút na 200 °C."
-  ]
+   "Rúru zohrej na 200 °C. Fazuľu sceď a dobre osuš.",
+   "Premiešaj ju s olejom, prelisovaným cesnakom, mletou paprikou a soľou.",
+   "Rozlož na plech a peč 25 až 30 minút."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Chrumkavé pečené fazuľe",
+   "author": "Nikoleta Kohútová",
+   "url": "https://vilgain.sk/chrumkave-pecene-fazule",
+   "kcal": 111,
+   "proteinG": 7.4,
+   "portions": 2,
+   "changes": "Dve porcie zo zdroja. Červená fazuľa namiesto bielej, bez lahôdkového droždia."
+  }
+ },
+ {
+  "id": "avokado-tvaroh",
+  "name": "Avokádový tvaroh s paradajkami",
+  "slots": [
+   "snack"
+  ],
+  "activeMin": 10,
+  "passiveMin": 0,
+  "keepsDays": 1,
+  "ingredients": [
+   {
+    "id": "avokado",
+    "amount": 0.7
+   },
+   {
+    "id": "tvaroh",
+    "amount": 100
+   },
+   {
+    "id": "paradajky",
+    "amount": 120
+   },
+   {
+    "id": "citron",
+    "amount": 0.2
+   }
+  ],
+  "steps": [
+   "Avokádo roztlač vidličkou.",
+   "Vmiešaj tvaroh, nakrájané paradajky, citrónovú šťavu a soľ."
+  ],
+  "source": {
+   "kind": "recept",
+   "site": "Vilgain",
+   "title": "Avokádová nátierka s tvarohom",
+   "author": "Kristína Močková",
+   "url": "https://vilgain.sk/avokadova-natierka-s-tvarohom",
+   "kcal": 136,
+   "proteinG": 10,
+   "portions": 2,
+   "changes": "Dve porcie zo zdroja. Citrón namiesto limetky, bez koriandra."
+  }
  }
 ]

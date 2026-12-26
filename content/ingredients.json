@@ -10,6 +10,7 @@
   },
   "gramsPerUnit": 115,
   "protein100g": 1.09,
+  "kcal100g": 89,
   "allergens": [],
   "diet": "vegan",
   "perishable": true,
@@ -23,29 +24,6 @@
   }
  },
  {
-  "id": "jablko",
-  "name": "Jablká",
-  "department": "zelenina",
-  "unit": "ks",
-  "pack": {
-   "size": 1,
-   "label": "ks"
-  },
-  "gramsPerUnit": 170,
-  "protein100g": 0.26,
-  "allergens": [],
-  "diet": "vegan",
-  "perishable": true,
-  "pantry": false,
-  "verified": true,
-  "source": {
-   "db": "USDA FoodData Central",
-   "ref": "171688",
-   "name": "Apples, raw, with skin",
-   "url": "https://fdc.nal.usda.gov/food-details/171688/nutrients"
-  }
- },
- {
   "id": "citron",
   "name": "Citróny",
   "department": "zelenina",
@@ -56,6 +34,7 @@
   },
   "gramsPerUnit": 80,
   "protein100g": 1.1,
+  "kcal100g": 29,
   "allergens": [],
   "diet": "vegan",
   "perishable": true,
@@ -69,6 +48,30 @@
   }
  },
  {
+  "id": "avokado",
+  "name": "Avokádo",
+  "department": "zelenina",
+  "unit": "ks",
+  "pack": {
+   "size": 1,
+   "label": "ks"
+  },
+  "gramsPerUnit": 140,
+  "protein100g": 2,
+  "kcal100g": 160,
+  "allergens": [],
+  "diet": "vegan",
+  "perishable": true,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "171705",
+   "name": "Avocados, raw, all commercial varieties",
+   "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients"
+  }
+ },
+ {
   "id": "paradajky",
   "name": "Cherry paradajky",
   "department": "zelenina",
@@ -79,6 +82,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 0.83,
+  "kcal100g": 27,
   "allergens": [],
   "diet": "vegan",
   "perishable": true,
@@ -102,6 +106,7 @@
   },
   "gramsPerUnit": 150,
   "protein100g": 0.99,
+  "kcal100g": 26,
   "allergens": [],
   "diet": "vegan",
   "perishable": true,
@@ -125,6 +130,7 @@
   },
   "gramsPerUnit": 100,
   "protein100g": 1.1,
+  "kcal100g": 40,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -148,6 +154,7 @@
   },
   "gramsPerUnit": 40,
   "protein100g": 6.36,
+  "kcal100g": 149,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -171,6 +178,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 0.93,
+  "kcal100g": 41,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -194,6 +202,7 @@
   },
   "gramsPerUnit": 350,
   "protein100g": 0.65,
+  "kcal100g": 15,
   "allergens": [],
   "diet": "vegan",
   "perishable": true,
@@ -217,6 +226,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 2.05,
+  "kcal100g": 77,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -230,6 +240,30 @@
   }
  },
  {
+  "id": "bataty",
+  "name": "Bataty",
+  "department": "zelenina",
+  "unit": "g",
+  "pack": {
+   "size": 1000,
+   "label": "kg"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 1.57,
+  "kcal100g": 86,
+  "allergens": [],
+  "diet": "vegan",
+  "perishable": false,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "168482",
+   "name": "Sweet potato, raw, unprepared",
+   "url": "https://fdc.nal.usda.gov/food-details/168482/nutrients"
+  }
+ },
+ {
   "id": "salat",
   "name": "Rímsky šalát",
   "department": "zelenina",
@@ -240,6 +274,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 1.23,
+  "kcal100g": 17,
   "allergens": [],
   "diet": "vegan",
   "perishable": true,
@@ -263,6 +298,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 12.3,
+  "kcal100g": 254,
   "allergens": [
    "lepok"
   ],
@@ -288,6 +324,7 @@
   },
   "gramsPerUnit": 62,
   "protein100g": 8.01,
+  "kcal100g": 297,
   "allergens": [
    "lepok"
   ],
@@ -313,6 +350,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 11,
+  "kcal100g": 62,
   "allergens": [
    "mlieko"
   ],
@@ -328,6 +366,32 @@
   }
  },
  {
+  "id": "grecky-jogurt",
+  "name": "Grécky jogurt 0 %",
+  "department": "chladene",
+  "unit": "g",
+  "pack": {
+   "size": 400,
+   "label": "kelímok"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 10.3,
+  "kcal100g": 61,
+  "allergens": [
+   "mlieko"
+  ],
+  "diet": "vegetarian",
+  "perishable": true,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "330137",
+   "name": "Yogurt, Greek, plain, nonfat",
+   "url": "https://fdc.nal.usda.gov/food-details/330137/nutrients"
+  }
+ },
+ {
   "id": "cottage",
   "name": "Cottage cheese",
   "department": "chladene",
@@ -338,6 +402,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 11.1,
+  "kcal100g": 98,
   "allergens": [
    "mlieko"
   ],
@@ -363,6 +428,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 13,
+  "kcal100g": 90,
   "allergens": [
    "mlieko"
   ],
@@ -388,6 +454,7 @@
   },
   "gramsPerUnit": 1.03,
   "protein100g": 3.3,
+  "kcal100g": 50,
   "allergens": [
    "mlieko"
   ],
@@ -413,6 +480,7 @@
   },
   "gramsPerUnit": 50,
   "protein100g": 12.6,
+  "kcal100g": 143,
   "allergens": [
    "vajcia"
   ],
@@ -438,6 +506,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 25,
+  "kcal100g": 357,
   "allergens": [
    "mlieko"
   ],
@@ -453,16 +522,69 @@
   }
  },
  {
-  "id": "feta",
-  "name": "Feta",
+  "id": "mozzarella",
+  "name": "Mozzarella",
   "department": "chladene",
   "unit": "g",
   "pack": {
-   "size": 200,
-   "label": "balenie"
+   "size": 125,
+   "label": "guľka"
   },
   "gramsPerUnit": 1,
-  "protein100g": 14.2,
+  "protein100g": 17,
+  "kcal100g": 220,
+  "allergens": [
+   "mlieko"
+  ],
+  "diet": "vegetarian",
+  "perishable": true,
+  "pantry": false,
+  "verified": false,
+  "source": {
+   "db": "etiketa",
+   "ref": "4056489580584",
+   "name": "Mozzarella, etikety 17 až 19 g",
+   "url": "https://world.openfoodfacts.org/product/4056489580584"
+  }
+ },
+ {
+  "id": "parmezan",
+  "name": "Parmezán",
+  "department": "chladene",
+  "unit": "g",
+  "pack": {
+   "size": 100,
+   "label": "kúsok"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 35.8,
+  "kcal100g": 392,
+  "allergens": [
+   "mlieko"
+  ],
+  "diet": "vegetarian",
+  "perishable": false,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "170848",
+   "name": "Cheese, parmesan, hard",
+   "url": "https://fdc.nal.usda.gov/food-details/170848/nutrients"
+  }
+ },
+ {
+  "id": "ricotta",
+  "name": "Ricotta",
+  "department": "chladene",
+  "unit": "g",
+  "pack": {
+   "size": 250,
+   "label": "kelímok"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 7.54,
+  "kcal100g": 150,
   "allergens": [
    "mlieko"
   ],
@@ -472,9 +594,61 @@
   "verified": true,
   "source": {
    "db": "USDA FoodData Central",
-   "ref": "173420",
-   "name": "Cheese, feta",
-   "url": "https://fdc.nal.usda.gov/food-details/173420/nutrients"
+   "ref": "170851",
+   "name": "Cheese, ricotta, whole milk",
+   "url": "https://fdc.nal.usda.gov/food-details/170851/nutrients"
+  }
+ },
+ {
+  "id": "krem-syr",
+  "name": "Krémový nátierkový syr",
+  "department": "chladene",
+  "unit": "g",
+  "pack": {
+   "size": 150,
+   "label": "téglik"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 6.15,
+  "kcal100g": 350,
+  "allergens": [
+   "mlieko"
+  ],
+  "diet": "vegetarian",
+  "perishable": true,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "173418",
+   "name": "Cheese, cream",
+   "url": "https://fdc.nal.usda.gov/food-details/173418/nutrients"
+  }
+ },
+ {
+  "id": "maslo",
+  "name": "Maslo",
+  "department": "chladene",
+  "unit": "g",
+  "pack": {
+   "size": 250,
+   "label": "kocka"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 0.85,
+  "kcal100g": 717,
+  "allergens": [
+   "mlieko"
+  ],
+  "diet": "vegetarian",
+  "perishable": false,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "173430",
+   "name": "Butter, without salt",
+   "url": "https://fdc.nal.usda.gov/food-details/173430/nutrients"
   }
  },
  {
@@ -488,6 +662,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 7.35,
+  "kcal100g": 229,
   "allergens": [
    "sezam"
   ],
@@ -513,6 +688,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 14,
+  "kcal100g": 130,
   "allergens": [
    "sója"
   ],
@@ -538,6 +714,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 15,
+  "kcal100g": 144,
   "allergens": [
    "sója",
    "lepok"
@@ -564,6 +741,7 @@
   },
   "gramsPerUnit": 200,
   "protein100g": 10,
+  "kcal100g": 80.5,
   "allergens": [
    "mlieko"
   ],
@@ -589,6 +767,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 16.7,
+  "kcal100g": 106,
   "allergens": [],
   "diet": "omnivore",
   "perishable": true,
@@ -612,6 +791,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 20.4,
+  "kcal100g": 208,
   "allergens": [
    "ryby"
   ],
@@ -637,6 +817,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 18.3,
+  "kcal100g": 117,
   "allergens": [
    "ryby"
   ],
@@ -662,6 +843,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 20,
+  "kcal100g": 220,
   "allergens": [
    "ryby"
   ],
@@ -687,6 +869,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 22.5,
+  "kcal100g": 120,
   "allergens": [],
   "diet": "omnivore",
   "perishable": true,
@@ -710,6 +893,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 18.6,
+  "kcal100g": 215,
   "allergens": [],
   "diet": "omnivore",
   "perishable": true,
@@ -733,6 +917,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 0.42,
+  "kcal100g": 51,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -756,6 +941,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 3.33,
+  "kcal100g": 72,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -779,6 +965,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 2.81,
+  "kcal100g": 26,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -802,6 +989,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 3.63,
+  "kcal100g": 29,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -815,29 +1003,6 @@
   }
  },
  {
-  "id": "hrasok",
-  "name": "Mrazený hrášok",
-  "department": "mrazene",
-  "unit": "g",
-  "pack": {
-   "size": 450,
-   "label": "vrecko"
-  },
-  "gramsPerUnit": 1,
-  "protein100g": 5.22,
-  "allergens": [],
-  "diet": "vegan",
-  "perishable": false,
-  "pantry": false,
-  "verified": true,
-  "source": {
-   "db": "USDA FoodData Central",
-   "ref": "170016",
-   "name": "Peas, green, frozen, unprepared",
-   "url": "https://fdc.nal.usda.gov/food-details/170016/nutrients"
-  }
- },
- {
   "id": "edamame",
   "name": "Mrazené edamame (lúpané)",
   "department": "mrazene",
@@ -848,6 +1013,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 11.2,
+  "kcal100g": 109,
   "allergens": [
    "sója"
   ],
@@ -873,6 +1039,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 13.6,
+  "kcal100g": 71,
   "allergens": [
    "kôrovce",
    "siričitany"
@@ -899,6 +1066,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 17.8,
+  "kcal100g": 82,
   "allergens": [
    "ryby"
   ],
@@ -924,6 +1092,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 13.2,
+  "kcal100g": 379,
   "allergens": [
    "lepok"
   ],
@@ -939,6 +1108,33 @@
   }
  },
  {
+  "id": "granola",
+  "name": "Granola",
+  "department": "spajza",
+  "unit": "g",
+  "pack": {
+   "size": 400,
+   "label": "vrecko"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 9.9,
+  "kcal100g": 438,
+  "allergens": [
+   "lepok",
+   "orechy"
+  ],
+  "diet": "vegetarian",
+  "perishable": false,
+  "pantry": false,
+  "verified": false,
+  "source": {
+   "db": "etiketa",
+   "ref": "4066447422825",
+   "name": "Chrumkavé müsli, etikety 10 až 18 g; orechy pre istotu",
+   "url": "https://world.openfoodfacts.org/product/4066447422825"
+  }
+ },
+ {
   "id": "ryza",
   "name": "Ryža dlhozrnná",
   "department": "trvanlive",
@@ -949,6 +1145,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 7.13,
+  "kcal100g": 365,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -972,6 +1169,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 13.9,
+  "kcal100g": 352,
   "allergens": [
    "lepok"
   ],
@@ -987,6 +1185,30 @@
   }
  },
  {
+  "id": "ryzove-rezance",
+  "name": "Ryžové rezance",
+  "department": "spajza",
+  "unit": "g",
+  "pack": {
+   "size": 250,
+   "label": "balenie"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 5.95,
+  "kcal100g": 364,
+  "allergens": [],
+  "diet": "vegan",
+  "perishable": false,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "169742",
+   "name": "Rice noodles, dry",
+   "url": "https://fdc.nal.usda.gov/food-details/169742/nutrients"
+  }
+ },
+ {
   "id": "cestoviny-sosovicove",
   "name": "Cestoviny z červenej šošovice",
   "department": "trvanlive",
@@ -997,6 +1219,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 24,
+  "kcal100g": 359,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1020,6 +1243,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 23.9,
+  "kcal100g": 358,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1033,129 +1257,6 @@
   }
  },
  {
-  "id": "sojovy-granulat",
-  "name": "Sójový granulát",
-  "department": "trvanlive",
-  "unit": "g",
-  "pack": {
-   "size": 150,
-   "label": "balenie"
-  },
-  "gramsPerUnit": 1,
-  "protein100g": 50,
-  "allergens": [
-   "sója"
-  ],
-  "diet": "vegan",
-  "perishable": false,
-  "pantry": false,
-  "verified": false,
-  "source": {
-   "db": "etiketa",
-   "ref": "",
-   "name": "Sójový granulát, etikety okolo 50 g; USDA odtučnená sójová múka 51,5 g (174275)",
-   "url": ""
-  }
- },
- {
-  "id": "ryzove-chlebicky",
-  "name": "Ryžové chlebíčky",
-  "department": "trvanlive",
-  "unit": "g",
-  "pack": {
-   "size": 100,
-   "label": "balenie"
-  },
-  "gramsPerUnit": 1,
-  "protein100g": 8.2,
-  "allergens": [],
-  "diet": "vegan",
-  "perishable": false,
-  "pantry": false,
-  "verified": true,
-  "source": {
-   "db": "USDA FoodData Central",
-   "ref": "170250",
-   "name": "Snacks, rice cakes, brown rice, plain, unsalted",
-   "url": "https://fdc.nal.usda.gov/food-details/170250/nutrients"
-  }
- },
- {
-  "id": "arasidove-maslo",
-  "name": "Arašidové maslo",
-  "department": "trvanlive",
-  "unit": "g",
-  "pack": {
-   "size": 350,
-   "label": "pohár"
-  },
-  "gramsPerUnit": 1,
-  "protein100g": 22.2,
-  "allergens": [
-   "arašidy"
-  ],
-  "diet": "vegan",
-  "perishable": false,
-  "pantry": false,
-  "verified": true,
-  "source": {
-   "db": "USDA FoodData Central",
-   "ref": "172470",
-   "name": "Peanut butter, smooth style, without salt",
-   "url": "https://fdc.nal.usda.gov/food-details/172470/nutrients"
-  }
- },
- {
-  "id": "orechy",
-  "name": "Vlašské orechy",
-  "department": "trvanlive",
-  "unit": "g",
-  "pack": {
-   "size": 100,
-   "label": "vrecko"
-  },
-  "gramsPerUnit": 1,
-  "protein100g": 15.2,
-  "allergens": [
-   "orechy"
-  ],
-  "diet": "vegan",
-  "perishable": false,
-  "pantry": false,
-  "verified": true,
-  "source": {
-   "db": "USDA FoodData Central",
-   "ref": "170187",
-   "name": "Nuts, walnuts, english",
-   "url": "https://fdc.nal.usda.gov/food-details/170187/nutrients"
-  }
- },
- {
-  "id": "sojovy-napoj",
-  "name": "Sójový nápoj",
-  "department": "trvanlive",
-  "unit": "ml",
-  "pack": {
-   "size": 1000,
-   "label": "liter"
-  },
-  "gramsPerUnit": 1.03,
-  "protein100g": 3.55,
-  "allergens": [
-   "sója"
-  ],
-  "diet": "vegan",
-  "perishable": false,
-  "pantry": false,
-  "verified": true,
-  "source": {
-   "db": "USDA FoodData Central",
-   "ref": "1999630",
-   "name": "Soy milk, unsweetened, plain, shelf stable",
-   "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients"
-  }
- },
- {
   "id": "tuniak",
   "name": "Tuniak vo vlastnej šťave",
   "department": "konzervy",
@@ -1166,6 +1267,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 19,
+  "kcal100g": 90,
   "allergens": [
    "ryby"
   ],
@@ -1191,6 +1293,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 24.6,
+  "kcal100g": 208,
   "allergens": [
    "ryby"
   ],
@@ -1216,6 +1319,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 7.98,
+  "kcal100g": 124,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1239,6 +1343,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 7.05,
+  "kcal100g": 139,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1262,6 +1367,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 2.29,
+  "kcal100g": 67,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1275,6 +1381,30 @@
   }
  },
  {
+  "id": "olivy",
+  "name": "Čierne olivy bez kôstky",
+  "department": "spajza",
+  "unit": "g",
+  "pack": {
+   "size": 150,
+   "label": "pohár (150 g po odkvapkaní)"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 0.84,
+  "kcal100g": 116,
+  "allergens": [],
+  "diet": "vegan",
+  "perishable": false,
+  "pantry": false,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "169094",
+   "name": "Olives, ripe, canned",
+   "url": "https://fdc.nal.usda.gov/food-details/169094/nutrients"
+  }
+ },
+ {
   "id": "passata",
   "name": "Paradajková passata",
   "department": "konzervy",
@@ -1285,6 +1415,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 1.65,
+  "kcal100g": 38,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1308,6 +1439,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 2.02,
+  "kcal100g": 197,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1331,6 +1463,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 1.52,
+  "kcal100g": 29,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1354,6 +1487,7 @@
   },
   "gramsPerUnit": 0.92,
   "protein100g": 0,
+  "kcal100g": 884,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,
@@ -1367,6 +1501,56 @@
   }
  },
  {
+  "id": "med",
+  "name": "Med",
+  "department": "spajza",
+  "unit": "g",
+  "pack": {
+   "size": 250,
+   "label": "pohár"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 0.3,
+  "kcal100g": 304,
+  "allergens": [],
+  "diet": "vegetarian",
+  "perishable": false,
+  "pantry": true,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "169640",
+   "name": "Honey",
+   "url": "https://fdc.nal.usda.gov/food-details/169640/nutrients"
+  }
+ },
+ {
+  "id": "horcica",
+  "name": "Horčica",
+  "department": "spajza",
+  "unit": "g",
+  "pack": {
+   "size": 200,
+   "label": "pohár"
+  },
+  "gramsPerUnit": 1,
+  "protein100g": 4.25,
+  "kcal100g": 61,
+  "allergens": [
+   "horčica"
+  ],
+  "diet": "vegan",
+  "perishable": false,
+  "pantry": true,
+  "verified": true,
+  "source": {
+   "db": "USDA FoodData Central",
+   "ref": "326698",
+   "name": "Mustard, prepared, yellow",
+   "url": "https://fdc.nal.usda.gov/food-details/326698/nutrients"
+  }
+ },
+ {
   "id": "sojova-omacka",
   "name": "Sójová omáčka",
   "department": "spajza",
@@ -1377,6 +1561,7 @@
   },
   "gramsPerUnit": 1.15,
   "protein100g": 8.14,
+  "kcal100g": 53,
   "allergens": [
    "sója",
    "lepok"
@@ -1403,6 +1588,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 14.3,
+  "kcal100g": 325,
   "allergens": [
    "horčica",
    "zeler"
@@ -1429,6 +1615,7 @@
   },
   "gramsPerUnit": 1,
   "protein100g": 14.1,
+  "kcal100g": 282,
   "allergens": [],
   "diet": "vegan",
   "perishable": false,

@@ -97,7 +97,7 @@ describe("varenie do zásoby", () => {
   it("jedno varenie nepokryje viac dní, než jedlo vydrží", () => {
     const two = cookings([0, 1, 2].map((d) => entry(d, "tofu-edamame-ryza")), content);
     expect(two.map((c) => c.entries.length)).toEqual([2, 1]);
-    const three = cookings([0, 1, 2, 3].map((d) => entry(d, "sosovicovy-dhal")), content);
+    const three = cookings([0, 1, 2, 3].map((d) => entry(d, "polievka-cervena-sosovica")), content);
     expect(three.map((c) => [c.cookDate, c.entries.length])).toEqual([[START, 3], [addDays(START, 3), 1]]);
     expect(cookings([entry(0, "losos-zelenina-ryza"), entry(1, "losos-zelenina-ryza")], content)).toHaveLength(2);
   });
