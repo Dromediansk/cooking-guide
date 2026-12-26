@@ -6,7 +6,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    // Doména je čistá: žiadna databáza, UI ani server.
+    // The domain is pure: no database, UI or server.
     files: ["src/domain/**/*.ts"],
     rules: {
       "no-restricted-imports": ["error", { patterns: ["next/*", "react", "react-dom", "@supabase/*", "@/server/*", "@/lib/*", "@/app/*", "@/components/*"] }],

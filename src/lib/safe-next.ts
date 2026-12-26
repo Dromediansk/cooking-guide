@@ -1,10 +1,10 @@
-/** Presmerovanie po prihlásení smie viesť len v rámci appky. */
-export function safeNext(value: unknown, fallback = "/dnes"): string {
+/** A redirect after sign-in may only lead within the app. */
+export function safeNext(value: unknown, fallback = "/today"): string {
   if (typeof value !== "string" || !value.startsWith("/")) return fallback;
   try {
-    const url = new URL(value, "http://appka.invalid");
-    // Zachytí aj „//zly.sk“ a „/\zly.sk“, ktoré prehliadač číta ako iný server.
-    return url.origin === "http://appka.invalid" ? url.pathname + url.search : fallback;
+    const url = new URL(value, "http://app.invalid");
+    // Also catches "//evil.sk" and "/\evil.sk", which a browser reads as another server.
+    return url.origin === "http://app.invalid" ? url.pathname + url.search : fallback;
   } catch {
     return fallback;
   }

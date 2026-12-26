@@ -8,13 +8,13 @@ export const maxDuration = 300;
 
 const digest = (text: string) => createHash("sha256").update(text).digest();
 
-/** Volá Vercel Cron raz denne s hlavičkou Authorization: Bearer CRON_SECRET. */
+/** Called by Vercel Cron once a day with the header Authorization: Bearer CRON_SECRET. */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || !timingSafeEqual(digest(request.headers.get("authorization") ?? ""), digest(`Bearer ${secret}`))) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const admin = priceAdmin();
-  if (!admin) return Response.json({ error: "chýba SUPABASE_SECRET_KEY" }, { status: 503 });
+  if (!admin) return Response.json({ error: "SUPABASE_SECRET_KEY is missing" }, { status: 503 });
   return Response.json({ results: await refreshAll(admin, content) });
 }

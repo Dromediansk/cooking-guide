@@ -6,7 +6,7 @@ import pg from "pg";
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const publishable = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
-if (!url || !/127\.0\.0\.1|localhost/.test(url)) throw new Error("Testy databázy bežia iba nad lokálnym Supabase (npm run db:start && npm run db:env).");
+if (!url || !/127\.0\.0\.1|localhost/.test(url)) throw new Error("Database tests run only against a local Supabase (npm run db:start && npm run db:env).");
 
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
 export const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, options);
@@ -31,7 +31,7 @@ export async function newUser(): Promise<TestUser> {
   return { id: data.user.id, client };
 }
 
-/** Zmaže iba to, čo vytvoril tento súbor testov. */
+/** Deletes only what this test file created. */
 export async function cleanup() {
   const { rows } = await sql.query("select distinct household_id as id from public.household_users where user_id = any($1)", [created]);
   await sql.query("delete from public.households where id = any($1)", [rows.map((r) => r.id)]);
@@ -41,7 +41,7 @@ export async function cleanup() {
 
 export async function newHousehold(user: TestUser, name = "Test") {
   const { data, error } = await user.client.rpc("create_household", {
-    p_name: name, p_member: { name: "Prvý", diet: "omnivore", protein_goal_g: 100 }, p_slots: ["obed", "vecera"],
+    p_name: name, p_member: { name: "First", diet: "omnivore", protein_goal_g: 100 }, p_slots: ["obed", "vecera"],
   });
   if (error) throw error;
   return data as string;

@@ -51,8 +51,8 @@ Defines who we plan for and what each person can eat. Everything in [planning.md
 
 | Rules | Code | Tests |
 |---|---|---|
-| HH-01 to HH-03 | `src/app/actions/auth.ts`, `src/app/auth/potvrdit`, `supabase/templates/magic_link.html` | `e2e/hlavny-postup.spec.ts`, `e2e/spolocny-nakup.spec.ts` |
+| HH-01 to HH-03 | `src/app/actions/auth.ts`, `src/app/auth/confirm`, `supabase/templates/magic_link.html` | `e2e/main-flow.spec.ts`, `e2e/shared-shopping.spec.ts` |
 | HH-04 to HH-08, HH-13 to HH-16 | functions in `supabase/migrations/*_init.sql`, `src/app/actions/household.ts` | `tests/db/household.test.ts`, `tests/db/rls.test.ts` |
 | HH-09 to HH-12 | `src/app/actions/household.ts`, `src/domain/meals.ts` | `src/domain/generator-rules.test.ts`, `src/domain/generator.test.ts` |
-| HH-17 to HH-22 | `src/domain/schedule.ts`, `src/app/(appka)/domacnost` | `e2e/hlavny-postup.spec.ts` |
-| HH-23, HH-24 | `repairAndGo` in `src/app/actions/household.ts`, `repairPlans` in `src/server/planning.ts` | `src/domain/generator.test.ts`, `e2e/hlavny-postup.spec.ts` |
+| HH-17 to HH-22 | `src/domain/schedule.ts`, `src/app/(app)/household` | `e2e/main-flow.spec.ts` |
+| HH-23, HH-24 | `repairAndGo` in `src/app/actions/household.ts`, `repairPlans` in `src/server/planning.ts` | `src/domain/generator.test.ts`, `e2e/main-flow.spec.ts` |

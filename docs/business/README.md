@@ -2,7 +2,7 @@
 
 What Jedálniček does, for whom, and by which rules. Written for people deciding what to build and for agents building it.
 
-The app and its code comments are in Slovak; these documents are in English. [glossary.md](glossary.md) maps between them.
+The interface and the meal content are in Slovak; code, comments, tests and documents are in English. [glossary.md](glossary.md) maps between them.
 
 ## Where to find what
 
@@ -17,7 +17,7 @@ The app and its code comments are in Slovak; these documents are in English. [gl
 | Meals, ingredients, nutrition and recipe sources | [content.md](content.md) |
 | Known bugs, limits and undecided questions | [open-questions.md](open-questions.md) |
 
-Outside this folder (in Slovak):
+Outside this folder:
 
 - [../plan.md](../plan.md): architecture and data model.
 - [../decisions.md](../decisions.md): why a particular solution was chosen.

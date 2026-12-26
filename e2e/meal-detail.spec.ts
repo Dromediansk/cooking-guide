@@ -5,7 +5,7 @@ test("the details of a later meal in the week open, stay open and can be closed"
   await signIn(page, newEmail(), "/", "code");
   await onboard(page);
   const dinner = page.locator('li[data-slot="vecera"]').last();
-  const name = (await dinner.getByTestId("jedlo").textContent())!;
+  const name = (await dinner.getByTestId("meal").textContent())!;
   const detail = page.getByRole("dialog", { name });
 
   const closings = [
@@ -14,7 +14,7 @@ test("the details of a later meal in the week open, stay open and can be closed"
     () => page.mouse.click(5, 5),
   ];
   for (const close of closings) {
-    await dinner.getByTestId("jedlo").click();
+    await dinner.getByTestId("meal").click();
     // The close event arrives late, so checking that the panel appeared for a moment is not enough.
     await page.waitForTimeout(300);
     await expect(detail).toBeVisible();

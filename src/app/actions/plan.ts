@@ -21,7 +21,7 @@ async function run(work: () => Promise<unknown>, nothing?: string): Promise<Acti
     return result === false && nothing ? { error: nothing } : null;
   } catch (error) {
     console.error(error);
-    // Správy z planning.ts sú písané pre používateľa, technické chyby nie.
+    // Messages from planning.ts are written for the user; technical errors are not.
     const own = error instanceof Error && /[.!]$/.test(error.message) && /^[A-ZÁČĎÉÍĽŇÓŠŤÚÝŽ]/.test(error.message);
     return { error: own ? error.message : "Nepodarilo sa to. Skontroluj pripojenie a skús to znova." };
   }
@@ -30,7 +30,7 @@ async function run(work: () => Promise<unknown>, nothing?: string): Promise<Acti
 export async function newPlan(): Promise<ActionState> {
   let id = "";
   const failed = await run(async () => { id = await planning.createPlan(); });
-  return failed ?? redirect(`/tyzden?plan=${id}`);
+  return failed ?? redirect(`/week?plan=${id}`);
 }
 
 export const regenerate = async (planId: string) => run(() => planning.regeneratePlan(z.uuid().parse(planId)));
@@ -57,10 +57,10 @@ export async function confirmPlan(planId: string): Promise<ActionState> {
     const { error } = await supabase.from("plans").update({ confirmed_at: new Date().toISOString() }).eq("id", id);
     if (error) throw new Error(error.message);
   });
-  return failed ?? redirect(`/nakup?plan=${id}`);
+  return failed ?? redirect(`/shopping?plan=${id}`);
 }
 
-/** Opätovné ťuknutie na ten istý palec hodnotenie zruší (value = 0). */
+/** Tapping the same thumb again cancels the rating (value = 0). */
 export async function rate(mealId: string, value: -1 | 0 | 1): Promise<ActionState> {
   if (!content.mealById.has(mealId) || ![-1, 0, 1].includes(value)) return { error: "Neznáme jedlo." };
   return run(async () => {

@@ -1,17 +1,17 @@
-// Vytvorí .env.local z bežiaceho lokálneho Supabase. Existujúci súbor neprepíše.
+// Creates .env.local from the running local Supabase. Does not overwrite an existing file.
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, writeFileSync } from "node:fs";
 
 if (existsSync(".env.local") && !process.argv.includes("--force")) {
-  console.log(".env.local už existuje. Prepíšeš ho cez: npm run db:env -- --force");
+  console.log(".env.local already exists. To overwrite it, run: npm run db:env -- --force");
   process.exit(0);
 }
 let output;
 try {
   output = execFileSync("npm", ["run", "-s", "db", "--", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
 } catch {
-  console.error("Lokálny Supabase nebeží. Spusti najprv: npm run db:start");
+  console.error("Local Supabase is not running. First run: npm run db:start");
   process.exit(1);
 }
 const status = Object.fromEntries([...output.matchAll(/^(\w+)="?(.*?)"?$/gm)].map((m) => [m[1], m[2]]));
@@ -23,4 +23,4 @@ PRICE_SOURCES=ceny-slovensko,lidl
 CRON_SECRET=${randomBytes(32).toString("hex")}
 DATABASE_URL=${status.DB_URL}
 `);
-console.log("Vytvorené .env.local");
+console.log("Created .env.local");

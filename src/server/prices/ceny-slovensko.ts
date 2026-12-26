@@ -24,7 +24,7 @@ export const pageSchema = z.object({ count: z.number(), content: z.array(z.unkno
 
 const toDate = (value: string | null) => (value === null ? null : value.length === 10 ? value : bratislavaDate(new Date(value)));
 
-/** Najčastejšia cena medzi predajňami. Pri rovnosti nižšia, aby výsledok nezávisel od poradia. */
+/** The most common price among stores. On a tie the lower one, so that the result does not depend on the order. */
 export function mostCommon(prices: Item["prices"]): Item["prices"][number] | null {
   const groups = new Map<string, { sample: Item["prices"][number]; count: number }>();
   for (const p of prices) {
@@ -39,11 +39,11 @@ export function mostCommon(prices: Item["prices"]): Item["prices"][number] | nul
 function doubtAbout(item: Item, pack: NonNullable<ReturnType<typeof normalizePack>>, price: Item["prices"][number]): string | null {
   const named = packInName(item.productDetails.productName);
   if (named && (named.packUnit !== pack.packUnit || Math.abs(named.packAmount / pack.packAmount - 1) > 0.02)) {
-    return `v názve je iná veľkosť (${named.packAmount} ${named.packUnit}) než v údajoch (${pack.packAmount} ${pack.packUnit})`;
+    return `the name states a different size (${named.packAmount} ${named.packUnit}) than the data (${pack.packAmount} ${pack.packUnit})`;
   }
-  // Jednotková cena je za 1 kg, 1 l alebo 1 ks.
+  // The unit price is for 1 kg, 1 l or 1 piece.
   const expected = (price.price! / pack.packAmount) * (pack.packUnit === "ks" ? 1 : 1000);
-  if (price.unitPrice && Math.abs(price.unitPrice / expected - 1) > 0.1 && price.promoPrice === null) return "jednotková cena nesedí s veľkosťou balenia";
+  if (price.unitPrice && Math.abs(price.unitPrice / expected - 1) > 0.1 && price.promoPrice === null) return "the unit price does not match the pack size";
   return null;
 }
 
@@ -61,10 +61,10 @@ export function parseItem(raw: unknown, today: string): RawOffer[] | null {
     const observedOn = toDate(item.reportDate) ?? today;
     return [{
       store, productKey: item.productKey, name: productName.trim(), type: productType, category: null, ...pack,
-      // Voľný tovar sa vykazuje ako 1 kg bez veľkosti v názve; či naozaj ide na váhu, rozhodne pravidlo suroviny.
+      // Loose goods are reported as 1 kg with no size in the name; the ingredient's rule decides whether they are really sold by weight.
       perWeight: pack.packUnit === "g" && pack.packAmount === 1000 && packInName(productName) === null,
       priceCents: toCents(price.price), promoCents, loyaltyCents: null,
-      // Akcia bez dátumov platí iba v deň, keď sme ju videli.
+      // A promotion without dates is valid only on the day we saw it.
       promoFrom: promoCents === null ? null : toDate(price.promoFrom) ?? observedOn,
       promoTo: promoCents === null ? null : toDate(price.promoTo) ?? observedOn,
       observedOn, doubt: doubtAbout(item, pack, price),
@@ -74,7 +74,7 @@ export function parseItem(raw: unknown, today: string): RawOffer[] | null {
 
 export const cenySlovensko: PriceSource = {
   id: "ceny-slovensko",
-  // API na /robots.txt resetuje spojenie, pozri docs/decisions.md.
+  // The API resets the connection on /robots.txt, see docs/decisions.md.
   whenRobotsUnreadable: "continue",
   async fetchOffers({ get, today, log }) {
     const hierarchy = z.array(z.object({ id: z.coerce.string(), categoryName: z.string() })).parse(JSON.parse(await get(`${API}/product-category/product-menu/hierarchy`)));
@@ -96,8 +96,8 @@ export const cenySlovensko: PriceSource = {
       }
       log(`${categoryName}: ${received} produktov`);
     }
-    // Radšej staré dáta než napoly prečítané nové.
-    if (seen === 0 || invalid > seen * 0.2) throw new Error(`API zmenilo formát (nečitateľných ${invalid} z ${seen})`);
+    // Better old data than new data only half read.
+    if (seen === 0 || invalid > seen * 0.2) throw new Error(`the API changed its format (${invalid} of ${seen} unreadable)`);
     return offers;
   },
 };

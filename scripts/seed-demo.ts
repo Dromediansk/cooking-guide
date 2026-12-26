@@ -1,9 +1,9 @@
-/** Založí ukážkovú domácnosť zo zadania v LOKÁLNOM Supabase a vypíše, ako sa do nej prihlásiť. */
+/** Creates the sample household in the LOCAL Supabase and prints how to sign in to it. */
 import { createClient } from "@supabase/supabase-js";
 import { SAMPLE_MEMBERS, SAMPLE_SCHEDULE } from "../src/domain/sample";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url)) throw new Error("Ukážkové dáta sa dajú vložiť iba do lokálneho Supabase.");
+if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url)) throw new Error("Sample data can only be inserted into a local Supabase.");
 const options = { auth: { persistSession: false } };
 const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, options);
 const email = "ukazka@example.test";
@@ -33,6 +33,6 @@ const [first, second] = SAMPLE_MEMBERS as [(typeof SAMPLE_MEMBERS)[number], (typ
 const household = check(await client.rpc("create_household", { p_name: "Ukážka", p_member: member(first), p_slots: slotsOf(first.id) }));
 check(await client.rpc("add_member", { p_member: member(second), p_slots: slotsOf(second.id) }));
 check(await client.from("free_slots").insert(SAMPLE_SCHEDULE.freeSlots.map((f) => ({ household_id: household, ...f }))));
-console.log(`Ukážková domácnosť je pripravená.
-1. Otvor appku a zadaj e-mail ${email}
-2. Prihlasovací e-mail nájdeš v lokálnej schránke http://127.0.0.1:54524`);
+console.log(`The sample household is ready.
+1. Open the app and enter the email ${email}
+2. Find the sign-in email in the local mailbox http://127.0.0.1:54524`);

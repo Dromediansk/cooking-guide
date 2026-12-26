@@ -12,8 +12,8 @@ import { DEPARTMENTS, type PlanEntry } from "./types";
 const entry = (over: Partial<PlanEntry>): PlanEntry =>
   ({ date: "2026-12-28", slot: "obed", mealId: "tofu-edamame-ryza", eaterIds: ["a"], locked: false, free: false, emptyReason: null, ...over });
 
-describe("nákupný zoznam", () => {
-  it("sčíta porcie podľa počtu ľudí pri každom jedle a zaokrúhli na balenia", () => {
+describe("shopping list", () => {
+  it("adds up portions by the number of people at each meal and rounds up to packs", () => {
     const needs = shoppingNeeds([
       entry({ eaterIds: ["a", "b"] }),
       entry({ date: "2026-12-29" }),
@@ -28,10 +28,10 @@ describe("nákupný zoznam", () => {
     expect(by("krevety").needed).toBe(180);
   });
 
-  it("presne zodpovedá vygenerovanému plánu", () => {
+  it("exactly matches the generated plan", () => {
     for (let seed = 1; seed <= 10; seed++) {
       const entries = generateWeek({ slots: slotsForWeek("2026-12-28", SAMPLE_SCHEDULE), members: SAMPLE_MEMBERS, maxActiveMin: 15, feedback: {}, promoIngredientIds: [], recentMealIds: [] }, seed, content);
-      // Nezávislý prepočet: človek po človeku.
+      // An independent recalculation: person by person.
       const expected = new Map<string, number>();
       for (const e of entries) for (const person of e.eaterIds) {
         expect(person).toBeTruthy();
@@ -48,18 +48,18 @@ describe("nákupný zoznam", () => {
     }
   });
 
-  it("nenechá chybu plávajúcej čiarky pridať balenie navyše", () => {
+  it("does not let a floating-point error add an extra pack", () => {
     expect(packsFor(0.1 + 0.2, 0.3)).toBe(1);
     expect(packsFor(3, 3)).toBe(1);
   });
 
-  it("je zoradený podľa oddelení", () => {
+  it("is sorted by department", () => {
     const needs = shoppingNeeds([entry({}), entry({ slot: "vecera", mealId: "omeleta-spenat-cottage" })], content);
     const order = needs.map((n) => DEPARTMENTS.indexOf(n.department));
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
-  it("po zväčšení plánu vráti kúpenú položku len s chýbajúcim množstvom", () => {
+  it("when the plan grows, returns a bought item with only the missing amount", () => {
     const before = shoppingNeeds([entry({})], content);
     const tofu = before.find((n) => n.ingredientId === "tofu")!;
     const op: ItemOp = { key: "tofu", ts: "2026-12-28T10:00:00.000Z", field: "bought", value: boughtAmount(tofu, 0) };
@@ -69,7 +69,7 @@ describe("nákupný zoznam", () => {
     expect(shoppingRows(after, states).find((r) => r.key === "tofu")).toMatchObject({ status: "todo", topUp: true, remaining: 160, packs: 1 });
   });
 
-  it("vlastnú položku ukáže, odškrtne aj zmaže", () => {
+  it("shows, checks off and deletes a custom item", () => {
     const key = "vlastna:1";
     const add: ItemOp = { key, name: "Toaletný papier", ts: "2026-12-28T10:00:00.000Z", field: "bought", value: 0 };
     const rows = (ops: ItemOp[]) => shoppingRows([], withPendingOps([], ops));
@@ -79,15 +79,15 @@ describe("nákupný zoznam", () => {
   });
 });
 
-describe("zosúladenie zmien z viacerých zariadení", () => {
+describe("merging changes from several devices", () => {
   const opArb: fc.Arbitrary<ItemOp> = fc.tuple(fc.constantFrom("tofu", "ryza"), fc.integer({ min: 0, max: 50 }), fc.boolean())
     .map(([key, t, bought]) => {
       const ts = `2026-12-28T10:00:${String(t).padStart(2, "0")}.000Z`;
-      // Rovnaký čas nesie rovnakú hodnotu, inak by poradie nebolo určené.
+      // The same time carries the same value, otherwise the order would be undefined.
       return bought ? { key, ts, field: "bought", value: t % 3 } : { key, ts, field: "atHome", value: t % 2 === 0 };
     });
 
-  it("výsledok nezávisí od poradia ani od opakovania zmien", () => {
+  it("the result does not depend on the order or repetition of changes", () => {
     fc.assert(fc.property(fc.array(opArb, { maxLength: 15 }), fc.nat(), (ops, seed) => {
       const random = seededRandom(seed);
       const run = (list: ItemOp[]) => {
@@ -100,7 +100,7 @@ describe("zosúladenie zmien z viacerých zariadení", () => {
     }));
   });
 
-  it("zmena jedného poľa neprepíše iné", () => {
+  it("changing one field does not overwrite another", () => {
     const states = withPendingOps([], [
       { key: "ryza", ts: "2026-12-28T10:00:05.000Z", field: "atHome", value: true },
       { key: "ryza", ts: "2026-12-28T10:00:01.000Z", field: "bought", value: 1000 },
@@ -109,8 +109,8 @@ describe("zosúladenie zmien z viacerých zariadení", () => {
   });
 });
 
-describe("zápis balení", () => {
-  it("je taký, ako by ho človek napísal na lístok", () => {
+describe("pack notation", () => {
+  it("reads the way a person would write it on a note", () => {
     expect(formatPacks(3, { size: 1, label: "ks" }, "ks")).toBe("3 ks");
     expect(formatPacks(2, { size: 1000, label: "kg" }, "g")).toBe("2 kg");
     expect(formatPacks(1, { size: 1000, label: "liter" }, "ml")).toBe("1 l");

@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 
-/** Klient s plnými právami, iba pre sťahovanie cien. Bez kľúča vráti null a ceny sa nesťahujú. */
+/** A client with full rights, only for downloading prices. Without the key it returns null and no prices are downloaded. */
 export function priceAdmin() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;

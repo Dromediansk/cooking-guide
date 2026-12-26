@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ALLERGENS, DEPARTMENTS, DIETS, SLOTS } from "./types";
 
-const id = z.string().regex(/^[a-z0-9-]+$/, "Id smie mať len malé písmená, číslice a pomlčku");
+const id = z.string().regex(/^[a-z0-9-]+$/, "An id may contain only lowercase letters, digits and hyphens");
 
 const ingredientSchema = z.strictObject({
   id,
@@ -31,58 +31,58 @@ const mealSchema = z.strictObject({
   steps: z.array(z.string().min(1)).min(1).max(3),
   source: z.discriminatedUnion("kind", [
     z.strictObject({
-      kind: z.literal("recept"),
+      kind: z.literal("recipe"),
       site: z.string().min(1),
       title: z.string().min(1),
       author: z.string().min(1).nullable(),
-      url: z.url({ protocol: /^https$/, error: "Odkaz na recept musí byť platná adresa s https" }),
+      url: z.url({ protocol: /^https$/, error: "The recipe link must be a valid https address" }),
       kcal: z.number().positive(),
       proteinG: z.number().positive(),
       portions: z.number().positive().max(3),
       changes: z.string(),
     }),
-    z.strictObject({ kind: z.literal("zadanie") }),
+    z.strictObject({ kind: z.literal("requested") }),
   ]),
 });
 
-const https = z.url({ protocol: /^https$/, error: "Musí to byť platná adresa s https" });
+const https = z.url({ protocol: /^https$/, error: "Must be a valid https address" });
 const photoSchema = z.strictObject({
   mealId: id,
   title: z.string().min(1),
   author: z.string().min(1),
-  license: z.string().regex(/^(CC0|CC BY(-SA)? \d\.\d.*|Public domain)$/, "Povolené sú len licencie CC0, CC BY, CC BY-SA a voľné dielo"),
+  license: z.string().regex(/^(CC0|CC BY(-SA)? \d\.\d.*|Public domain)$/, "Only these licences are allowed: CC0, CC BY, CC BY-SA and public domain"),
   licenseUrl: https,
   url: https,
   file: https,
   crop: z.enum(["centre", "top", "bottom", "left", "right"]),
 });
 
-/** Fotka musí patriť k existujúcemu jedlu a mať licenciu, ktorá dovoľuje zverejnenie. */
+/** A photo must belong to an existing meal and have a licence that allows publication. */
 export function validatePhotos(rawPhotos: unknown[], mealIds: ReadonlySet<string>): string[] {
   const seen = new Set<string>();
   return rawPhotos.flatMap((raw, index) => {
     const result = photoSchema.safeParse(raw);
-    const name = `photos.json / ${(raw as { mealId?: string } | null)?.mealId ?? `položka ${index + 1}`}`;
+    const name = `photos.json / ${(raw as { mealId?: string } | null)?.mealId ?? `item ${index + 1}`}`;
     if (!result.success) return result.error.issues.map((issue) => `${name}: ${issue.path.join(".")} – ${issue.message}`);
     const { mealId } = result.data;
-    const errors = [...(mealIds.has(mealId) ? [] : [`${name}: také jedlo neexistuje`]), ...(seen.has(mealId) ? [`${name}: jedlo má dve fotky`] : [])];
+    const errors = [...(mealIds.has(mealId) ? [] : [`${name}: no such meal`]), ...(seen.has(mealId) ? [`${name}: the meal has two photos`] : [])];
     seen.add(mealId);
     return errors;
   });
 }
 
-/** Vráti zoznam chýb zrozumiteľných aj pre toho, kto upravuje len obsah. */
+/** Returns a list of errors understandable even to someone who only edits the content. */
 export function validateContent(rawMeals: unknown, rawIngredients: unknown): string[] {
   const errors: string[] = [];
   const parse = <T>(file: string, schema: z.ZodType<T>, raw: unknown): T[] => {
     if (!Array.isArray(raw)) {
-      errors.push(`${file}: očakáva sa zoznam`);
+      errors.push(`${file}: a list is expected`);
       return [];
     }
     return raw.flatMap((item, index) => {
       const result = schema.safeParse(item);
       if (result.success) return [result.data];
-      const name = (item as { id?: string } | null)?.id ?? `položka ${index + 1}`;
+      const name = (item as { id?: string } | null)?.id ?? `item ${index + 1}`;
       for (const issue of result.error.issues) errors.push(`${file} / ${name}: ${issue.path.join(".")} – ${issue.message}`);
       return [];
     });
@@ -93,19 +93,19 @@ export function validateContent(rawMeals: unknown, rawIngredients: unknown): str
   for (const [file, items] of [["ingredients.json", ingredients], ["meals.json", meals]] as const) {
     const seen = new Set<string>();
     for (const item of items) {
-      if (seen.has(item.id)) errors.push(`${file} / ${item.id}: duplicitné id`);
+      if (seen.has(item.id)) errors.push(`${file} / ${item.id}: duplicate id`);
       seen.add(item.id);
     }
   }
   for (const i of ingredients) {
-    if (i.verified && !i.source.url) errors.push(`ingredients.json / ${i.id}: overená hodnota musí mať odkaz na zdroj`);
+    if (i.verified && !i.source.url) errors.push(`ingredients.json / ${i.id}: a verified value must link to its source`);
   }
   const known = new Set(ingredients.map((i) => i.id));
   for (const meal of meals) {
     const used = new Set<string>();
     for (const { id: ingredientId } of meal.ingredients) {
-      if (!known.has(ingredientId)) errors.push(`meals.json / ${meal.id}: neznáma surovina ${ingredientId}`);
-      if (used.has(ingredientId)) errors.push(`meals.json / ${meal.id}: surovina ${ingredientId} je tam dvakrát`);
+      if (!known.has(ingredientId)) errors.push(`meals.json / ${meal.id}: unknown ingredient ${ingredientId}`);
+      if (used.has(ingredientId)) errors.push(`meals.json / ${meal.id}: ingredient ${ingredientId} is listed twice`);
       used.add(ingredientId);
     }
   }

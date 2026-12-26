@@ -2,13 +2,13 @@
 
 import { useEffect } from "react";
 
-/** Zapne offline režim a po každom otvorení appky uloží čerstvú verziu nákupu. */
+/** Turns on offline mode and stores a fresh version of the shopping list each time the app opens. */
 export function ServiceWorker() {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready)
-      .then((registration) => registration.active?.postMessage("uloz-nakup"))
-      .catch((error) => console.warn("Offline režim sa nezapol:", error));
+      .then((registration) => registration.active?.postMessage("store-shopping"))
+      .catch((error) => console.warn("Offline mode did not start:", error));
   }, []);
   return null;
 }

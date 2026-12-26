@@ -8,7 +8,7 @@ import type { ActionState } from "./result";
 
 export type LoginState = { sentTo?: string; error?: string } | null;
 
-/** Adresa v e-maile. Na Verceli sa odvodí sama, SITE_URL treba len pri vlastnej doméne. */
+/** The address in the email. Derived automatically on Vercel; SITE_URL is needed only with a custom domain. */
 function site() {
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   return process.env.SITE_URL?.replace(/\/$/, "") || (vercel ? `https://${vercel}` : "http://localhost:3200");
@@ -20,11 +20,11 @@ export async function sendLogin(_: LoginState, form: FormData): Promise<LoginSta
   const supabase = await serverClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: email.data,
-    // Šablóna e-mailu za adresu pripojí &token_hash=…, preto tu musí byť aspoň jeden parameter.
-    options: { emailRedirectTo: `${site()}/auth/potvrdit?next=${encodeURIComponent(safeNext(form.get("next")))}` },
+    // The email template appends &token_hash=… to the address, so there must be at least one parameter here.
+    options: { emailRedirectTo: `${site()}/auth/confirm?next=${encodeURIComponent(safeNext(form.get("next")))}` },
   });
   if (error) {
-    console.error("Prihlasovací e-mail:", error.code, error.message);
+    console.error("Sign-in email:", error.code, error.message);
     return { error: error.status === 429 ? "Priveľa pokusov naraz. Počkaj minútu a skús to znova." : "E-mail sa nepodarilo odoslať. Skús to znova." };
   }
   return { sentTo: email.data };

@@ -46,8 +46,8 @@ An optional extra that estimates what the shopping will cost and nudges planning
 
 | Rules | Code | Tests |
 |---|---|---|
-| PR-01 | `src/server/promo.ts`, `src/lib/shopping/api.ts` | `e2e/ceny.spec.ts` |
-| PR-02 to PR-04, PR-13 to PR-18 | `src/prices/estimate.ts`, `src/app/(appka)/nakup` | `src/prices/estimate.test.ts`, `e2e/ceny.spec.ts` |
+| PR-01 | `src/server/promo.ts`, `src/lib/shopping/api.ts` | `e2e/prices.spec.ts` |
+| PR-02 to PR-04, PR-13 to PR-18 | `src/prices/estimate.ts`, `src/app/(app)/shopping` | `src/prices/estimate.test.ts`, `e2e/prices.spec.ts` |
 | PR-05 to PR-09 | `src/server/prices/refresh.ts`, `http.ts`, `robots.ts`, `vercel.json` | `src/server/prices/prices.test.ts`, `tests/db/prices.test.ts` |
 | PR-10 to PR-12 | `content/price-rules.json`, `src/server/prices/match.ts`, `ceny-slovensko.ts` | `src/server/prices/prices.test.ts` |
 | PR-19 | `src/server/promo.ts` | `src/domain/generator.test.ts` |

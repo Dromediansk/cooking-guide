@@ -8,7 +8,7 @@ import { expectSafe, sampleInput, START } from "./test-helpers";
 import { ALLERGENS, DIETS, SLOTS, type Member } from "./types";
 
 const memberArb = (id: string): fc.Arbitrary<Member> => fc.record({
-  id: fc.constant(id), name: fc.constant(`Člen ${id}`), diet: fc.constantFrom(...DIETS),
+  id: fc.constant(id), name: fc.constant(`Member ${id}`), diet: fc.constantFrom(...DIETS),
   allergies: fc.uniqueArray(fc.oneof(
     { weight: 3, arbitrary: fc.constantFrom<string>(...ALLERGENS) },
     { weight: 1, arbitrary: fc.constantFrom(...content.ingredients.map((i) => INGREDIENT_ALLERGY_PREFIX + i.id)) },
@@ -33,8 +33,8 @@ const toInput = (h: { members: Member[]; maxActiveMin: number; present: boolean[
   members: h.members, maxActiveMin: h.maxActiveMin, feedback: {}, promoIngredientIds: [], recentMealIds: [],
 });
 
-describe("tvrdé pravidlá", () => {
-  it("na náhodných domácnostiach nikdy neporuší diétu, alergiu ani čas, ani pri zamknutých jedlách", () => {
+describe("hard rules", () => {
+  it("never breaks a diet, allergy or time limit for random households, even with locked meals", () => {
     let filled = 0;
     let empty = 0;
     fc.assert(fc.property(householdArb, (h) => {
@@ -49,12 +49,12 @@ describe("tvrdé pravidlá", () => {
         else { empty++; expect(entry!.emptyReason).toMatch(/nevyhovuje žiadne/); }
       }
     }), { numRuns: 150, seed: 20261226 });
-    // Poistka, že test naozaj skúšal obe vetvy.
+    // A safeguard that the test really exercised both branches.
     expect(filled).toBeGreaterThan(1000);
     expect(empty).toBeGreaterThan(20);
   }, 60_000);
 
-  it("výber kandidátov je bezpečný na tisícoch domácností", () => {
+  it("candidate selection is safe across thousands of households", () => {
     fc.assert(fc.property(fc.array(memberArb("x"), { minLength: 1, maxLength: 4 }), fc.constantFrom(...SLOTS), fc.constantFrom(0, 5, 10, 15), (people, slot, limit) => {
       const members = people.map((m, i) => ({ ...m, id: `m${i}` }));
       const { meals, reason } = candidatesFor(slot, members, limit, content);
@@ -63,7 +63,7 @@ describe("tvrdé pravidlá", () => {
     }), { numRuns: 3000, seed: 7 });
   }, 60_000);
 
-  it("výmena nikdy neponúkne nevyhovujúce jedlo", () => {
+  it("a swap never offers an unsuitable meal", () => {
     fc.assert(fc.property(householdArb, fc.nat(), (h, n) => {
       const input = toInput(h);
       const entries = generateWeek(input, h.seed, content);
@@ -75,7 +75,7 @@ describe("tvrdé pravidlá", () => {
     }), { numRuns: 60, seed: 99 });
   }, 60_000);
 
-  it("prázdne miesto vysvetlí menom aj dôvodom", () => {
+  it("explains an empty slot with a name and a reason", () => {
     const member: Member = { id: "z", name: "Zuzka", diet: "vegan", allergies: ["sója", "arašidy", "lepok"], disliked: [], proteinGoalG: null };
     const entries = generateWeek(sampleInput({ members: [member], slots: [{ date: START, slot: "ranajky", eaterIds: ["z"], free: false }] }), 1, content);
     expect(entries[0]!.mealId).toBeNull();

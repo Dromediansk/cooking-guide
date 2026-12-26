@@ -1,52 +1,52 @@
-# Rozhodnutia
+# Decisions
 
-Pri nejasnosti vyhralo riešenie, pri ktorom používateľ rozhoduje menej.
+Where something was unclear, the solution that leaves the user with fewer decisions won.
 
-## Plánovanie
-- **Týždeň je 7 dní od dňa vytvorenia**, nie pondelok – nedeľa. Nový používateľ má vždy celý týždeň a „Dnes“ hneď funguje. Ďalší plán nadväzuje deň po skončení predošlého.
-- **1 človek = 1 porcia.** Porcie sa podľa osoby neškálujú; k cieľu bielkovín sa dostávame výberom jedál.
-- **Cieľ bielkovín sa kráti podľa toho, čo appka plánuje** (raňajky 25 %, obed 35 %, večera 30 %, snack 10 %). Kto je len na obede, má cieľ 35 % dňa.
-- **Neobľúbená surovina** nie je tvrdé pravidlo (zadanie ju tam neuvádza), ale má takú pokutu, že sa použije, len ak nič iné nevyhovuje. V detaile jedla je upozornenie.
-- **Alergia** je jeden zo 14 alergénov EÚ alebo konkrétna surovina (napr. banán). Oboje je tvrdé pravidlo.
-- **Trvanlivosť `keepsDays`** = počet dní vrátane dňa varenia. 2 = dnes a zajtra.
-- **Zmena členov, rozvrhu alebo limitu** hneď prekontroluje dnešok a budúce dni plánov. Čo vyhovuje, ostáva; čo už nevyhovuje (aj zamknuté), sa vymení. Minulé dni sa nemenia.
-- **„Jeme vonku“** sa dá nastaviť natrvalo v rozvrhu alebo jednorazovo pri jedle v týždni.
-- **Soľ, čierne korenie a voda** sa v surovinách neuvádzajú. Olej, sójová omáčka a podobne áno, v časti „Skontroluj doma“.
+## Planning
+- **A week is 7 days from the day it is created**, not Monday to Sunday. A new user always gets a full week and "Dnes" (Today) works at once. The next plan starts the day after the previous one ends.
+- **1 person = 1 portion.** Portions are not scaled per person; we reach the protein goal by choosing meals.
+- **The protein goal is reduced to what the app plans** (breakfast 25 %, lunch 35 %, dinner 30 %, snack 10 %). Someone who only eats lunch has a goal of 35 % of the day.
+- **A disliked ingredient** is not a hard rule (the brief does not list it as one), but its penalty is so high that it is used only if nothing else is suitable. The meal detail shows a warning.
+- **An allergy** is one of the 14 EU allergens or a specific ingredient (e.g. banana). Both are hard rules.
+- **Shelf life `keepsDays`** = the number of days including the cooking day. 2 = today and tomorrow.
+- **A change to members, schedule or time limit** immediately rechecks today and the future days of plans. What is suitable stays; what no longer is (even if locked) is replaced. Past days do not change.
+- **"Jeme vonku" (eating out)** can be set permanently in the schedule or once, on a meal in the week.
+- **Salt, black pepper and water** are not listed among ingredients. Oil, soy sauce and the like are, under "Skontroluj doma" (check at home).
 
-## Nákup
-- **Zmena plánu po nákupe:** pri odškrtnutí si pamätáme kúpené množstvo. Ak plán neskôr potrebuje viac, položka sa vráti len s chýbajúcim množstvom.
-- **Konflikty:** pre každé pole (kúpené, máme doma, zmazané) vyhráva neskoršia zmena. Čas z budúcnosti sa oreže na čas servera.
-- **Vlastné položky** patria k danému týždňu.
+## Shopping
+- **Changing the plan after shopping:** when an item is checked off, we remember the amount bought. If the plan later needs more, the item comes back with only the missing amount.
+- **Conflicts:** for each field (bought, at home, deleted) the later change wins. A time in the future is cut back to the server's time.
+- **Custom items** belong to the given week.
 
-## Účty
-- **Účet je v jednej domácnosti.** Netreba prepínač. Zmena = opustiť a prijať pozvánku.
-- **Pozvánka** platí 7 dní a môže ju použiť viac ľudí. Nová pozvánka zruší starú. V databáze je len hash.
-- **E-mail obsahuje odkaz aj 6-miestny kód.** Na iPhone sa odkaz otvorí v Safari, nie v nainštalovanej appke; kód to rieši.
-- **Odkaz vedie na stránku s tlačidlom.** Firemné filtre pošty odkazy vopred otvárajú a jednorazový token by minuli.
+## Accounts
+- **An account is in one household.** No switcher is needed. Changing = leaving and accepting an invite.
+- **An invite** is valid for 7 days and can be used by several people. A new invite cancels the old one. The database holds only a hash.
+- **The email contains both a link and a 6-digit code.** On iPhone the link opens in Safari, not in the installed app; the code solves this.
+- **The link leads to a page with a button.** Corporate mail filters open links in advance and would use up the one-time token.
 
-## Obsah
-- **Zdroj bielkovín: USDA FoodData Central** (SR Legacy a Foundation), pri každej surovine je ID záznamu. Kde USDA nemá zodpovedajúci výrobok (skyr, tofu, proteínový puding…), je hodnota z etikiet podobných výrobkov a `verified: false`. Appka ich označuje ako orientačné.
-- **Alergény sú konzervatívne** (údené tofu má aj lepok kvôli sójovej omáčke, mrazené krevety siričitany). Stopové množstvá („môže obsahovať“) neevidujeme, appka na etiketu upozorňuje.
+## Content
+- **Protein source: USDA FoodData Central** (SR Legacy and Foundation), with the record ID for every ingredient. Where USDA has no matching product (skyr, tofu, protein pudding…), the value comes from the labels of similar products and has `verified: false`. The app marks these as approximate.
+- **Allergens are conservative** (smoked tofu also lists gluten because of soy sauce, frozen prawns list sulphites). We do not track traces ("may contain"); the app tells people to check the label.
 
-- **Recepty sa nevymýšľajú, preberajú sa.** Množstvá sú z receptov na weboch Vilgain a GymBeam, prepočítané na osobu. Každé jedlo má odkaz, autora (ak ho web uvádza) a poznámku, v čom sa líši. Postup je napísaný vlastnými slovami, texty ani fotky nekopírujeme.
-- **Čo zdroj nezaručuje:** weby pri autoroch neuvádzajú, že by boli tréneri alebo výživoví poradcovia. GymBeam svoju hlavnú autorku opisuje ako autorku kuchárskych kníh a blogerku. Zdroj teda znamená „publikované na fitness webe“, nie „schválené trénerom“.
-- **Šesť jedál zo zadania nemá zodpovedajúci recept** (`"kind": "zadanie"`): skyr s vločkami, tofu s edamame a ryžou, tortilly s krevetami, tortilly so sardinkami, údené tofu s hummusom a proteínový puding. Appka pri nich píše, že množstvá sú odhad.
-- **Porcia** je 0,5 až 2 porcie zo zdroja, aby deň vyšiel na cieľ bielkovín. Násobok je v `source.portions`.
-- **Kalórie** sú len jedno orientačné číslo v detaile jedla, vypočítané zo surovín. Nesčítavajú sa a nemajú cieľ, appka nie je počítadlo kalórií.
-- **Uvarená ryža vydrží najviac 2 dni** vrátane dňa varenia a postup pripomína rýchle schladenie. Stráži to test.
-- **Fotky sú ilustračné, s voľnou licenciou** (Wikimedia Commons, Openverse). Ukazujú podobné jedlo, nie presne náš recept, a appka to pri nich píše aj s autorom a licenciou. Fotky z webov s receptami sú chránené autorským právom a repozitár je verejný, preto ich nepreberáme. Zoznam autorov a licencií je v `content/photos.json`.
-- **Fotky sú uložené u nás**, orezané na 960 × 600. Appka tak nezávisí od cudzieho servera a návštevu jedálnička nevidí nikto iný.
+- **Recipes are not invented, they are taken over.** Amounts come from recipes on the Vilgain and GymBeam websites, converted per person. Every meal has a link, an author (if the website names one) and a note on how it differs. The steps are written in our own words; we copy neither texts nor photos.
+- **What the source does not guarantee:** the websites do not say that the authors are trainers or nutritionists. GymBeam describes its main author as a cookbook author and blogger. A source therefore means "published on a fitness website", not "approved by a trainer".
+- **Six meals from the brief have no matching recipe** (`"kind": "requested"`): skyr with oats, tofu with edamame and rice, tortillas with prawns, tortillas with sardines, smoked tofu with hummus, and protein pudding. The app says that their amounts are an estimate.
+- **A portion** is 0.5 to 2 portions of the source, so that the day meets the protein goal. The multiplier is in `source.portions`.
+- **Calories** are just one approximate number in the meal detail, calculated from ingredients. They are not added up and have no goal; the app is not a calorie counter.
+- **Cooked rice keeps for at most 2 days** including the cooking day, and the steps remind people to cool it quickly. A test guards this.
+- **Photos are illustrative, with a free licence** (Wikimedia Commons, Openverse). They show a similar meal, not exactly our recipe, and the app says so next to them, along with the author and licence. Photos from recipe websites are protected by copyright and the repository is public, so we do not use them. The list of authors and licences is in `content/photos.json`.
+- **We host the photos ourselves**, cropped to 960 × 600. The app does not depend on someone else's server, and nobody else sees visits to the meal plan.
 
-## Ceny
-- **Neporovnávame obchody.** Ukáže sa cena z prvého obchodu domácnosti, ktorý ju má (predvolene Lidl, potom Fresh). Ručná cena má prednosť.
-- **Akcia bez uvedenej platnosti** na lidl.sk platí iba v deň stiahnutia.
-- **robots.txt:** pravidlá sa rešpektujú. `api.cenyslovensko.sk` na `/robots.txt` resetuje spojenie, takže pravidlá sa nedajú prečítať; keďže zdroj určilo zadanie, pokračujeme a zapíšeme to do výsledku behu. Pri lidl.sk nečitateľný robots.txt znamená nesťahovať.
-- **Dáta sa vymieňajú po obchodoch.** Keď reťazec v daný deň nič nenahlási (26. 12. 2026 chýbal v štátnom zdroji celý Lidl), ostanú jeho posledné ceny s pôvodným dátumom. Bežná cena staršia ako 30 dní sa už nepoužije.
-- **Vypnutý zdroj** (`PRICE_SOURCES`) príde pri najbližšom behu aj o svoje uložené ceny. Ručné ceny ostávajú.
-- **Raz denne aj po chybe.** Neúspešný beh sa v ten deň sám neopakuje.
-- **Riadok „cena chýba“** sa ukazuje, len keď je známa aspoň jedna cena. Pri vypnutých cenách by bol pri každej položke.
+## Prices
+- **We do not compare shops.** The price shown is from the household's first shop that has one (Lidl by default, then Fresh). A manual price takes precedence.
+- **A promotion without a stated validity** on lidl.sk applies only on the day of the download.
+- **robots.txt:** the rules are respected. `api.cenyslovensko.sk` resets the connection on `/robots.txt`, so its rules cannot be read; since the brief specified this source, we continue and record it in the result of the run. For lidl.sk, an unreadable robots.txt means no download.
+- **Data is replaced shop by shop.** When a chain reports nothing on a given day (on 2026-12-26 the whole of Lidl was missing from the state source), its last prices stay with their original date. A regular price older than 30 days is no longer used.
+- **A source that is off** (`PRICE_SOURCES`) also loses its stored prices on the next run. Manual prices stay.
+- **Once a day, even after an error.** A failed run is not repeated automatically that day.
+- **The "cena chýba" (price missing) line** is shown only when at least one price is known. With prices off it would appear on every item.
 
-## Technika
-- **Živé zmeny majú poistku:** otvorený Nákup sa obnoví aj každých 20 sekúnd, lebo živé spojenie môže ticho zlyhať.
-- **TypeScript 6**, nie 7: Next.js a eslint-config-next 7 zatiaľ nepodporujú.
-- **Supabase CLI 2.114.0** spúšťané cez `npx`, porty 5452x, aby nekolidovalo s inými lokálnymi projektmi.
+## Technology
+- **Live changes have a safety net:** an open Shopping screen also refreshes every 20 seconds, because a live connection can fail silently.
+- **TypeScript 6**, not 7: Next.js and eslint-config-next do not support 7 yet.
+- **Supabase CLI 2.114.0** run through `npx`, on ports 5452x so that it does not clash with other local projects.

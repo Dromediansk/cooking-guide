@@ -29,15 +29,15 @@ export async function removeOps(ids: number[]) {
   const tx = (await db()).transaction("ops", "readwrite");
   await Promise.all([...ids.map((id) => tx.store.delete(id)), tx.done]);
 }
-/** Koľko zmien ešte neodišlo na server. */
+/** How many changes have not reached the server yet. */
 export const countPending = async () => (await db()).count("ops").catch(() => 0);
 
-/** Pri odhlásení, aby v zariadení nezostali dáta domácnosti. */
+/** On sign-out, so that no household data stays on the device. */
 export async function clearLocalData() {
   try {
     const tx = (await db()).transaction(["snapshot", "ops"], "readwrite");
     await Promise.all([tx.objectStore("snapshot").clear(), tx.objectStore("ops").clear(), tx.done]);
   } catch (error) {
-    console.warn("Lokálne dáta sa nepodarilo zmazať:", error);
+    console.warn("Could not delete local data:", error);
   }
 }

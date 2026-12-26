@@ -32,7 +32,7 @@ function readMember(form: FormData) {
 }
 const firstIssue = (error: z.ZodError): ActionState => ({ error: error.issues[0]?.message ?? "Skontroluj vyplnené údaje." });
 
-/** Predvoľba „kedy je“ pri novom členovi; presne sa dá doladiť v rozvrhu. */
+/** Default "who eats when" for a new member; it can be fine-tuned in the schedule. */
 function readSlots(form: FormData): Slot[] {
   return SLOTS.filter((s) => form.getAll("slots").includes(s));
 }
@@ -49,7 +49,7 @@ export async function createHousehold(_: ActionState, form: FormData): Promise<A
   } catch (error) {
     return { error: errorText(error) };
   }
-  redirect("/tyzden");
+  redirect("/week");
 }
 
 export async function saveMember(_: ActionState, form: FormData): Promise<ActionState> {
@@ -70,10 +70,10 @@ export async function saveMember(_: ActionState, form: FormData): Promise<Action
   } catch (error) {
     return { error: errorText(error) };
   }
-  return repairAndGo("/domacnost");
+  return repairAndGo("/household");
 }
 
-/** Údaje sú už uložené. Ak oprava plánu zlyhá, treba to povedať, lebo plán nemusí vyhovovať. */
+/** The data is already saved. If the plan repair fails we must say so, because the plan may no longer be suitable. */
 async function repairAndGo(path: string): Promise<ActionState> {
   revalidatePath("/", "layout");
   try {
@@ -93,7 +93,7 @@ export async function removeMember(id: string): Promise<ActionState> {
   } catch (error) {
     return { error: errorText(error) };
   }
-  return repairAndGo("/domacnost");
+  return repairAndGo("/household");
 }
 
 const scheduleSchema = z.object({
@@ -111,7 +111,7 @@ export async function saveSchedule(input: z.input<typeof scheduleSchema>): Promi
   } catch (error) {
     return { error: errorText(error) };
   }
-  return repairAndGo("/domacnost");
+  return repairAndGo("/household");
 }
 
 export async function saveHousehold(_: ActionState, form: FormData): Promise<ActionState> {
@@ -129,8 +129,8 @@ export async function saveHousehold(_: ActionState, form: FormData): Promise<Act
   } catch (error) {
     return { error: errorText(error) };
   }
-  if (household.maxActiveMin !== parsed.data.max_active_min) return repairAndGo("/domacnost");
-  revalidatePath("/domacnost");
+  if (household.maxActiveMin !== parsed.data.max_active_min) return repairAndGo("/household");
+  revalidatePath("/household");
   return { ok: "Uložené." };
 }
 
@@ -149,10 +149,10 @@ export async function acceptInvite(_: ActionState, form: FormData): Promise<Acti
   if (!member) return { error: "Vyber, kto si." };
   const supabase = await serverClient();
   const { error } = await supabase.rpc("accept_invite", {
-    p_token: String(form.get("token") ?? ""), ...(member === "novy" ? {} : { p_member: member }),
+    p_token: String(form.get("token") ?? ""), ...(member === "new" ? {} : { p_member: member }),
   });
   if (error) return { error: errorText(error) };
-  redirect(member === "novy" ? "/domacnost/clen/novy?ja=1" : "/dnes");
+  redirect(member === "new" ? "/household/member/new?me=1" : "/today");
 }
 
 export async function leaveHousehold(): Promise<ActionState> {
@@ -160,5 +160,5 @@ export async function leaveHousehold(): Promise<ActionState> {
   const { error } = await supabase.rpc("leave_household");
   if (error) return { error: errorText(error) };
   revalidatePath("/", "layout");
-  redirect("/vitajte");
+  redirect("/welcome");
 }

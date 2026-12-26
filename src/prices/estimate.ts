@@ -1,13 +1,13 @@
-/** Výber ceny pre položku nákupu. Čisté funkcie, bežia aj v prehliadači bez signálu. */
+/** Choosing the price of a shopping item. Pure functions that also run in the browser without a signal. */
 export type Store = "lidl" | "fresh";
 export const STORE_LABEL: Record<Store, string> = { lidl: "Lidl", fresh: "Fresh" };
 export const SOURCE_LABEL: Record<string, string> = {
   "ceny-slovensko": "cenyslovensko.sk", lidl: "lidl.sk", rucna: "zadané ručne",
 };
-/** Staršia bežná cena už nič nehovorí. */
+/** An older regular price no longer means anything. */
 const MAX_AGE_DAYS = 30;
 
-/** Ponuka spárovaná so surovinou; `packAmount` je v jednotke suroviny. */
+/** An offer matched to an ingredient; `packAmount` is in the ingredient's unit. */
 export interface Offer {
   source: string;
   store: Store;
@@ -35,16 +35,16 @@ export interface PriceEstimate {
   source: string;
   observedOn: string;
   productName: string | null;
-  /** Posledný deň akcie, keď je `cents` akciová cena. */
+  /** The last day of the promotion, when `cents` is a promotional price. */
   promoUntil: string | null;
-  /** Cena s Lidl Plus, vždy len ako doplnok. */
+  /** The Lidl Plus price, always just an addition. */
   loyaltyCents: number | null;
 }
 
 const daysBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_000;
 const promoValid = (o: Offer, today: string) => o.promoFrom !== null && o.promoTo !== null && o.promoFrom <= today && today <= o.promoTo;
 
-/** Na váhu sa platí presné množstvo, inak celé balenia. */
+/** Sold by weight, you pay for the exact amount; otherwise for whole packs. */
 function cost(unitCents: number, packAmount: number, loose: boolean, amount: number, wholePacksAmount: number): number {
   return loose
     ? Math.round((unitCents * wholePacksAmount) / packAmount)
@@ -52,8 +52,8 @@ function cost(unitCents: number, packAmount: number, loose: boolean, amount: num
 }
 
 /**
- * `amount` je potrebné množstvo, `wholePacksAmount` množstvo zaokrúhlené na naše balenia.
- * Obchody neporovnáva: vezme prvý z obchodov domácnosti, ktorý cenu má.
+ * `amount` is the needed amount, `wholePacksAmount` the amount rounded up to our packs.
+ * Does not compare shops: takes the first of the household's shops that has a price.
  */
 export function estimatePrice(
   need: { ingredientId: string; amount: number; wholePacksAmount: number },

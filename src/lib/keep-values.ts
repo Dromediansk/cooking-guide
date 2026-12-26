@@ -1,8 +1,8 @@
 import { startTransition, type FormEvent } from "react";
 
 /**
- * React po dokončení akcie formulár vyprázdni, aj keď skončila chybou.
- * Pri dlhom formulári by človek písal všetko znova, preto akciu voláme sami.
+ * React clears the form once the action finishes, even if it ended with an error.
+ * With a long form people would have to type everything again, so we call the action ourselves.
  */
 export function keepValues(action: (form: FormData) => void) {
   return (event: FormEvent<HTMLFormElement>) => {

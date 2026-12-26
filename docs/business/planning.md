@@ -73,11 +73,11 @@ The exact weights are in `COST` in `src/domain/generator.ts`. Tune them there; u
 
 | Rules | Code | Tests |
 |---|---|---|
-| PL-01 to PL-03 | `src/domain/schedule.ts`, `createPlan` in `src/server/planning.ts`, `src/app/(appka)/tyzden/page.tsx` | `tests/db/household.test.ts` (overlap) |
+| PL-01 to PL-03 | `src/domain/schedule.ts`, `createPlan` in `src/server/planning.ts`, `src/app/(app)/week/page.tsx` | `tests/db/household.test.ts` (overlap) |
 | PL-04 to PL-07 | `hardViolations` in `src/domain/meals.ts`, `candidatesFor` in `src/domain/generator.ts` | `src/domain/generator-rules.test.ts` |
 | PL-08 to PL-14 | `COST`, `proteinCost`, `generateWeek` in `src/domain/generator.ts` | `src/domain/generator.test.ts` |
 | PL-15, PL-16 | `src/domain/protein.ts` | `src/domain/generator.test.ts` |
 | PL-17, PL-18 | `src/domain/cooking.ts`, `src/server/views.ts` | `src/domain/generator.test.ts` |
-| PL-19 to PL-25 | `src/server/planning.ts`, `slotsForUpdate` in `src/domain/schedule.ts`, `src/app/actions/plan.ts` | `src/domain/generator.test.ts`, `tests/db/household.test.ts`, `e2e/hlavny-postup.spec.ts` |
-| PL-26, PL-27 | `src/app/(appka)/dnes/page.tsx`, `src/server/views.ts` | `e2e/hlavny-postup.spec.ts` |
+| PL-19 to PL-25 | `src/server/planning.ts`, `slotsForUpdate` in `src/domain/schedule.ts`, `src/app/actions/plan.ts` | `src/domain/generator.test.ts`, `tests/db/household.test.ts`, `e2e/main-flow.spec.ts` |
+| PL-26, PL-27 | `src/app/(app)/today/page.tsx`, `src/server/views.ts` | `e2e/main-flow.spec.ts` |
 | PL-28, PL-29 | `rate` in `src/app/actions/plan.ts`, `src/components/meal-details.tsx` | `src/domain/generator.test.ts` |

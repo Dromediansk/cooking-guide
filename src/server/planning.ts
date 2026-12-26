@@ -11,7 +11,7 @@ import { fetchHousehold, must } from "./household";
 import { promoIngredients } from "./promo";
 
 export interface StoredEntry extends PlanEntry {
-  /** Jedlá odmietnuté pri vymieňaní. */
+  /** Meals rejected while swapping. */
   seen: string[];
 }
 export interface Plan {
@@ -41,7 +41,7 @@ async function queryPlans(fromDate: string): Promise<Plan[]> {
   }));
 }
 
-/** Plány, ktoré ešte neskončili: bežiaci a prípadne ďalší. */
+/** Plans that have not ended yet: the current one and possibly the next. */
 export const loadPlans = cache(() => queryPlans(addDays(today(), -(PLAN_DAYS - 1))));
 
 async function fetchFeedback() {
@@ -72,7 +72,7 @@ const newSeed = () => randomInt(1, 2 ** 31);
 async function save(plan: Pick<Plan, "startDate" | "seed"> & Partial<Pick<Plan, "id" | "version">>, entries: (PlanEntry & { seen?: string[] })[]) {
   const supabase = await serverClient();
   return supabase.rpc("save_plan", {
-    // Generované typy nepoznajú null pri nepovinnom uuid.
+    // The generated types do not know null for an optional uuid.
     p_plan: (plan.id ?? null) as string, p_start: plan.startDate, p_seed: plan.seed, p_version: plan.version ?? 0,
     p_entries: entries.map((e) => ({
       date: e.date, slot: e.slot, meal_id: e.mealId, eater_ids: e.eaterIds, locked: e.locked, free: e.free,
@@ -81,7 +81,7 @@ async function save(plan: Pick<Plan, "startDate" | "seed"> & Partial<Pick<Plan, 
   });
 }
 
-/** Navrhne týždeň, ktorý nadväzuje na posledný plán, inak začína dnes. */
+/** Proposes a week that follows the last plan, otherwise starting today. */
 export async function createPlan(): Promise<string> {
   const household = await freshHousehold();
   const plans = await queryPlans(addDays(today(), -2 * PLAN_DAYS));
@@ -98,7 +98,7 @@ export async function createPlan(): Promise<string> {
 
 type Change = (plan: Plan) => Promise<{ entries: (PlanEntry & { seen?: string[] })[]; seed?: number } | null>;
 
-/** Načíta najnovší plán, zmení ho a uloží. Keď ho medzitým zmenil niekto iný, skúsi to znova nad novým stavom. */
+/** Loads the latest plan, changes it and saves it. If someone else changed it meanwhile, retries on the new state. */
 async function changePlan(planId: string, change: Change): Promise<boolean> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const plan = (await queryPlans(addDays(today(), -(PLAN_DAYS - 1)))).find((p) => p.id === planId);
@@ -125,7 +125,7 @@ export function regeneratePlan(planId: string) {
   });
 }
 
-/** Po zmene členov, rozvrhu alebo limitu: vymení len to, čo už nevyhovuje. */
+/** After a change to members, schedule or time limit: replaces only what is no longer suitable. */
 export async function repairPlans() {
   const household = await freshHousehold();
   for (const { id } of await queryPlans(addDays(today(), -(PLAN_DAYS - 1)))) {
@@ -147,7 +147,7 @@ function editable(plan: Plan, place: Place): StoredEntry {
   return entry;
 }
 
-/** Vráti false, keď iné vyhovujúce jedlo neexistuje. */
+/** Returns false when no other suitable meal exists. */
 export function swapEntry(planId: string, place: Place) {
   return changePlan(planId, async (plan) => {
     const entry = editable(plan, place);
@@ -169,7 +169,7 @@ export function setLocked(planId: string, place: Place, locked: boolean) {
   });
 }
 
-/** Jednorazové „jeme vonku“ a jeho zrušenie. */
+/** A one-off "eating out" and undoing it. */
 export function setFree(planId: string, place: Place, free: boolean) {
   return changePlan(planId, async (plan) => {
     const entry = editable(plan, place);

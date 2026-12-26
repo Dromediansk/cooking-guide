@@ -37,9 +37,9 @@ Turns a plan into one shared list that works in the shop. Prices shown on it are
 
 | Rules | Code | Tests |
 |---|---|---|
-| SH-01 to SH-11 | `src/domain/shopping.ts`, `src/app/(appka)/nakup` | `src/domain/shopping.test.ts`, `e2e/hlavny-postup.spec.ts` |
-| SH-12, SH-13 | `src/lib/shopping/store.ts`, `applyOp` in `src/domain/shopping.ts`, `apply_shopping_ops` in `supabase/migrations/*_init.sql` | `src/lib/shopping/store.test.ts`, `tests/db/household.test.ts`, `e2e/spolocny-nakup.spec.ts` |
-| SH-14 to SH-18 | `public/sw.js`, `src/lib/shopping` | `src/lib/shopping/store.test.ts`, `e2e/spolocny-nakup.spec.ts` |
-| SH-19 | `src/app/(appka)/domacnost/account-buttons.tsx` | – |
+| SH-01 to SH-11 | `src/domain/shopping.ts`, `src/app/(app)/shopping` | `src/domain/shopping.test.ts`, `e2e/main-flow.spec.ts` |
+| SH-12, SH-13 | `src/lib/shopping/store.ts`, `applyOp` in `src/domain/shopping.ts`, `apply_shopping_ops` in `supabase/migrations/*_init.sql` | `src/lib/shopping/store.test.ts`, `tests/db/household.test.ts`, `e2e/shared-shopping.spec.ts` |
+| SH-14 to SH-18 | `public/sw.js`, `src/lib/shopping` | `src/lib/shopping/store.test.ts`, `e2e/shared-shopping.spec.ts` |
+| SH-19 | `src/app/(app)/household/account-buttons.tsx` | – |
 
 The merge rule SH-13 exists twice, in `applyOp` and in `apply_shopping_ops`. Always change both.

@@ -9,7 +9,7 @@ export interface ShoppingPlan {
   confirmed: boolean;
   entries: PlanEntry[];
 }
-/** Všetko, čo treba na zobrazenie nákupu bez siete. */
+/** Everything needed to show the shopping list without a network. */
 export interface Snapshot {
   userId: string;
   householdId: string;
@@ -29,13 +29,13 @@ export interface PendingOp {
 export class OfflineError extends Error {}
 export type LoadResult = Snapshot | "signed-out" | "no-household";
 
-/** Rozhranie servera, aby sa synchronizácia dala testovať bez siete. */
+/** The server interface, so that synchronisation can be tested without a network. */
 export interface ShoppingApi {
-  /** Kto je v zariadení prihlásený, bez čakania na sieť. */
+  /** Who is signed in on the device, without waiting for the network. */
   currentUser(): Promise<string | null>;
-  /** Pri výpadku siete vyhodí OfflineError. */
+  /** Throws OfflineError when the network is down. */
   load(): Promise<LoadResult>;
-  /** Vráti stav zo servera, `gone` ak týždeň už neexistuje, `rejected` ak zmeny server natrvalo odmietol. */
+  /** Returns the server state, `gone` if the week no longer exists, `rejected` if the server permanently refused the changes. */
   apply(planId: string, ops: ItemOp[]): Promise<ItemState[] | "gone" | "rejected">;
   subscribe(householdId: string, on: { item(planId: string, item: ItemState): void; stale(): void }): () => void;
 }
